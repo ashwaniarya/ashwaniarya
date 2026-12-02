@@ -341,14 +341,14 @@ export const homepageProductionProofSectionPolicy = {
   carouselWideTrackClassName: "carousel-bleed-frame hidden lg:block",
   /** Horizontal snap scroller; each child is one full-width page. */
   carouselScrollerClassName: [
-    "carousel-bleed relative mt-5 flex items-start overflow-x-auto overscroll-x-contain pt-1 pb-2 sm:mt-6",
+    "carousel-bleed relative mt-5 flex items-stretch overflow-x-auto overscroll-x-contain pt-1 pb-2 sm:mt-6",
     "snap-x snap-mandatory motion-safe:scroll-smooth data-[dragging=true]:snap-none data-[dragging=true]:scroll-auto data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none",
     "scrollbar-hidden",
     "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accentPrimary",
   ].join(" "),
   /** One page: full scroller width; a margin after it keeps pages apart. */
   carouselPageClassName:
-    "m-0 grid w-full shrink-0 snap-start snap-always list-none content-start gap-3 p-0 [&:not(:last-child)]:mr-3",
+    "m-0 grid w-full shrink-0 snap-start snap-always list-none grid-flow-col grid-rows-2 content-start gap-3 p-0 [&:not(:last-child)]:mr-3",
   carouselCompactPageGridClassName: "grid-cols-2",
   carouselWidePageGridClassName: "grid-cols-3",
   carouselControlsRowClassName: "mt-3 flex items-center justify-end gap-2",
@@ -361,7 +361,7 @@ export const homepageProductionProofSectionPolicy = {
     "group/dot inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accentPrimary",
   carouselDotClassName:
     "block h-2 w-2 rounded-full border border-textSecondary/80 transition-[width,background-color] motion-reduce:transition-none group-aria-[current=true]/dot:w-4 group-aria-[current=true]/dot:border-accentPrimary group-aria-[current=true]/dot:bg-accentPrimary",
-  metricTileStackClassName: "min-w-0 space-y-1.5",
+  metricTileStackClassName: "flex h-full min-w-0 flex-col gap-1.5",
   /** Micro-rail + label row, mirroring `caseStudyProductChapterPolicy` (rail is `aria-hidden`). */
   metricLabelRowClassName: "flex min-w-0 items-center gap-1.5",
   metricLabelRailClassName: editorialMicroRailClassName,
@@ -369,7 +369,7 @@ export const homepageProductionProofSectionPolicy = {
     "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentSecondary/90 [overflow-wrap:anywhere] sm:tracking-[0.1em]",
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
-  metricPillRowClassName: "flex flex-wrap gap-1.5 pt-1",
+  metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
   metricBuiltAtPillClassName:
     "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-[11px] font-medium leading-4 text-textSecondary",
   metricInProductionPillClassName:
