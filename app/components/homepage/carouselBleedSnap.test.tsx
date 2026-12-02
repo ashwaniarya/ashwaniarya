@@ -66,20 +66,39 @@ describe("carousel bleed and snap styles", () => {
     expect(globalsCss).not.toMatch(/overflow-x:\s*(hidden|clip)/);
   });
 
+  it("Outcomes achieved: the panel clips the bleeding cards at its rounded edge; the scroller still sits in a bleed frame", () => {
+    const markup = renderToStaticMarkup(<HomepageProductionProofSection />);
+    const shell = markup.match(/<div class="relative isolate ([^"]*)">/);
+    expect(shell).not.toBeNull();
+    expect(classes(shell![1])).toContain("overflow-hidden");
+    expect(classes(shell![1])).toContain("rounded-2xl");
+    expect(markup).not.toContain('data-bleed="true"');
+    expect(markup).toContain('class="carousel-bleed ');
+  });
+
+  it("Outcomes achieved: pages fill column by column into two equal-height rows and pin the pills to the card bottom", () => {
+    const policy = homepageProductionProofSectionPolicy;
+    for (const required of ["grid-flow-col", "grid-rows-2"]) expect(classes(policy.carouselPageClassName)).toContain(required);
+    expect(classes(policy.carouselScrollerClassName)).toContain("items-stretch");
+    expect(classes(policy.metricTileCardClassName)).toContain("h-full");
+    expect(classes(policy.metricTileStackClassName)).toEqual(expect.arrayContaining(["flex", "h-full", "flex-col"]));
+    expect(classes(policy.metricPillRowClassName)).toContain("mt-auto");
+  });
+
   it.each([
     ["Selected work", () => <HomepageSelectedWorkSection />],
-    ["Outcomes achieved", () => <HomepageProductionProofSection />],
     ["Services", () => (
       <ServiceInquiryDialogProvider>
         <HomepageServicesSection />
       </ServiceInquiryDialogProvider>
     )],
-  ])("%s: the panel has no border and does not clip; every scroller sits in a bleed frame", (_name, render) => {
+  ])("%s: the panel clips the bleeding cards at its rounded edge; every scroller sits in a bleed frame", (_name, render) => {
     const markup = renderToStaticMarkup(render());
-    const shell = markup.match(/<div class="relative isolate ([^"]*)" data-bleed="true">/);
+    const shell = markup.match(/<div class="relative isolate ([^"]*)">/);
     expect(shell).not.toBeNull();
-    expect(classes(shell![1])).not.toContain("overflow-hidden");
-    expect(classes(shell![1])).not.toContain("border");
+    expect(classes(shell![1])).toContain("overflow-hidden");
+    expect(classes(shell![1])).toContain("rounded-2xl");
+    expect(markup).not.toContain('data-bleed="true"');
     expect(shell![1]).toContain(meshEditorialSurfacePolicy.carouselShellBaseClassName);
     const scrollerCount = (markup.match(/class="carousel-bleed /g) ?? []).length;
     expect(scrollerCount).toBeGreaterThan(0);

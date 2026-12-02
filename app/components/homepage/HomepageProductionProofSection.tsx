@@ -23,7 +23,6 @@ export function HomepageProductionProofSection() {
       data-test="homepage-production-proof-section"
     >
       <MeshGlowBackdrop
-        bleed
         className={[
           meshEditorialSurfacePolicy.carouselShellBaseClassName,
           meshEditorialSurfacePolicy.homepageMeshShellShadowClassName,

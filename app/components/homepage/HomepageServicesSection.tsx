@@ -29,7 +29,6 @@ export function HomepageServicesSection() {
       data-test="homepage-services-section"
     >
       <MeshGlowBackdrop
-        bleed
         className={[
           meshEditorialSurfacePolicy.carouselShellBaseClassName,
           meshEditorialSurfacePolicy.homepageMeshShellShadowClassName,
