@@ -1,6 +1,6 @@
 # Ashwani Arya
 
-**Product engineer and builder in Bengaluru, 7+ years. I take ambiguous business problems, ship the first version fast, and iterate to maximise outcomes.**
+**Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software.**
 
 ## About
 I build products end to end, from the first version to production: UI, backend, AI and payments. My background: frontend first (React, Next.js, TypeScript), then deeper into backends and business systems: Node.js (NestJS, Express) and FastAPI services, payment and investment flows, and Stripe. I like being the first engineer on a product and owning it from first commit to production. Remote Bengaluru.
