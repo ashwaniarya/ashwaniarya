@@ -1,7 +1,7 @@
 export const homepageHeroCopyConfiguration = {
   headline: "Ashwani Arya",
   descriptionLines: [
-    "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software.",
+    "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end.",
     "React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
   ],
 } as const;
@@ -10,7 +10,7 @@ export const homepageHeroCopyConfiguration = {
 export const homepageAboutMeCopyConfiguration = {
   sectionHeading: "About me",
   paragraphs: [
-    "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software. I build products end to end: UI, backend, AI and payments, and I like automating the slow parts of a business.",
+    "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end. I build products end to end: UI, backend, AI and payments, and I like automating the slow parts of a business.",
     "Own builds: AutoMixPilot (a query in, a finished AI music video out) and a Trello MCP server for AI agents. I've also worked with embeddings, semantic clustering and topic extraction.",
     "Stack: React, Next.js, TypeScript, Node.js (NestJS, Express), Stripe. Open to remote or Bengaluru, full-time or contract.",
   ],
