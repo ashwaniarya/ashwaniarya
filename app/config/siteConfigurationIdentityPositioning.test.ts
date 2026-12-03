@@ -9,8 +9,8 @@ import { homepageServicesSectionCopyConfiguration } from "@/app/config/homepageS
 import { footerConfiguration, siteIdentityConfiguration } from "@/app/config/siteConfiguration";
 
 describe("siteIdentityConfiguration positioning", () => {
-  it("presents the owner as a fractional software engineer in JSON-LD and the share card", () => {
-    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Fractional Software Engineer");
+  it("presents the owner as a software engineer in JSON-LD and the share card", () => {
+    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Software Engineer");
   });
 
   it("carries the backend and infrastructure terms in knowsAbout", () => {
@@ -33,13 +33,13 @@ describe("siteIdentityConfiguration positioning", () => {
     expect(siteIdentityConfiguration.homepageTitle.length).toBeLessThanOrEqual(60);
   });
 
-  it("opens the hero with the fractional software engineer line and a plain-language role explanation", () => {
+  it("opens the hero with the software engineer line and a plain-language role explanation", () => {
     expect(homepageHeroCopyConfiguration.descriptionLines[0]).toBe(
-      "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software.",
+      "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end.",
     );
   });
 
-  it("leads title, descriptions and hero with fractional software engineer, never product engineer or a generic full stack title", () => {
+  it("leads title, descriptions and hero with software engineer, never fractional, part-time, product engineer or a generic full stack title", () => {
     const identityCopyFields = [
       siteIdentityConfiguration.homepageTitle,
       siteIdentityConfiguration.siteDescription,
@@ -54,6 +54,8 @@ describe("siteIdentityConfiguration positioning", () => {
     ];
     for (const copyField of identityCopyFields) {
       expect(copyField).not.toMatch(/product engineer/i);
+      expect(copyField).not.toMatch(/fractional/i);
+      expect(copyField).not.toMatch(/part[ -]time/i);
     }
     for (const copyField of [
       siteIdentityConfiguration.homepageTitle,
@@ -63,9 +65,10 @@ describe("siteIdentityConfiguration positioning", () => {
     ]) {
       expect(copyField).not.toMatch(/full[ -]?stack|frontend engineer/i);
     }
-    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Fractional Software Engineer/);
-    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, fractional software engineer/);
-    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Fractional software engineer/);
+    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Software Engineer/);
+    expect(siteIdentityConfiguration.homepageTitle).not.toMatch(/Fractional/);
+    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, software engineer/);
+    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Software engineer/);
     expect(siteIdentityConfiguration.expertiseAreas).not.toContain("Product engineering");
   });
 
