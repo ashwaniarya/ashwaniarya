@@ -68,7 +68,9 @@ describe("homepageServicesConfiguration", () => {
     expect(writtenCopy).not.toMatch(/[\u2013\u2014]/);
     expect(findRetiredClaims(writtenCopy)).toEqual([]);
     expect(findRetiredClaims(JSON.stringify(homepageServicesConfiguration))).toEqual([]);
-    expect(homepageServicesSectionCopyConfiguration.sectionIntroLines.join(" ")).toMatch(/product engineer and builder/);
+    expect(homepageServicesSectionCopyConfiguration.sectionIntroLines.join(" ")).toMatch(
+      /fractional software engineer/,
+    );
   });
 
   it("pins the privacy and required-fields lines shown in the inquiry dialog", () => {

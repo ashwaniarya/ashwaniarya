@@ -1,11 +1,16 @@
+import { readFileSync } from "fs";
+import path from "path";
+
 import { describe, expect, it } from "vitest";
 
-import { homepageHeroCopyConfiguration } from "@/app/config/homepageConfiguration";
+import { homepageAboutMeCopyConfiguration, homepageHeroCopyConfiguration } from "@/app/config/homepageConfiguration";
+import { homepageContactSectionCopyConfiguration } from "@/app/config/homepageContactConfiguration";
+import { homepageServicesSectionCopyConfiguration } from "@/app/config/homepageServicesConfiguration";
 import { footerConfiguration, siteIdentityConfiguration } from "@/app/config/siteConfiguration";
 
 describe("siteIdentityConfiguration positioning", () => {
-  it("presents the owner as a product engineer in JSON-LD and the share card", () => {
-    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Product Engineer");
+  it("presents the owner as a fractional software engineer in JSON-LD and the share card", () => {
+    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Fractional Software Engineer");
   });
 
   it("carries the backend and infrastructure terms in knowsAbout", () => {
@@ -28,13 +33,28 @@ describe("siteIdentityConfiguration positioning", () => {
     expect(siteIdentityConfiguration.homepageTitle.length).toBeLessThanOrEqual(60);
   });
 
-  it("opens the hero with the product engineer and builder line plus the approved positioning line (Ashwani, 2:57 PM IST)", () => {
+  it("opens the hero with the fractional software engineer line and a plain-language role explanation", () => {
     expect(homepageHeroCopyConfiguration.descriptionLines[0]).toBe(
-      "Product engineer and builder in Bengaluru, 7+ years. I take ambiguous business problems, ship the first version fast, and iterate to maximise outcomes.",
+      "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software.",
     );
   });
 
-  it("leads title, descriptions and hero with product engineer and builder, never a generic full stack or frontend title", () => {
+  it("leads title, descriptions and hero with fractional software engineer, never product engineer or a generic full stack title", () => {
+    const identityCopyFields = [
+      siteIdentityConfiguration.homepageTitle,
+      siteIdentityConfiguration.siteDescription,
+      siteIdentityConfiguration.homepageDescription,
+      siteIdentityConfiguration.ownerJobTitle,
+      ...homepageHeroCopyConfiguration.descriptionLines,
+      ...homepageAboutMeCopyConfiguration.paragraphs,
+      ...homepageContactSectionCopyConfiguration.sectionIntroLines,
+      ...homepageServicesSectionCopyConfiguration.sectionIntroLines,
+      footerConfiguration.footerCopyrightAttributionLine,
+      readFileSync(path.join(process.cwd(), "README.md"), "utf8"),
+    ];
+    for (const copyField of identityCopyFields) {
+      expect(copyField).not.toMatch(/product engineer/i);
+    }
     for (const copyField of [
       siteIdentityConfiguration.homepageTitle,
       siteIdentityConfiguration.siteDescription,
@@ -43,9 +63,10 @@ describe("siteIdentityConfiguration positioning", () => {
     ]) {
       expect(copyField).not.toMatch(/full[ -]?stack|frontend engineer/i);
     }
-    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Product Engineer and Builder/);
-    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, product engineer and builder/);
-    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Product engineer and builder/);
+    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Fractional Software Engineer/);
+    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, fractional software engineer/);
+    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Fractional software engineer/);
+    expect(siteIdentityConfiguration.expertiseAreas).not.toContain("Product engineering");
   });
 
   it("keeps the hero to two lines: positioning, then stack and open-to-work", () => {

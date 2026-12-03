@@ -71,8 +71,8 @@ export default async function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               gap: 14,
-              fontSize: 26,
-              letterSpacing: 4,
+              fontSize: 22,
+              letterSpacing: 2,
               textTransform: "uppercase",
               color: shareCardPalette.accentHighlight,
               fontWeight: 600,
@@ -112,9 +112,8 @@ export default async function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Product engineer and builder in Bengaluru. I take ambiguous
-            business problems, ship the first version fast, and iterate to
-            maximise outcomes.
+            Fractional software engineer in Bengaluru. I join your team
+            part-time to build and ship your software.
           </div>
         </div>
 

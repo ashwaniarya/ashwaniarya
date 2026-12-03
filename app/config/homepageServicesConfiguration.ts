@@ -19,7 +19,7 @@ export const contraServicesProfileUrl = "https://contra.com/ashwani_arya/service
 export const homepageServicesSectionCopyConfiguration = {
   sectionHeading: "Services",
   sectionIntroLines: [
-    "Fixed-price builds on Contra, run the way I work as a product engineer and builder: take the problem, ship the first version, then iterate on outcomes. Need something else? Ask for a custom application.",
+    "Fixed-price builds on Contra, run the way I work as a fractional software engineer: I join your team part-time to build and ship your software. Need something else? Ask for a custom application.",
   ],
   /** Differs from the section heading so the two landmarks have unique names (axe landmark-unique). */
   carouselLabel: "Service cards",

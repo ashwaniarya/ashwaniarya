@@ -26,13 +26,13 @@ export const siteIdentityConfiguration = {
    * named Ashwani Arya outrank this site, so the title has to carry the role and
    * stack terms that separate them.
    */
-  homepageTitle: "Ashwani Arya: Product Engineer and Builder, Bengaluru",
+  homepageTitle: "Ashwani Arya: Fractional Software Engineer, Bengaluru",
   siteDescription:
-    "Portfolio of Ashwani Arya, product engineer and builder in Bengaluru with 7+ years. I take ambiguous business problems, ship the first version fast, and iterate to maximise outcomes.",
+    "Portfolio of Ashwani Arya, fractional software engineer in Bengaluru with 7+ years. I join your team part-time to build and ship your software.",
   homepageDescription:
-    "Product engineer and builder in Bengaluru, 7+ years. I take ambiguous business problems, ship the first version fast, and iterate to maximise outcomes. Cut Zoom join time from 24s to 6s at getbujo and raised AI mention-detection accuracy from 90% to 98% at AIClicks. React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
+    "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software. Cut Zoom join time from 24s to 6s at getbujo and raised AI mention-detection accuracy from 90% to 98% at AIClicks. React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
   ownerName: "Ashwani Arya",
-  ownerJobTitle: "Product Engineer",
+  ownerJobTitle: "Fractional Software Engineer",
   ownerLocality: "Bengaluru",
   ownerCountry: "India",
   socialProfileUrls: [
@@ -40,7 +40,7 @@ export const siteIdentityConfiguration = {
     "https://syncoderslabs.com",
   ],
   expertiseAreas: [
-    "Product engineering",
+    "Software engineering",
     "React",
     "Next.js",
     "TypeScript",
@@ -91,7 +91,7 @@ export const searchConfiguration = {
 export const footerConfiguration = {
   /** Shown after the © year in `SiteFooter` (name + short descriptor). */
   footerCopyrightAttributionLine:
-    "Ashwani Arya, product engineer in Bengaluru. Open to remote or Bengaluru, full-time or contract.",
+    "Ashwani Arya, fractional software engineer in Bengaluru. Open to remote or Bengaluru, full-time or contract.",
 } as const;
 
 export const siteConfiguration = {
