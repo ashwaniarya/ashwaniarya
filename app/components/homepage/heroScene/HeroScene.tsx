@@ -62,11 +62,16 @@ export function HeroScene() {
       const scrollableHeight = trackRect.height - stage.offsetHeight;
       const scrollProgress = prefersReducedMotion
         ? 0
-        : clampToUnit(-trackRect.top / (scrollableHeight > 40 ? scrollableHeight : trackRect.height));
+        : clampToUnit(
+            scrollableHeight > 40
+              ? (stage.getBoundingClientRect().top - trackRect.top) / scrollableHeight
+              : -trackRect.top / trackRect.height,
+          );
       const eased = easeInOutQuad(scrollProgress);
       const parallaxX = prefersReducedMotion ? 0 : pointer.x;
       const parallaxY = prefersReducedMotion ? 0 : pointer.y;
-      world.style.transform = `translateZ(${220 - 1420 * eased}px) rotateX(${-8 + 22 * eased - parallaxY * 5}deg) rotateY(${-25 * eased + parallaxX * 7}deg)`;
+      track.style.setProperty("--hero-scene-progress", String(scrollProgress));
+      world.style.transform = `translateZ(${220 - 820 * eased}px) rotateX(${-8 + 14 * eased - parallaxY * 5}deg) rotateY(${-12 * eased + parallaxX * 7}deg)`;
     };
     const scheduleRender = () => {
       if (isOnScreen && !animationFrameId) animationFrameId = requestAnimationFrame(renderWorld);
@@ -122,7 +127,7 @@ export function HeroScene() {
     }
   }, [focusedCardIndex]);
 
-  const stageScale = Math.min(1, stageSize.width / designStageWidth);
+  const stageScale = Math.min(1.5, stageSize.width / designStageWidth);
   const centerX = stageSize.width / 2;
   const centerY = stageSize.height / 2;
   const focusedCard = focusedCardIndex === null ? null : heroSceneCards[focusedCardIndex];
