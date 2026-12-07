@@ -13,6 +13,11 @@ export const homepageHeroPolicy = {
   heroProfileImageSizes: "176px",
   heroProfileRasterImageClassName: "rounded-full object-cover",
   heroTitleStackClassName: "flex flex-col items-center gap-3 sm:gap-4",
+  heroSceneTrackClassName: "md:h-[160vh]",
+  heroSceneShellClassName:
+    "md:sticky md:top-4 md:flex md:min-h-[80vh] md:flex-col md:justify-center [&>div.z-10]:pointer-events-none [&_a]:pointer-events-auto [&_h1]:pointer-events-auto [&_p]:pointer-events-auto",
+  heroCopyFadeClassName:
+    "transition-opacity duration-500 [[data-hero-scene-focused=true]_&]:opacity-[0.08]",
   heroTextStackSpacingClassName: "prose-rhythm",
   heroTextAlignmentClassName: "text-center",
   heroTextWrapperClassName: "mx-auto w-full max-w-2xl",

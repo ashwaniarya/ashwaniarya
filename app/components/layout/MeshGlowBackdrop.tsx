@@ -11,12 +11,14 @@ export type MeshGlowBackdropProps = Readonly<{
    * clipped by an inner rounded layer, so they still stay inside the panel.
    */
   bleed?: boolean;
+  /** Decorative layer between the glows and the content, filling the whole shell. */
+  backdrop?: ReactNode;
 }>;
 
 /**
  * Violet + cyan mesh glows + soft accent wash — same atmosphere as case study reading canvas.
  */
-export function MeshGlowBackdrop({ children, className, bleed = false }: MeshGlowBackdropProps) {
+export function MeshGlowBackdrop({ children, className, bleed = false, backdrop }: MeshGlowBackdropProps) {
   const glows = (
     <>
       <div aria-hidden className={meshGlowBackdropPolicy.violetOrbClassName} />
@@ -33,6 +35,7 @@ export function MeshGlowBackdrop({ children, className, bleed = false }: MeshGlo
       ) : (
         glows
       )}
+      {backdrop}
       <div className="relative z-10">{children}</div>
     </div>
   );
