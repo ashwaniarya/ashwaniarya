@@ -26,13 +26,13 @@ export const siteIdentityConfiguration = {
    * named Ashwani Arya outrank this site, so the title has to carry the role and
    * stack terms that separate them.
    */
-  homepageTitle: "Ashwani Arya: Fractional Software Engineer, Bengaluru",
+  homepageTitle: "Ashwani Arya: Software Engineer, Bengaluru",
   siteDescription:
-    "Portfolio of Ashwani Arya, fractional software engineer in Bengaluru with 7+ years. I join your team part-time to build and ship your software.",
+    "Portfolio of Ashwani Arya, software engineer in Bengaluru with 7+ years. I build and ship your software, end to end.",
   homepageDescription:
-    "Fractional software engineer in Bengaluru, 7+ years. I join your team part-time to build and ship your software. Cut Zoom join time from 24s to 6s at getbujo and raised AI mention-detection accuracy from 90% to 98% at AIClicks. React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
+    "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end. Cut Zoom join time from 24s to 6s at getbujo and raised AI mention-detection accuracy from 90% to 98% at AIClicks. React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
   ownerName: "Ashwani Arya",
-  ownerJobTitle: "Fractional Software Engineer",
+  ownerJobTitle: "Software Engineer",
   ownerLocality: "Bengaluru",
   ownerCountry: "India",
   socialProfileUrls: [
@@ -91,7 +91,7 @@ export const searchConfiguration = {
 export const footerConfiguration = {
   /** Shown after the © year in `SiteFooter` (name + short descriptor). */
   footerCopyrightAttributionLine:
-    "Ashwani Arya, fractional software engineer in Bengaluru. Open to remote or Bengaluru, full-time or contract.",
+    "Ashwani Arya, software engineer in Bengaluru. Open to remote or Bengaluru, full-time or contract.",
 } as const;
 
 export const siteConfiguration = {

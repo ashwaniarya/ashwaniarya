@@ -69,7 +69,7 @@ describe("homepageServicesConfiguration", () => {
     expect(findRetiredClaims(writtenCopy)).toEqual([]);
     expect(findRetiredClaims(JSON.stringify(homepageServicesConfiguration))).toEqual([]);
     expect(homepageServicesSectionCopyConfiguration.sectionIntroLines.join(" ")).toMatch(
-      /fractional software engineer/,
+      /software engineer/,
     );
   });
 
