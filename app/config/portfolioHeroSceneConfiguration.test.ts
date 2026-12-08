@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { getCaseStudyBySlug } from "@/app/config/portfolioCaseStudiesConfiguration";
 import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration";
+import { getAllSelectedWork } from "@/app/config/portfolioSelectedWorkConfiguration";
 
 describe("hero scene cards", () => {
   const heroSceneCards = getHeroSceneCards();
@@ -10,6 +12,15 @@ describe("hero scene cards", () => {
     for (const card of heroSceneCards) {
       expect(card.title, card.slug).not.toEqual("");
       expect(card.linkHref, card.slug).toMatch(/^(https:\/\/|\/work\/)/);
+    }
+  });
+
+  it("matches every card slug to a real selected-work or case-study slug", () => {
+    const selectedWorkSlugs = new Set(getAllSelectedWork().map((work) => work.slug));
+    for (const card of heroSceneCards) {
+      const sourceSlug =
+        card.source === "caseStudy" ? getCaseStudyBySlug(card.slug)?.slug : selectedWorkSlugs.has(card.slug) ? card.slug : undefined;
+      expect(sourceSlug, card.slug).toBe(card.slug);
     }
   });
 
