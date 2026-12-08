@@ -14,7 +14,7 @@ describe("HeroSceneCard", () => {
       const renderedMarkup = renderToStaticMarkup(<HeroSceneCard card={card} />);
       expect(renderedMarkup).toContain(`data-hero-scene-card-face="${card.slug}"`);
       expect(renderedMarkup).toContain(card.title);
-      expect(renderedMarkup).toContain(card.accentColor);
+      expect(renderedMarkup).toContain(`style="--card-accent:${card.accentColor};`);
       expect(findRetiredClaims(renderedMarkup)).toEqual([]);
     }
   });
@@ -31,8 +31,8 @@ describe("HeroSceneCard", () => {
   });
 
   it("renders the final counter value before any animation runs", () => {
-    expect(renderToStaticMarkup(<CountingNumber from={24} to={6} suffix="s" />)).toBe("6s");
+    expect(renderToStaticMarkup(<CountingNumber from={24} to={6} suffix="s" />)).toBe("<span>6s</span>");
     const getbujoCard = heroSceneCards.find((card) => card.slug === "getbujo")!;
-    expect(renderToStaticMarkup(<HeroSceneCard card={getbujoCard} />)).toContain(">6s<");
+    expect(renderToStaticMarkup(<HeroSceneCard card={getbujoCard} />)).toContain("<span>6s</span>");
   });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import type { ResolvedHeroSceneCard } from "@/app/config/portfolioHeroSceneConfiguration";
 
@@ -10,20 +10,28 @@ const countingCycleSeconds = 4.8;
 const countingRiseSeconds = 2.6;
 
 export function CountingNumber({ from, to, suffix }: Readonly<{ from: number; to: number; suffix: string }>) {
-  const [shownValue, setShownValue] = useState(to);
+  const counterRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const counter = counterRef.current;
+    if (!counter || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let animationFrameId = 0;
     const tick = (now: number) => {
       const riseProgress = Math.min(1, ((now / 1000) % countingCycleSeconds) / countingRiseSeconds);
       const easedProgress = 1 - Math.pow(1 - riseProgress, 3);
-      setShownValue(Math.round(from + (to - from) * easedProgress));
+      counter.textContent = `${Math.round(from + (to - from) * easedProgress)}${suffix}`;
       animationFrameId = requestAnimationFrame(tick);
     };
-    animationFrameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [from, to]);
-  return <>{`${shownValue}${suffix}`}</>;
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = entry.isIntersecting ? requestAnimationFrame(tick) : 0;
+    });
+    visibilityObserver.observe(counter);
+    return () => {
+      visibilityObserver.disconnect();
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [from, to, suffix]);
+  return <span ref={counterRef}>{`${to}${suffix}`}</span>;
 }
 
 const waveformBarHeights = Array.from({ length: 46 }, (_, barIndex) =>
