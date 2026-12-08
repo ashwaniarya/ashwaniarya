@@ -1,0 +1,369 @@
+.face {
+  --card-accent: rgb(var(--color-accent-primary));
+  width: 236px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--color-border-default));
+  background: rgb(var(--color-surface-elevated));
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.35);
+  color: rgb(var(--color-text-secondary));
+  font-family: var(--font-sans);
+  font-size: 11px;
+  overflow: hidden;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgb(var(--color-border-default));
+  background: rgb(var(--color-surface-muted));
+}
+
+.titleBar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--color-border-default));
+}
+
+.titleBar span {
+  margin-left: 6px;
+  color: rgb(var(--color-text-primary));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 112px;
+  padding: 10px;
+}
+
+.primaryText {
+  color: rgb(var(--color-text-primary));
+  font-weight: 600;
+}
+
+.monoText {
+  width: 40px;
+  font-family: var(--font-mono);
+  color: rgb(var(--color-text-primary));
+}
+
+.sequencedLine {
+  animation: sequenced 4.4s ease-out infinite both;
+}
+
+.waveform {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 62px;
+}
+
+.waveformBar {
+  flex: 1;
+  border-radius: 1px;
+  background: var(--card-accent);
+  opacity: 0.75;
+  transform-origin: center;
+  animation: grow 1.6s ease-in-out infinite alternate;
+}
+
+.waveformBar:nth-child(3n) { animation-delay: -0.4s; }
+.waveformBar:nth-child(3n + 1) { animation-delay: -0.9s; }
+
+.playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(var(--color-text-primary));
+  animation: sweep 3.2s linear infinite;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blinkingDot {
+  color: var(--card-accent);
+  animation: flash 1.2s steps(2) infinite;
+}
+
+.progressTrack {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(var(--color-border-default));
+  overflow: hidden;
+}
+
+.progressFill,
+.shrinkingFill {
+  position: absolute;
+  inset: 0;
+  background: var(--card-accent);
+  transform-origin: left;
+}
+
+.progressFill { animation: fill 3.2s ease-in-out infinite; }
+.shrinkingFill { animation: shrink 4.8s ease-out infinite; }
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.terminalMuted { color: rgb(var(--color-text-secondary)); }
+.terminalOk { color: #5dcaa5; }
+.terminalDenied { color: #e24b4a; }
+.flashing { animation: flash 1.4s steps(2) infinite; }
+
+.tableRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+}
+
+.rowBar,
+.rowBarAccent {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(var(--color-border-default));
+}
+
+.rowBarAccent { background: var(--card-accent); opacity: 0.7; }
+.virtualWindow .rowBar,
+.virtualWindow .rowBarAccent { flex: none; }
+
+.flipFrame {
+  position: relative;
+  display: inline-grid;
+}
+
+.flipFrame > * { grid-area: 1 / 1; }
+
+.flipPill {
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--color-border-default));
+  font-size: 10px;
+  text-align: center;
+}
+
+.donePill {
+  border-color: var(--card-accent);
+  color: var(--card-accent);
+}
+
+.flipBefore { animation: flipOut 3.6s ease-in-out infinite; }
+.flipAfter { animation: flipIn 3.6s ease-in-out infinite; }
+
+.virtualWindow {
+  height: 94px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.virtualRows { animation: rows 6s linear infinite; }
+
+.centeredStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lockShackle { animation: lock 3.6s ease-in-out infinite; }
+
+.urlField {
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--color-border-default));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgb(var(--color-text-primary));
+}
+
+.chatStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.outgoingBubble,
+.incomingBubble {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+
+.outgoingBubble {
+  float: right;
+  background: var(--card-accent);
+  color: #fff;
+}
+
+.incomingBubble {
+  background: rgb(var(--color-surface-muted));
+  color: rgb(var(--color-text-primary));
+}
+
+.typingDots { display: inline-flex; gap: 3px; }
+
+.typingDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--color-text-secondary));
+  animation: dot 1s ease-in-out infinite;
+}
+
+.typingDots i:nth-child(2) { animation-delay: 0.15s; }
+.typingDots i:nth-child(3) { animation-delay: 0.3s; }
+
+.poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.posterWord {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--card-accent);
+}
+
+.posterRule {
+  width: 60%;
+  height: 1px;
+  background: var(--card-accent);
+  transform-origin: center;
+  animation: grow 2.4s ease-in-out infinite alternate;
+}
+
+.posterShine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.18) 50%, transparent 65%);
+  animation: shine 3.8s ease-in-out infinite;
+}
+
+.cubeRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cubeViewport {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  perspective: 300px;
+}
+
+.cube {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  transform-style: preserve-3d;
+  animation: spin3 7s linear infinite;
+}
+
+.cubeFace {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--card-accent);
+  background: rgb(29 158 117 / 0.08);
+}
+
+.flowingEdges path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  animation: flow 1.2s linear infinite;
+}
+
+.pulsingNode {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node 2s ease-in-out infinite;
+}
+
+.bigNumber {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--card-accent);
+}
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pipelineStage {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--color-border-default));
+  animation: stage 3s ease-in-out infinite;
+}
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes sequenced { 0% { opacity: 0; transform: translateY(4px); } 12%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes grow { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+@keyframes sweep { from { left: 0; } to { left: 100%; } }
+@keyframes flash { 50% { opacity: 0.25; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes shrink { from { transform: scaleX(1); } 55%, to { transform: scaleX(0.25); } }
+@keyframes flipOut { 0%, 40% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: rotateX(90deg); } }
+@keyframes flipIn { 0%, 50% { opacity: 0; transform: rotateX(-90deg); } 60%, 100% { opacity: 1; transform: none; } }
+@keyframes rows { to { transform: translateY(-50%); } }
+@keyframes lock { 0%, 30% { transform: translateY(-3px); } 45%, 100% { transform: none; } }
+@keyframes dot { 50% { transform: translateY(-3px); opacity: 0.4; } }
+@keyframes shine { from { transform: translateX(-100%); } 60%, to { transform: translateX(100%); } }
+@keyframes spin3 { to { transform: rotateX(360deg) rotateY(360deg); } }
+@keyframes flow { to { stroke-dashoffset: -16; } }
+@keyframes node { 50% { transform: scale(1.25); } }
+@keyframes stage { 0%, 100% { border-color: rgb(var(--color-border-default)); color: inherit; } 15%, 30% { border-color: var(--card-accent); color: var(--card-accent); } }
+
+:global([data-hero-scene-paused="true"]) .face,
+:global([data-hero-scene-paused="true"]) .face * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .face * {
+    animation: none !important;
+  }
+
+  .flipBefore { opacity: 0; }
+}
