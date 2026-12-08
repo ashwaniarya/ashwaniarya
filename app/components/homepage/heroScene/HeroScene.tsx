@@ -6,6 +6,7 @@ import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration"
 
 import { HeroSceneCard } from "./HeroSceneCard";
 import styles from "./HeroScene.module.css";
+import { heroSceneScrollProgress } from "./heroSceneScrollProgress";
 
 type CardPlacement = Readonly<{ x: number; y: number; z: number; rotateY: number; rotateX: number }>;
 
@@ -28,7 +29,10 @@ const tagCorners = [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const;
 const designStageWidth = 760;
 const focusDwellMilliseconds = 450;
 
-const clampToUnit = (value: number) => Math.min(1, Math.max(0, value));
+// Matches homepageHeroPolicy.heroCopyFadeClassName: opacity 1 - p * 2.2 reaches 0 here.
+const heroCopyHiddenProgress = 1 / 2.2;
+
+const placementFor = (cardIndex: number) => cardPlacements[cardIndex % cardPlacements.length];
 const easeInOutQuad = (value: number) => (value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2);
 
 export function HeroScene() {
@@ -50,27 +54,30 @@ export function HeroScene() {
     const world = worldRef.current;
     if (!stage || !world) return;
     const track = stage.closest<HTMLElement>("[data-hero-scene-track]") ?? stage;
+    const heroCopy = track.querySelector("[data-hero-copy]");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: 0, y: 0 };
     let isOnScreen = true;
     let animationFrameId = 0;
+    let stageRect = stage.getBoundingClientRect();
 
     const renderWorld = () => {
       animationFrameId = 0;
+      stageRect = stage.getBoundingClientRect();
       if (stage.dataset.heroSceneFocused === "true") return;
       const trackRect = track.getBoundingClientRect();
-      const scrollableHeight = trackRect.height - stage.offsetHeight;
-      const scrollProgress = prefersReducedMotion
-        ? 0
-        : clampToUnit(
-            scrollableHeight > 40
-              ? (stage.getBoundingClientRect().top - trackRect.top) / scrollableHeight
-              : -trackRect.top / trackRect.height,
-          );
+      const scrollProgress = heroSceneScrollProgress({
+        trackTop: trackRect.top,
+        trackHeight: trackRect.height,
+        stageTop: stageRect.top,
+        stageHeight: stage.offsetHeight,
+        prefersReducedMotion,
+      });
       const eased = easeInOutQuad(scrollProgress);
       const parallaxX = prefersReducedMotion ? 0 : pointer.x;
       const parallaxY = prefersReducedMotion ? 0 : pointer.y;
       track.style.setProperty("--hero-scene-progress", String(scrollProgress));
+      heroCopy?.toggleAttribute("inert", scrollProgress >= heroCopyHiddenProgress);
       world.style.transform = `translateZ(${220 - 820 * eased}px) rotateX(${-8 + 14 * eased - parallaxY * 5}deg) rotateY(${-12 * eased + parallaxX * 7}deg)`;
     };
     const scheduleRender = () => {
@@ -78,7 +85,6 @@ export function HeroScene() {
     };
     scheduleWorldRenderRef.current = scheduleRender;
     const trackPointer = (event: PointerEvent) => {
-      const stageRect = stage.getBoundingClientRect();
       pointer.x = ((event.clientX - stageRect.left) / stageRect.width) * 2 - 1;
       pointer.y = ((event.clientY - stageRect.top) / stageRect.height) * 2 - 1;
       scheduleRender();
@@ -104,6 +110,7 @@ export function HeroScene() {
     renderWorld();
     return () => {
       cancelAnimationFrame(animationFrameId);
+      releaseFocus();
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener("scroll", scheduleRender);
@@ -118,9 +125,11 @@ export function HeroScene() {
     if (!stage || !world) return;
     const isFocused = focusedCardIndex !== null;
     stage.dataset.heroSceneFocused = String(isFocused);
-    stage.closest("[data-hero-scene-track]")?.setAttribute("data-hero-scene-focused", String(isFocused));
+    const track = stage.closest("[data-hero-scene-track]");
+    track?.setAttribute("data-hero-scene-focused", String(isFocused));
     if (isFocused) {
-      const placement = cardPlacements[focusedCardIndex];
+      track?.querySelector("[data-hero-copy]")?.setAttribute("inert", "");
+      const placement = placementFor(focusedCardIndex);
       world.style.transform = `translateZ(260px) rotateX(${-placement.rotateX}deg) rotateY(${-placement.rotateY}deg) translate3d(${-placement.x}px, ${-placement.y}px, ${-placement.z}px)`;
     } else {
       scheduleWorldRenderRef.current();
@@ -131,6 +140,7 @@ export function HeroScene() {
   const centerX = stageSize.width / 2;
   const centerY = stageSize.height / 2;
   const focusedCard = focusedCardIndex === null ? null : heroSceneCards[focusedCardIndex];
+  const focusedFeatureTags = focusedCard?.featureTags.slice(0, tagCorners.length) ?? [];
 
   return (
     <div
@@ -144,7 +154,7 @@ export function HeroScene() {
       <div className={styles.camera} style={{ transform: `scale(${stageScale})` }}>
         <div ref={worldRef} className={styles.world}>
           {heroSceneCards.map((card, cardIndex) => {
-            const placement = cardPlacements[cardIndex % cardPlacements.length];
+            const placement = placementFor(cardIndex);
             const isFocused = cardIndex === focusedCardIndex;
             return (
               <div
@@ -170,7 +180,7 @@ export function HeroScene() {
       {focusedCard ? (
         <div key={focusedCard.slug} className={styles.focusOverlay} onClick={releaseFocus}>
           <svg className={styles.connectors} width={stageSize.width} height={stageSize.height}>
-            {focusedCard.featureTags.map((featureTag, tagIndex) => {
+            {focusedFeatureTags.map((featureTag, tagIndex) => {
               const [cornerX, cornerY] = tagCorners[tagIndex];
               return (
                 <g key={featureTag} color={focusedCard.accentColor}>
@@ -191,7 +201,7 @@ export function HeroScene() {
               );
             })}
           </svg>
-          {focusedCard.featureTags.map((featureTag, tagIndex) => {
+          {focusedFeatureTags.map((featureTag, tagIndex) => {
             const [cornerX, cornerY] = tagCorners[tagIndex];
             const pillAnchorX = centerX + cornerX * 214 * stageScale;
             return (

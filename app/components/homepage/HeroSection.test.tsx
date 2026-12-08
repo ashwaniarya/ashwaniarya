@@ -16,7 +16,8 @@ describe("HeroSection smoke", () => {
   });
 
   it("renders the hero scene hidden from assistive technology with every card", () => {
-    expect(renderedMarkup).toMatch(/aria-hidden="true" data-hero-scene-stage/);
+    const stageOpeningTag = renderedMarkup.match(/<div[^>]*\bdata-hero-scene-stage\b[^>]*>/)?.[0];
+    expect(stageOpeningTag).toContain('aria-hidden="true"');
     expect(renderedMarkup.match(/data-hero-scene-card="/g)).toHaveLength(getHeroSceneCards().length);
     expect(renderedMarkup).toContain("data-hero-scene-track");
   });

@@ -36,7 +36,7 @@ export function HeroSection() {
             homepageHeroPolicy.heroSceneShellClassName,
           ].join(" ")}
         >
-          <div className={homepageHeroPolicy.heroCopyFadeClassName}>
+          <div data-hero-copy className={homepageHeroPolicy.heroCopyFadeClassName}>
             <div className={homepageHeroPolicy.heroImageWrapperClassName}>
               <HomepageHeroProfileImage />
             </div>
