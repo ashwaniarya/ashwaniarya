@@ -20,6 +20,7 @@ import {
   homepageWorkHistorySectionCopyConfiguration,
 } from "@/app/config/homepageWorkHistoryConfiguration";
 import { getAllCaseStudies } from "@/app/config/portfolioCaseStudiesConfiguration";
+import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration";
 import { pulseboardCaseStudyConfiguration } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
 import {
   getAllSelectedWork,
@@ -46,6 +47,7 @@ const publicCopySurfaces: Record<string, unknown> = {
   selectedWorkSection: homepageSelectedWorkSectionCopyConfiguration,
   selectedWork: getAllSelectedWork(),
   caseStudies: getAllCaseStudies(),
+  heroScene: getHeroSceneCards(),
   pulseboard: pulseboardCaseStudyConfiguration,
   siteIdentity: siteIdentityConfiguration,
   footer: footerConfiguration,
