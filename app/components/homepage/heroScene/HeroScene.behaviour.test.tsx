@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration";
+import { homepageHeroPolicy } from "@/app/constants/policy";
 
 import { HeroScene } from "./HeroScene";
 
@@ -19,6 +20,7 @@ let pageContainer: HTMLDivElement;
 const firstCardSlot = () => pageContainer.querySelector<HTMLElement>(`[data-hero-scene-card="${firstCardSlug}"]`)!;
 const stage = () => pageContainer.querySelector<HTMLElement>("[data-hero-scene-stage]")!;
 const heroCopy = () => pageContainer.querySelector<HTMLElement>("[data-hero-copy]")!;
+const sceneTrack = () => pageContainer.querySelector<HTMLElement>("[data-hero-scene-track]")!;
 const isFirstCardFocused = () => firstCardSlot().dataset.state === "focused";
 
 function dispatchPointer(target: Element, type: "pointerover" | "pointerout", pointerType: string, relatedTarget: Element | null) {
@@ -68,6 +70,15 @@ describe("HeroScene focus behaviour", () => {
     expect(heroCopy().hasAttribute("inert")).toBe(true);
     focusFirstCardByTap();
     expect(isFirstCardFocused()).toBe(false);
+  });
+
+  it("marks the track focused so the hero copy fades at every breakpoint", () => {
+    focusFirstCardByTap();
+    expect(sceneTrack().dataset.heroSceneFocused).toBe("true");
+    expect(heroCopy().hasAttribute("inert")).toBe(true);
+    expect(homepageHeroPolicy.heroCopyFadeClassName.split(" ")).toContain("[[data-hero-scene-focused=true]_&]:opacity-[0.08]");
+    focusFirstCardByTap();
+    expect(sceneTrack().dataset.heroSceneFocused).toBe("false");
   });
 
   it.each(["mouse", "touch", "pen"])("focuses on a click from a %s pointer", (pointerType) => {
