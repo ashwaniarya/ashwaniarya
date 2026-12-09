@@ -4,7 +4,7 @@ import { meshGlowBackdropPolicy } from "@/app/constants/policy";
 
 export type MeshGlowBackdropProps = Readonly<{
   children: ReactNode;
-  /** Merged visual shell: border, bg-surfaceMuted, padding, shadow, rounded, etc. */
+  /** Merged visual shell: border, bg-surface, padding, shadow, rounded, etc. */
   className: string;
   /**
    * Let children overflow the shell (carousels that bleed to the viewport edge). The glows are then

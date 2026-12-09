@@ -1,8 +1,8 @@
 const editorialAccentMarkVariantClassNames = {
   horizontalTitle:
-    "block h-1 w-16 shrink-0 rounded-full bg-gradient-to-r from-accentPrimary via-accentHighlight to-accentSecondary",
+    "block h-1 w-16 shrink-0 rounded-full bg-gradient-to-r from-accentPrimary via-accentPrimary to-accentSecondary",
   verticalSection:
-    "mt-2 block h-8 w-1 shrink-0 rounded-full bg-gradient-to-b from-accentPrimary via-accentHighlight to-accentSecondary",
+    "mt-2 block h-8 w-1 shrink-0 rounded-full bg-gradient-to-b from-accentPrimary via-accentPrimary to-accentSecondary",
 } as const;
 
 export type EditorialAccentMarkVariant = keyof typeof editorialAccentMarkVariantClassNames;

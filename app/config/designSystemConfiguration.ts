@@ -35,10 +35,8 @@ export const designSystemColorTokens: ReadonlyArray<ColorToken> = [
   { name: "Accent Primary", variable: "--color-accent-primary", tailwindClass: "bg-accentPrimary" },
   { name: "Accent Secondary", variable: "--color-accent-secondary", tailwindClass: "bg-accentSecondary" },
   { name: "Border Default", variable: "--color-border-default", tailwindClass: "bg-borderDefault" },
-  { name: "Border Muted", variable: "--color-border-muted", tailwindClass: "bg-borderMuted" },
   { name: "Surface Elevated", variable: "--color-surface-elevated", tailwindClass: "bg-surfaceElevated" },
-  { name: "Surface Muted", variable: "--color-surface-muted", tailwindClass: "bg-surfaceMuted" },
-  { name: "Accent Highlight", variable: "--color-accent-highlight", tailwindClass: "bg-accentHighlight" },
+  { name: "Surface", variable: "--color-surface", tailwindClass: "bg-surface" },
   { name: "Glow Violet", variable: "--color-glow-violet", tailwindClass: "bg-glowViolet" },
   { name: "Glow Cyan", variable: "--color-glow-cyan", tailwindClass: "bg-glowCyan" },
 ] as const;

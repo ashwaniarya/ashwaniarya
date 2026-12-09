@@ -13,11 +13,9 @@
   --color-accent-primary: 95 205 180;
   --color-accent-secondary: 95 205 180;
   --color-border-default: 31 44 45;
-  --color-border-muted: 31 44 45;
 
   --color-surface-elevated: 19 27 29;
-  --color-surface-muted: 19 27 29;
-  --color-accent-highlight: 95 205 180;
+  --color-surface: 19 27 29;
   --color-glow-violet: 31 44 45;
   --color-glow-cyan: 31 44 45;
 
@@ -57,7 +55,7 @@ html {
 .drifting-glow-secondary {
   right: -25vmax;
   bottom: -35vmax;
-  background: radial-gradient(circle, rgb(var(--color-accent-highlight) / 0.07), transparent 65%);
+  background: radial-gradient(circle, rgb(var(--color-accent-primary) / 0.07), transparent 65%);
   animation-duration: 34s;
   animation-direction: alternate-reverse;
 }

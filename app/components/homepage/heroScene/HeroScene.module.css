@@ -111,7 +111,7 @@
 }
 
 .nameChip:hover {
-  background: rgb(var(--color-surface-muted));
+  background: rgb(var(--color-surface-elevated));
 }
 
 @keyframes appear { to { opacity: 1; } }
