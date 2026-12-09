@@ -75,11 +75,11 @@ export const homepageExperienceSectionPolicy = {
   timelineDotClassName:
     "absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accentPrimary bg-backgroundPage",
   timelineHeaderRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
-  timelineMetaClassName: "text-sm text-textSecondary",
+  timelineMetaClassName: "text-small text-textSecondary",
   timelineEngagementTagClassName:
-    "ml-2 inline-block rounded border border-borderDefault/70 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-textSecondary",
+    "ml-2 inline-block rounded border border-borderDefault/70 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-kicker text-textSecondary",
   timelineDetailListClassName: "mt-1.5 list-none space-y-1 p-0",
-  educationLineClassName: "mt-6 text-sm text-textSecondary",
+  educationLineClassName: "mt-6 text-small text-textSecondary",
 } as const;
 
 /** Homepage contact: channel list under mesh shell (matches stack section rhythm). */
@@ -88,8 +88,8 @@ export const homepageContactSectionPolicy = {
   channelListClassName: "mt-6 list-none space-y-4 p-0 sm:mt-8",
   channelRowClassName: "flex items-start gap-3 sm:gap-4",
   channelIconClassName: "mt-0.5 h-5 w-5 shrink-0 text-textSecondary",
-  channelLabelClassName: "w-28 shrink-0 text-sm font-medium text-textPrimary sm:w-32",
-  channelValueClassName: "min-w-0 flex-1 text-sm text-textSecondary",
+  channelLabelClassName: "w-28 shrink-0 text-small font-medium text-textPrimary sm:w-32",
+  channelValueClassName: "min-w-0 flex-1 text-small text-textSecondary",
 } as const;
 
 /** Editorial mesh surfaces (shared with work case study canvas). */
@@ -200,7 +200,7 @@ export const caseStudyProductChapterPolicy = {
   impactSnapshotPanelFrameClassName:
     "flex gap-3 overflow-hidden rounded-xl border border-borderDefault bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
   impactSnapshotHeadingClassName:
-    "text-xs font-semibold uppercase tracking-[0.14em] text-accentPrimary",
+    "text-caption font-semibold uppercase tracking-kicker text-accentPrimary",
   impactSnapshotMetricsGridClassName:
     "grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3",
   impactSnapshotMetricCellClassName:
@@ -210,7 +210,7 @@ export const caseStudyProductChapterPolicy = {
     "flex min-w-0 items-center gap-1.5",
   impactSnapshotMetricLabelRailClassName: editorialMicroRailClassName,
   impactSnapshotMetricLabelClassName:
-    "block min-w-0 truncate text-[11px] font-bold uppercase leading-none tracking-[0.1em] text-textSecondary",
+    "block min-w-0 truncate text-caption font-bold uppercase leading-none tracking-kicker text-textSecondary",
   impactSnapshotMetricValueClassName:
     "font-semibold tabular-nums tracking-tight text-textPrimary",
   /** Full-width figure inside prose column; matches chapter card chrome. */
@@ -257,7 +257,7 @@ export const button3DPolicy = {
   canvasVariants: ["primary", "card", "nav"] as ReadonlyArray<Button3DVariant>,
   variantClassName: {
     primary:
-      "relative inline-flex items-center justify-center rounded-full border border-accentPrimary/70 bg-surfaceElevated/70 px-7 py-3 text-sm font-semibold text-textPrimary shadow-sm backdrop-blur-sm transition-colors hover:border-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
+      "relative inline-flex items-center justify-center rounded-full border border-accentPrimary/70 bg-surfaceElevated/70 px-7 py-3 text-small font-semibold text-textPrimary shadow-sm backdrop-blur-sm transition-colors hover:border-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
     card:
       "relative block min-w-0 rounded-xl border border-borderDefault bg-gradient-to-b from-surfaceElevated to-backgroundPage p-5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_10px_30px_-18px_rgb(0_0_0/0.9)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accentPrimary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary motion-reduce:transition-none sm:p-6",
     nav:
@@ -267,7 +267,7 @@ export const button3DPolicy = {
     externalLink:
       "rounded-sm font-medium text-accentPrimary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
     pillLink:
-      "inline-flex items-center rounded-full border border-textSecondary/60 px-3.5 py-1.5 text-sm font-medium text-textPrimary transition-colors hover:border-accentPrimary/60 hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
+      "inline-flex items-center rounded-full border border-textSecondary/60 px-3.5 py-1.5 text-small font-medium text-textPrimary transition-colors hover:border-accentPrimary/60 hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
   } satisfies Record<Button3DVariant, string>,
 } as const;
 
@@ -298,22 +298,22 @@ export const homepageSelectedWorkSectionPolicy = {
   tileFigureClassName: "m-0 h-full w-full",
   tileCodePreviewPanelClassName: "flex h-full w-full items-stretch bg-surfaceElevated p-4",
   tileCodePreviewPreClassName:
-    "m-0 min-h-0 w-full flex-1 overflow-hidden whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-textSecondary [mask-image:linear-gradient(to_bottom,black_65%,transparent)]",
+    "m-0 min-h-0 w-full flex-1 overflow-hidden whitespace-pre-wrap font-mono text-caption text-textSecondary [mask-image:linear-gradient(to_bottom,black_65%,transparent)]",
   tileImageClassName:
     "block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none",
   tileImageSizes: "(min-width: 640px) 272px, 80vw",
   tileBodyClassName: "flex min-h-0 flex-1 flex-col gap-1.5 p-4",
-  tileKickerClassName: "text-[11px] font-semibold uppercase leading-tight tracking-[0.1em] text-accentPrimary",
-  tileTitleClassName: "text-lg font-semibold leading-snug text-textPrimary",
+  tileKickerClassName: "text-caption font-semibold uppercase tracking-kicker text-accentPrimary",
+  tileTitleClassName: "text-body font-semibold text-textPrimary",
   tilePrimaryLinkClassName:
     "work-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
-  tileTaglineClassName: "text-sm leading-snug text-textSecondary",
+  tileTaglineClassName: "text-small text-textSecondary",
   stackListClassName: "mt-auto flex list-none flex-wrap gap-1.5 p-0 pt-1",
   stackChipClassName:
-    "rounded-md border border-borderDefault bg-backgroundPage/60 px-2 py-0.5 text-[11px] leading-4 text-textSecondary",
+    "rounded-md border border-borderDefault bg-backgroundPage/60 px-2 py-0.5 text-caption text-textSecondary",
   tileMaxStackChips: 3,
   tileFooterClassName: "flex items-center justify-between gap-2 border-t border-borderDefault pt-2.5",
-  tileCaseStudyCueClassName: "inline-flex items-center gap-1 text-sm font-medium text-accentPrimary",
+  tileCaseStudyCueClassName: "inline-flex items-center gap-1 text-small font-medium text-accentPrimary",
   tileCaseStudyCueIconClassName: "h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none",
   tileSecondaryLinksClassName: "relative z-10 flex items-center gap-3",
   /** Must match `WORK_SCREENSHOT_WIDTH_PX` in `scripts/optimize-work-screenshots.mjs`. */
@@ -372,25 +372,25 @@ export const homepageProductionProofSectionPolicy = {
   metricLabelRowClassName: "flex min-w-0 items-center gap-1.5",
   metricLabelRailClassName: editorialMicroRailClassName,
   metricLabelClassName:
-    "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentPrimary [overflow-wrap:anywhere] sm:tracking-[0.1em]",
+    "block min-w-0 hyphens-auto text-caption font-bold uppercase tracking-kicker text-accentPrimary [overflow-wrap:anywhere]",
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
   metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
   metricBuiltAtPillClassName:
-    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-[11px] font-medium leading-4 text-textSecondary",
+    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-caption font-medium text-textSecondary",
   metricInProductionPillClassName:
-    "inline-flex items-center rounded-full border border-accentPrimary/50 bg-accentPrimary/10 px-2 py-0.5 text-[11px] font-medium leading-4 text-accentPrimary",
+    "inline-flex items-center rounded-full border border-accentPrimary/50 bg-accentPrimary/10 px-2 py-0.5 text-caption font-medium text-accentPrimary",
   metricValueClassName:
     "font-semibold tabular-nums tracking-tight text-textPrimary sm:text-h3",
 } as const;
 
 /** Pulseboard case study (`/work/pulseboard`): header link row, architecture lanes, fact cards, usage bars. */
 export const pulseboardCaseStudyPagePolicy = {
-  backLinkClassName: "inline-flex items-center gap-1.5 text-sm",
+  backLinkClassName: "inline-flex items-center gap-1.5 text-small",
   backLinkIconClassName: "h-4 w-4 shrink-0",
   kickerAndTitleStackClassName: "space-y-2",
   /** Micro-rail + kicker, mirroring the metric label rows (rail is `aria-hidden`). */
-  kickerRowClassName: "flex min-w-0 items-center gap-1.5 text-sm font-medium text-accentPrimary",
+  kickerRowClassName: "flex min-w-0 items-center gap-1.5 text-small font-medium text-accentPrimary",
   kickerRailClassName: editorialMicroRailClassName,
   headerLinkListClassName: "flex list-none flex-wrap items-center gap-2 p-0",
   /** Neither `primary` nor `pillLink` sets a gap, so icon spacing is added here. */
@@ -406,15 +406,15 @@ export const pulseboardCaseStudyPagePolicy = {
   diagramLanesStackClassName: "space-y-5",
   diagramLaneStackClassName: "space-y-2",
   diagramLaneLabelClassName:
-    "text-xs font-medium uppercase tracking-[0.1em] text-textSecondary",
+    "text-caption font-medium uppercase tracking-kicker text-textSecondary",
   diagramLaneListClassName: "flex list-none flex-col gap-6 p-0 sm:flex-row sm:gap-8",
   diagramLaneItemClassName: "relative min-w-0 sm:flex-1",
   /** Centred in the gap before its node: points down while lanes stack, right from `sm`. */
   diagramArrowIconClassName:
     "absolute -top-5 left-1/2 h-4 w-4 -translate-x-1/2 rotate-90 text-textSecondary sm:-left-6 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2 sm:rotate-0",
   diagramNodeClassName: "h-full w-full rounded-lg border px-3 py-2.5 text-center",
-  diagramNodeLabelClassName: "text-sm font-semibold text-textPrimary",
-  diagramNodeDetailClassName: "text-xs text-textSecondary",
+  diagramNodeLabelClassName: "text-small font-semibold text-textPrimary",
+  diagramNodeDetailClassName: "text-caption text-textSecondary",
   diagramToneClassNames: {
     application: {
       surfaceClassName: "border-accentPrimary/50 bg-accentPrimary/10",
@@ -431,16 +431,16 @@ export const pulseboardCaseStudyPagePolicy = {
   legendSwatchClassName: "h-3 w-3 shrink-0 rounded-sm border",
   iconBulletListClassName: "list-none space-y-1.5 p-0",
   iconBulletGridClassName: "grid list-none grid-cols-1 gap-x-4 gap-y-2 p-0 sm:grid-cols-2",
-  iconBulletItemClassName: "flex items-start gap-2 text-sm text-textSecondary",
+  iconBulletItemClassName: "flex items-start gap-2 text-small text-textSecondary",
   iconBulletIconClassName: "mt-0.5 h-4 w-4 shrink-0",
   behaviourIconClassName: "text-accentPrimary",
   limitIconClassName: "text-textSecondary",
-  decisionRecordListClassName: "grid list-none gap-2 p-0 text-sm sm:grid-cols-2",
+  decisionRecordListClassName: "grid list-none gap-2 p-0 text-small sm:grid-cols-2",
   factCardClassName:
     "min-w-0 rounded-lg border border-borderDefault/80 bg-surface/60 p-4",
-  factCardTitleRowClassName: "flex items-center gap-2 text-sm font-semibold text-textPrimary",
+  factCardTitleRowClassName: "flex items-center gap-2 text-small font-semibold text-textPrimary",
   factCardIconClassName: "h-[18px] w-[18px] shrink-0 text-accentPrimary",
-  factCardDescriptionClassName: "mt-1 text-sm text-textSecondary",
+  factCardDescriptionClassName: "mt-1 text-small text-textSecondary",
   designRuleGridClassName: "grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2",
   testTierGridClassName: "grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4",
   performanceCardsStackClassName: "space-y-4",
@@ -449,11 +449,11 @@ export const pulseboardCaseStudyPagePolicy = {
   performanceCardTitleRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   statGridClassName: "m-0 grid grid-cols-2 gap-3",
   statBoxClassName: "min-w-0 rounded-lg border border-borderDefault/70 p-3",
-  statLabelClassName: "text-xs text-textSecondary",
-  statValueClassName: "m-0 text-xl font-semibold tabular-nums text-textPrimary",
+  statLabelClassName: "text-caption text-textSecondary",
+  statValueClassName: "m-0 text-h3 font-semibold tabular-nums text-textPrimary",
   usageBarListClassName: "list-none space-y-3 p-0",
   usageBarGridClassName:
-    "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 text-sm",
+    "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1.5 text-small",
   usageBarLabelClassName: "min-w-0 text-textPrimary",
   usageBarSummaryClassName: "tabular-nums text-textSecondary",
   usageBarTrackClassName: "col-span-2 block h-2 overflow-hidden rounded-full bg-borderDefault/70",
@@ -461,11 +461,11 @@ export const pulseboardCaseStudyPagePolicy = {
   frameUsageFillClassName: "bg-accentSecondary",
   bundleUsageFillClassName: "bg-accentPrimary",
   highlightedChipClassName:
-    "rounded-full border border-accentPrimary/60 bg-accentPrimary/10 px-2.5 py-0.5 text-xs font-medium text-textPrimary",
+    "rounded-full border border-accentPrimary/60 bg-accentPrimary/10 px-2.5 py-0.5 text-caption font-medium text-textPrimary",
   ciJobChipClassName: `${homepageSelectedWorkSectionPolicy.stackChipClassName} font-mono`,
   labelledChipRowClassName: "flex flex-wrap items-center gap-x-2 gap-y-1.5",
-  chipRowLabelClassName: "text-xs text-textSecondary",
-  inlineIconLinkClassName: "inline-flex items-center gap-1 text-sm",
+  chipRowLabelClassName: "text-caption text-textSecondary",
+  inlineIconLinkClassName: "inline-flex items-center gap-1 text-small",
   inlineIconLinkIconClassName: "h-4 w-4 shrink-0",
 } as const;
 
@@ -482,7 +482,7 @@ export const caseStudyDemoVideoPolicy = {
   playButtonClassName:
     "group absolute inset-0 flex w-full items-end justify-start p-3 transition-colors hover:bg-black/5 focus-visible:outline-none narrowPhoneUp:p-4 sm:p-5 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accentPrimary",
   playButtonDiscClassName:
-    "flex items-center gap-2 rounded-full border border-white/25 bg-black/55 py-2.5 pl-3.5 pr-4 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-transform group-hover:scale-105 group-focus-visible:scale-105",
+    "flex items-center gap-2 rounded-full border border-white/25 bg-black/55 py-2.5 pl-3.5 pr-4 text-small font-semibold text-white shadow-lg backdrop-blur-md transition-transform group-hover:scale-105 group-focus-visible:scale-105",
   playButtonIconClassName: "h-5 w-5 shrink-0",
   durationLabelClassName: "tabular-nums text-white/70",
 } as const;
@@ -490,27 +490,27 @@ export const caseStudyDemoVideoPolicy = {
 /** Services section: Contra service cards plus the Custom application card and its inquiry dialog. */
 export const homepageServicesSectionPolicy = {
   cardClassName: "flex h-full flex-col gap-2 p-3.5! sm:p-5!",
-  cardTitleClassName: "text-sm sm:text-base font-semibold leading-snug text-textPrimary [overflow-wrap:anywhere]",
-  priceClassName: "text-xl font-semibold text-accentPrimary",
+  cardTitleClassName: "text-small sm:text-body font-semibold text-textPrimary [overflow-wrap:anywhere]",
+  priceClassName: "text-h3 font-semibold text-accentPrimary",
   tagRowClassName: "flex flex-wrap gap-1.5",
   tagClassName:
-    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-[11px] font-medium leading-4 text-textSecondary",
+    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-caption font-medium text-textSecondary",
   cardFooterClassName: "mt-auto pt-2",
   bookLinkClassName:
-    "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-[13px] font-medium text-accentPrimary sm:px-3.5 sm:text-sm transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
+    "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-small font-medium text-accentPrimary sm:px-3.5 transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   dialogClassName:
     "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
   dialogCloseButtonClassName:
     "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-textSecondary/60 text-textPrimary hover:border-accentPrimary hover:text-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   formStackClassName: "space-y-4",
-  fieldLabelClassName: "mb-1 block text-sm font-medium text-textPrimary",
+  fieldLabelClassName: "mb-1 block text-small font-medium text-textPrimary",
   fieldInputClassName:
-    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-base text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-400",
-  fieldErrorClassName: "mt-1 text-sm text-red-300",
+    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-400",
+  fieldErrorClassName: "mt-1 text-small text-red-300",
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",
   submitButtonClassName:
-    "inline-flex min-h-11 items-center justify-center rounded-full border border-accentPrimary/70 bg-accentPrimary/10 px-5 text-sm font-semibold text-textPrimary hover:bg-accentPrimary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary disabled:opacity-60",
-  statusClassName: "text-sm text-textSecondary",
+    "inline-flex min-h-11 items-center justify-center rounded-full border border-accentPrimary/70 bg-accentPrimary/10 px-5 text-small font-semibold text-textPrimary hover:bg-accentPrimary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary disabled:opacity-60",
+  statusClassName: "text-small text-textSecondary",
 } as const;
