@@ -189,7 +189,7 @@ export function HeroScene() {
             {focusedFeatureTags.map((featureTag, tagIndex) => {
               const tagPlacement = focusLayout.tags[tagIndex];
               return (
-                <g key={featureTag} color={focusedCard.accentColor}>
+                <g key={featureTag} color="rgb(var(--color-accent-primary))">
                   <circle
                     className={styles.connectorDot}
                     style={{ animationDelay: `${0.25 + tagIndex * 0.12}s` }}
