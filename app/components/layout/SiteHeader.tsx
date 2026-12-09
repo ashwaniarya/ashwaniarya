@@ -33,7 +33,7 @@ export function SiteHeader() {
         <Link
           href={`/#${homepageSectionAnchorConfiguration.homeSectionDomId}`}
           className={[
-            "inline-flex min-h-11 min-w-0 shrink-0 items-center text-sm font-semibold tracking-tight sm:min-h-0 sm:text-base",
+            "inline-flex min-h-11 min-w-0 shrink-0 items-center text-small font-semibold tracking-tight sm:min-h-0 sm:text-body",
             editorialGradientTitlePolicy.gradientTextClassName,
           ].join(" ")}
         >
