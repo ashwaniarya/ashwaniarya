@@ -44,7 +44,7 @@
 }
 
 .cardSlot[data-state="dimmed"] {
-  opacity: 0.12;
+  opacity: 0.2;
   filter: blur(1px);
 }
 
