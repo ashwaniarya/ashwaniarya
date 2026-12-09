@@ -27,7 +27,6 @@ const cardPlacements: readonly CardPlacement[] = [
 
 const tagCorners = [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const;
 const designStageWidth = 760;
-const focusDwellMilliseconds = 450;
 
 // Matches homepageHeroPolicy.heroCopyFadeClassName: opacity 1 - p * 2.2 reaches 0 here.
 const heroCopyHiddenProgress = 1 / 2.2;
@@ -39,13 +38,11 @@ export function HeroScene() {
   const heroSceneCards = getHeroSceneCards();
   const stageRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
-  const dwellTimerRef = useRef<number>(undefined);
   const scheduleWorldRenderRef = useRef(() => {});
   const [focusedCardIndex, setFocusedCardIndex] = useState<number | null>(null);
   const [stageSize, setStageSize] = useState({ width: designStageWidth, height: 560 });
 
   const releaseFocus = useCallback(() => {
-    window.clearTimeout(dwellTimerRef.current);
     setFocusedCardIndex(null);
   }, []);
 
@@ -143,11 +140,10 @@ export function HeroScene() {
   return (
     <div
       ref={stageRef}
-      aria-hidden="true"
       data-hero-scene-stage
+
       className={styles.stage}
       onClick={(event) => event.target === event.currentTarget && releaseFocus()}
-      onPointerLeave={(event) => event.pointerType === "mouse" && releaseFocus()}
     >
       <div className={styles.camera} style={{ transform: `scale(${stageScale})` }}>
         <div ref={worldRef} className={styles.world}>
@@ -161,12 +157,15 @@ export function HeroScene() {
                 className={styles.cardSlot}
                 data-state={focusedCardIndex === null ? "idle" : isFocused ? "focused" : "dimmed"}
                 style={{ transform: `translate3d(${placement.x}px, ${placement.y}px, ${placement.z}px) rotateY(${placement.rotateY}deg) rotateX(${placement.rotateX}deg)` } as CSSProperties}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "mouse" || isFocused) return;
-                  window.clearTimeout(dwellTimerRef.current);
-                  dwellTimerRef.current = window.setTimeout(() => setFocusedCardIndex(cardIndex), focusDwellMilliseconds);
+                role="button"
+                tabIndex={0}
+                aria-label={card.title}
+                aria-pressed={isFocused}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" && event.key !== " ") return;
+                  event.preventDefault();
+                  setFocusedCardIndex(isFocused ? null : cardIndex);
                 }}
-                onPointerLeave={() => window.clearTimeout(dwellTimerRef.current)}
                 onClick={() => setFocusedCardIndex(isFocused ? null : cardIndex)}
               >
                 <HeroSceneCard card={card} floatDelaySeconds={cardIndex * 0.7} />
@@ -177,7 +176,7 @@ export function HeroScene() {
       </div>
       {focusedCard ? (
         <div key={focusedCard.slug} className={styles.focusOverlay} onClick={releaseFocus}>
-          <svg className={styles.connectors} width={stageSize.width} height={stageSize.height}>
+          <svg aria-hidden="true" className={styles.connectors} width={stageSize.width} height={stageSize.height}>
             {focusedFeatureTags.map((featureTag, tagIndex) => {
               const [cornerX, cornerY] = tagCorners[tagIndex];
               return (

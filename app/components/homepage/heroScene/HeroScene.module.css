@@ -32,6 +32,8 @@
   left: -118px;
   top: -72px;
   cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
   opacity: 0.55;
   transition: opacity 0.4s ease, filter 0.4s ease;
 }
