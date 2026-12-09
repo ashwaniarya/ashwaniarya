@@ -234,6 +234,15 @@ Test tier: unit. File `app/config/colorContrast.test.ts` (under `app/`, so vites
 - `accent-secondary` is not tested as text, because it is never used as text.
 - Fail with a message naming the pair and the ratio. Add one negative case to prove the check fires: a known failing pair such as `#777777` on white must report < 4.5.
 
+### 7.9 Builder check: settled calls
+
+1. Rollout **(our call)**: all PRs stack onto an integration branch `design/porcelain-cobalt`. Main gets ONE merge at the end, after a full visual pass. Production never shows half-light, half-dark.
+2. Border alpha **(our call)**: the "border alpha >= /70" rule covers `borderDefault` only. Accent borders (e.g. `policy.ts:428` `accentSecondary/50`, `accentPrimary/40`) keep their alpha, re-checked visually.
+3. Bordered panels **(our call)**: panels on `bg-backgroundPage` (e.g. `projectSectionPolicy.panelBaseClassName`) become `bg-surface` (white), per goal G1.
+4. Text tokens **(our call)**: `@theme` text tokens carry size and line-height only. Weight and tracking stay in Typography variants, so `text-h3` reuses (`policy.ts` :388, :457, :498) do not change weight.
+5. Breakpoint sizes **(our call)**: breakpoint-prefixed sizes (`sm:text-base` etc.) map by the same table as base sizes.
+6. Dimmed hero-card opacity 0.12 **(our call)**: the builder sets the floor at the visual pass using 1280 and 375 screenshots. Cards must stay visible.
+
 ## 8. What is left to the builder
 
 - PR slicing. Suggested order: (1) tokens plus contrast test, (2) token collapse renames in `policy.ts` and components, (3) font and type scale, (4) hero scene, (5) `/design-system` page config. Keep renames apart from value changes where the size allows.
