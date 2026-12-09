@@ -7,10 +7,10 @@ describe("NavigationLabel", () => {
   it("emits nav label classes including uppercase and text-inherit", () => {
     const html = renderToStaticMarkup(<NavigationLabel>Home</NavigationLabel>);
     expect(html).toContain("uppercase");
-    expect(html).toContain("text-xs");
-    expect(html).toContain("sm:text-sm");
+    expect(html).toContain("text-caption");
+    expect(html).toContain("sm:text-small");
     expect(html).toContain("text-inherit");
-    expect(html).toContain("tracking-[0.12em]");
+    expect(html).toContain("tracking-kicker");
     expect(html).toContain("Home");
   });
 });

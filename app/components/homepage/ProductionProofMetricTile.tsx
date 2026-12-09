@@ -29,7 +29,7 @@ export function ProductionProofMetricTile({ metric }: ProductionProofMetricTileP
           </span>
         </div>
         <BodyText
-          size="lg"
+          size="base"
           className={[
             homepageProductionProofSectionPolicy.metricValueClassName,
             homepageScrollHighlightPolicy.keyFigureClassName,

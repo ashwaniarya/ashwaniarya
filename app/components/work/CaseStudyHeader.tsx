@@ -30,7 +30,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
       >
         {caseStudy.title}
       </Heading>
-      <BodyText size="lg" className="text-textSecondary">{caseStudy.summary}</BodyText>
+      <BodyText size="base" className="text-textSecondary">{caseStudy.summary}</BodyText>
       <div className="flex flex-col gap-2 border-t border-borderDefault/60 pt-4">
         <div className="flex flex-wrap gap-x-6 gap-y-1">
           {metaLineParts.map((metaLinePart, index) => (
