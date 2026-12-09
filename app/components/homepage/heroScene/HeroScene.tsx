@@ -69,8 +69,6 @@ export function HeroScene() {
       const scrollProgress = heroSceneScrollProgress({
         trackTop: trackRect.top,
         trackHeight: trackRect.height,
-        stageTop: stageRect.top,
-        stageHeight: stage.offsetHeight,
         prefersReducedMotion,
       });
       const eased = easeInOutQuad(scrollProgress);
