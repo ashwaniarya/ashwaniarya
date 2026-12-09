@@ -26,8 +26,6 @@ const config: Config = {
         borderDefault: "rgb(var(--color-border-default) / <alpha-value>)",
         surfaceElevated: "rgb(var(--color-surface-elevated) / <alpha-value>)",
         surface: "rgb(var(--color-surface) / <alpha-value>)",
-        glowViolet: "rgb(var(--color-glow-violet) / <alpha-value>)",
-        glowCyan: "rgb(var(--color-glow-cyan) / <alpha-value>)",
       },
       borderRadius: {
         sm: "var(--radius-sm)",

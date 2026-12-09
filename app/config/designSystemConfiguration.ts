@@ -38,8 +38,6 @@ export const designSystemColorTokens: ReadonlyArray<ColorToken> = [
   { name: "Border Default", variable: "--color-border-default", tailwindClass: "bg-borderDefault" },
   { name: "Surface Elevated", variable: "--color-surface-elevated", tailwindClass: "bg-surfaceElevated" },
   { name: "Surface", variable: "--color-surface", tailwindClass: "bg-surface" },
-  { name: "Glow Violet", variable: "--color-glow-violet", tailwindClass: "bg-glowViolet" },
-  { name: "Glow Cyan", variable: "--color-glow-cyan", tailwindClass: "bg-glowCyan" },
 ] as const;
 
 export const designSystemTypographyTokens: ReadonlyArray<TypographyToken> = [

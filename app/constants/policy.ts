@@ -224,10 +224,10 @@ export const caseStudyProductChapterPolicy = {
 
 /** Mesh orb strengths — lower = less color bleed through typography. */
 export const meshGlowBackdropPolicy = {
-  violetOrbClassName:
-    "pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-glowViolet/16 blur-3xl",
-  cyanOrbClassName:
-    "pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-glowCyan/14 blur-3xl",
+  primaryOrbClassName:
+    "pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-accentPrimary/8 blur-3xl",
+  secondaryOrbClassName:
+    "pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accentSecondary/6 blur-3xl",
   accentWashOrbClassName:
     "pointer-events-none absolute left-1/2 top-1/3 h-48 w-96 -translate-x-1/2 rounded-full bg-accentPrimary/7 blur-3xl",
 } as const;

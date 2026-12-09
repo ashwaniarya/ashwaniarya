@@ -16,13 +16,13 @@ export type MeshGlowBackdropProps = Readonly<{
 }>;
 
 /**
- * Violet + cyan mesh glows + soft accent wash — same atmosphere as case study reading canvas.
+ * Cobalt + magenta mesh glows + soft accent wash — same atmosphere as case study reading canvas.
  */
 export function MeshGlowBackdrop({ children, className, bleed = false, backdrop }: MeshGlowBackdropProps) {
   const glows = (
     <>
-      <div aria-hidden className={meshGlowBackdropPolicy.violetOrbClassName} />
-      <div aria-hidden className={meshGlowBackdropPolicy.cyanOrbClassName} />
+      <div aria-hidden className={meshGlowBackdropPolicy.primaryOrbClassName} />
+      <div aria-hidden className={meshGlowBackdropPolicy.secondaryOrbClassName} />
       <div aria-hidden className={meshGlowBackdropPolicy.accentWashOrbClassName} />
     </>
   );
