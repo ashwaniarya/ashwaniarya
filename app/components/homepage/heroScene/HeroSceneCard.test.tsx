@@ -23,11 +23,10 @@ describe("HeroSceneCard", () => {
     expect(new Set(heroSceneCards.map((card) => card.cardVariant)).size).toBe(11);
   });
 
-  it("renders poster cards with their word and background", () => {
+  it("renders poster cards with their word", () => {
     const trinetraCard = heroSceneCards.find((card) => card.slug === "trinetra")!;
     const renderedMarkup = renderToStaticMarkup(<HeroSceneCard card={trinetraCard} />);
     expect(renderedMarkup).toContain("TRINETRA");
-    expect(renderedMarkup).toContain(trinetraCard.posterBackgroundColor!);
   });
 
   it("renders the final counter value before any animation runs", () => {

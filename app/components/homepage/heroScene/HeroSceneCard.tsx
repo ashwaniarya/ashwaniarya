@@ -134,7 +134,7 @@ function CardBody({ card }: Readonly<{ card: ResolvedHeroSceneCard }>) {
       );
     case "poster":
       return (
-        <div className={styles.poster} style={{ background: card.posterBackgroundColor }}>
+        <div className={styles.poster}>
           <span className={styles.posterWord}>{card.posterWord}</span>
           <span className={styles.posterRule} />
           <span className={styles.posterShine} />

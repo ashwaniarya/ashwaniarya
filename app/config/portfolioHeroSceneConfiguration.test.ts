@@ -41,3 +41,19 @@ describe("hero scene cards", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 });
+
+describe("hero scene accents", () => {
+  const systemAccents = ["#6B3FD0", "#00776A", "#B3125F", "#0B4FD6"];
+  const accentColors = getHeroSceneCards().map((card) => card.accentColor);
+
+  it("uses only the four system accents, three cards each", () => {
+    for (const accentColor of accentColors) expect(systemAccents).toContain(accentColor);
+    for (const systemAccent of systemAccents) {
+      expect(accentColors.filter((accentColor) => accentColor === systemAccent)).toHaveLength(3);
+    }
+  });
+
+  it("never gives two neighbouring cards the same accent", () => {
+    accentColors.slice(1).forEach((accentColor, index) => expect(accentColor).not.toBe(accentColors[index]));
+  });
+});
