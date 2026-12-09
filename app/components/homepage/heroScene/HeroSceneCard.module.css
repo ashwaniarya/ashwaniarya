@@ -252,7 +252,7 @@
 }
 
 .posterWord {
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.18em;
