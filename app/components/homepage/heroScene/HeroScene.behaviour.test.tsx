@@ -4,6 +4,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration";
+import { homepageHeroPolicy } from "@/app/constants/policy";
 
 import { HeroScene } from "./HeroScene";
 
@@ -19,6 +20,7 @@ let pageContainer: HTMLDivElement;
 const firstCardSlot = () => pageContainer.querySelector<HTMLElement>(`[data-hero-scene-card="${firstCardSlug}"]`)!;
 const stage = () => pageContainer.querySelector<HTMLElement>("[data-hero-scene-stage]")!;
 const heroCopy = () => pageContainer.querySelector<HTMLElement>("[data-hero-copy]")!;
+const sceneTrack = () => pageContainer.querySelector<HTMLElement>("[data-hero-scene-track]")!;
 const isFirstCardFocused = () => firstCardSlot().dataset.state === "focused";
 
 function dispatchPointer(target: Element, type: "pointerover" | "pointerout", pointerType: string, relatedTarget: Element | null) {
@@ -54,21 +56,42 @@ describe("HeroScene focus behaviour", () => {
     vi.unstubAllGlobals();
   });
 
-  it("focuses a card after a 450ms mouse dwell and hides the hero copy from the keyboard", () => {
+  it("does nothing on mouse hover, however long the dwell", () => {
     dispatchPointer(firstCardSlot(), "pointerover", "mouse", null);
-    act(() => vi.advanceTimersByTime(449));
+    act(() => vi.advanceTimersByTime(2000));
     expect(isFirstCardFocused()).toBe(false);
-    act(() => vi.advanceTimersByTime(1));
-    expect(isFirstCardFocused()).toBe(true);
-    expect(heroCopy().hasAttribute("inert")).toBe(true);
+    expect(heroCopy().hasAttribute("inert")).toBe(false);
   });
 
-  it("does not focus when the mouse leaves before the dwell ends", () => {
-    dispatchPointer(firstCardSlot(), "pointerover", "mouse", null);
-    act(() => vi.advanceTimersByTime(300));
-    dispatchPointer(firstCardSlot(), "pointerout", "mouse", stage());
-    act(() => vi.advanceTimersByTime(500));
+  it("focuses on click, hides the hero copy, and releases on a second click", () => {
+    focusFirstCardByTap();
+    expect(isFirstCardFocused()).toBe(true);
+    expect(firstCardSlot().getAttribute("aria-pressed")).toBe("true");
+    expect(heroCopy().hasAttribute("inert")).toBe(true);
+    focusFirstCardByTap();
     expect(isFirstCardFocused()).toBe(false);
+  });
+
+  it("marks the track focused so the hero copy fades at every breakpoint", () => {
+    focusFirstCardByTap();
+    expect(sceneTrack().dataset.heroSceneFocused).toBe("true");
+    expect(heroCopy().hasAttribute("inert")).toBe(true);
+    expect(homepageHeroPolicy.heroCopyFadeClassName.split(" ")).toContain("[[data-hero-scene-focused=true]_&]:opacity-[0.08]");
+    focusFirstCardByTap();
+    expect(sceneTrack().dataset.heroSceneFocused).toBe("false");
+  });
+
+  it.each(["mouse", "touch", "pen"])("focuses on a click from a %s pointer", (pointerType) => {
+    const click = new MouseEvent("click", { bubbles: true });
+    Object.defineProperty(click, "pointerType", { value: pointerType });
+    act(() => firstCardSlot().dispatchEvent(click));
+    expect(isFirstCardFocused()).toBe(true);
+  });
+
+  it.each(["Enter", " "])("focuses a card from the keyboard with %j", (key) => {
+    expect(firstCardSlot().tabIndex).toBe(0);
+    act(() => firstCardSlot().dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true })));
+    expect(isFirstCardFocused()).toBe(true);
   });
 
   it("releases focus on Escape and restores the hero copy", () => {
@@ -87,11 +110,16 @@ describe("HeroScene focus behaviour", () => {
     expect(isFirstCardFocused()).toBe(false);
   });
 
-  it("releases focus when the mouse leaves the stage but not when a touch does", () => {
+  it("keeps focus when the mouse or a touch leaves the stage", () => {
     focusFirstCardByTap();
     dispatchPointer(stage(), "pointerout", "touch", document.body);
-    expect(isFirstCardFocused()).toBe(true);
     dispatchPointer(stage(), "pointerout", "mouse", document.body);
+    expect(isFirstCardFocused()).toBe(true);
+  });
+
+  it("releases focus on a click on the empty stage", () => {
+    focusFirstCardByTap();
+    act(() => stage().dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expect(isFirstCardFocused()).toBe(false);
   });
 });

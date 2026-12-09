@@ -14,8 +14,9 @@ export const homepageHeroPolicy = {
   heroProfileRasterImageClassName: "rounded-full object-cover",
   heroTitleStackClassName: "flex flex-col items-center gap-3 sm:gap-4",
   heroSceneTrackClassName: "ml-[calc(50%-50vw)] w-screen",
+  /** `overflow-clip!` beats the backdrop's overflow-hidden: a hidden box is still scrollable, so Tab onto an off-screen card scrolled it sideways. */
   heroSceneShellClassName:
-    "md:flex md:min-h-[calc(100vh-7.5rem)] md:flex-col md:justify-center [&>div.z-10]:pointer-events-none [&_a]:pointer-events-auto [&_h1]:pointer-events-auto [&_p]:pointer-events-auto",
+    "overflow-clip! md:flex md:min-h-[calc(100vh-7.5rem)] md:flex-col md:justify-center [&>div.z-10]:pointer-events-none [&_a]:pointer-events-auto [&_h1]:pointer-events-auto [&_p]:pointer-events-auto",
   heroCopyFadeClassName:
     "opacity-[max(0,calc(1-var(--hero-scene-progress,0)*2.2))] transition-opacity duration-300 [[data-hero-scene-focused=true]_&]:opacity-[0.08]",
   heroTextStackSpacingClassName: "prose-rhythm",

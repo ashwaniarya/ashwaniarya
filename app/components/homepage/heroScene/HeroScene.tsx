@@ -6,6 +6,7 @@ import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration"
 
 import { HeroSceneCard } from "./HeroSceneCard";
 import styles from "./HeroScene.module.css";
+import { heroSceneFocusLayout } from "./heroSceneFocusLayout";
 import { heroSceneScrollProgress } from "./heroSceneScrollProgress";
 
 type CardPlacement = Readonly<{ x: number; y: number; z: number; rotateY: number; rotateX: number }>;
@@ -25,9 +26,8 @@ const cardPlacements: readonly CardPlacement[] = [
   { x: 0, y: 0, z: -950, rotateY: 0, rotateX: 0 },
 ];
 
-const tagCorners = [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const;
+const maxFeatureTags = 4;
 const designStageWidth = 760;
-const focusDwellMilliseconds = 450;
 
 // Matches homepageHeroPolicy.heroCopyFadeClassName: opacity 1 - p * 2.2 reaches 0 here.
 const heroCopyHiddenProgress = 1 / 2.2;
@@ -39,13 +39,12 @@ export function HeroScene() {
   const heroSceneCards = getHeroSceneCards();
   const stageRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
-  const dwellTimerRef = useRef<number>(undefined);
   const scheduleWorldRenderRef = useRef(() => {});
   const [focusedCardIndex, setFocusedCardIndex] = useState<number | null>(null);
   const [stageSize, setStageSize] = useState({ width: designStageWidth, height: 560 });
+  const [focusedCardHeight, setFocusedCardHeight] = useState(144);
 
   const releaseFocus = useCallback(() => {
-    window.clearTimeout(dwellTimerRef.current);
     setFocusedCardIndex(null);
   }, []);
 
@@ -117,6 +116,17 @@ export function HeroScene() {
     };
   }, [releaseFocus]);
 
+  const stageScale = Math.min(1.5, stageSize.width / designStageWidth);
+  const focusedCard = focusedCardIndex === null ? null : heroSceneCards[focusedCardIndex];
+  const focusedFeatureTags = focusedCard?.featureTags.slice(0, maxFeatureTags) ?? [];
+  const focusLayout = heroSceneFocusLayout({
+    stageWidth: stageSize.width,
+    stageHeight: stageSize.height,
+    stageScale,
+    focusedCardHeight,
+    tagCount: focusedFeatureTags.length,
+  });
+
   useEffect(() => {
     const stage = stageRef.current;
     const world = worldRef.current;
@@ -128,26 +138,21 @@ export function HeroScene() {
     if (isFocused) {
       track?.querySelector("[data-hero-copy]")?.setAttribute("inert", "");
       const placement = placementFor(focusedCardIndex);
-      world.style.transform = `translateZ(260px) rotateX(${-placement.rotateX}deg) rotateY(${-placement.rotateY}deg) translate3d(${-placement.x}px, ${-placement.y}px, ${-placement.z}px)`;
+      const focusedFace = stage.querySelectorAll<HTMLElement>("[data-hero-scene-card-face]")[focusedCardIndex];
+      if (focusedFace?.offsetHeight) setFocusedCardHeight(focusedFace.offsetHeight);
+      world.style.transform = `translateZ(${focusLayout.focusDepth}px) rotateX(${-placement.rotateX}deg) rotateY(${-placement.rotateY}deg) translate3d(${-placement.x}px, ${-placement.y}px, ${-placement.z}px)`;
     } else {
       scheduleWorldRenderRef.current();
     }
-  }, [focusedCardIndex]);
-
-  const stageScale = Math.min(1.5, stageSize.width / designStageWidth);
-  const centerX = stageSize.width / 2;
-  const centerY = stageSize.height / 2;
-  const focusedCard = focusedCardIndex === null ? null : heroSceneCards[focusedCardIndex];
-  const focusedFeatureTags = focusedCard?.featureTags.slice(0, tagCorners.length) ?? [];
+  }, [focusedCardIndex, focusLayout.focusDepth]);
 
   return (
     <div
       ref={stageRef}
-      aria-hidden="true"
       data-hero-scene-stage
+
       className={styles.stage}
       onClick={(event) => event.target === event.currentTarget && releaseFocus()}
-      onPointerLeave={(event) => event.pointerType === "mouse" && releaseFocus()}
     >
       <div className={styles.camera} style={{ transform: `scale(${stageScale})` }}>
         <div ref={worldRef} className={styles.world}>
@@ -161,12 +166,15 @@ export function HeroScene() {
                 className={styles.cardSlot}
                 data-state={focusedCardIndex === null ? "idle" : isFocused ? "focused" : "dimmed"}
                 style={{ transform: `translate3d(${placement.x}px, ${placement.y}px, ${placement.z}px) rotateY(${placement.rotateY}deg) rotateX(${placement.rotateX}deg)` } as CSSProperties}
-                onPointerEnter={(event) => {
-                  if (event.pointerType !== "mouse" || isFocused) return;
-                  window.clearTimeout(dwellTimerRef.current);
-                  dwellTimerRef.current = window.setTimeout(() => setFocusedCardIndex(cardIndex), focusDwellMilliseconds);
+                role="button"
+                tabIndex={0}
+                aria-label={card.title}
+                aria-pressed={isFocused}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" && event.key !== " ") return;
+                  event.preventDefault();
+                  setFocusedCardIndex(isFocused ? null : cardIndex);
                 }}
-                onPointerLeave={() => window.clearTimeout(dwellTimerRef.current)}
                 onClick={() => setFocusedCardIndex(isFocused ? null : cardIndex)}
               >
                 <HeroSceneCard card={card} floatDelaySeconds={cardIndex * 0.7} />
@@ -177,40 +185,40 @@ export function HeroScene() {
       </div>
       {focusedCard ? (
         <div key={focusedCard.slug} className={styles.focusOverlay} onClick={releaseFocus}>
-          <svg className={styles.connectors} width={stageSize.width} height={stageSize.height}>
+          <svg aria-hidden="true" className={styles.connectors} width={stageSize.width} height={stageSize.height}>
             {focusedFeatureTags.map((featureTag, tagIndex) => {
-              const [cornerX, cornerY] = tagCorners[tagIndex];
+              const tagPlacement = focusLayout.tags[tagIndex];
               return (
                 <g key={featureTag} color={focusedCard.accentColor}>
                   <circle
                     className={styles.connectorDot}
                     style={{ animationDelay: `${0.25 + tagIndex * 0.12}s` }}
-                    cx={centerX + cornerX * 118 * stageScale}
-                    cy={centerY + cornerY * 72 * stageScale}
+                    cx={tagPlacement.dotX}
+                    cy={tagPlacement.dotY}
                     r="3.5"
                   />
                   <path
                     pathLength={1}
                     className={styles.connectorLine}
                     style={{ animationDelay: `${0.25 + tagIndex * 0.12}s` }}
-                    d={`M${centerX + cornerX * 118 * stageScale} ${centerY + cornerY * 72 * stageScale}L${centerX + cornerX * 210 * stageScale} ${centerY + cornerY * 150 * stageScale}`}
+                    d={`M${tagPlacement.dotX} ${tagPlacement.dotY}L${tagPlacement.lineEndX} ${tagPlacement.lineEndY}`}
                   />
                 </g>
               );
             })}
           </svg>
           {focusedFeatureTags.map((featureTag, tagIndex) => {
-            const [cornerX, cornerY] = tagCorners[tagIndex];
-            const pillAnchorX = centerX + cornerX * 214 * stageScale;
+            const tagPlacement = focusLayout.tags[tagIndex];
             return (
               <span
                 key={featureTag}
                 className={styles.tagPill}
-                data-side={cornerX < 0 ? "left" : "right"}
+                data-side={tagPlacement.side}
                 style={{
-                  left: pillAnchorX,
-                  top: centerY + cornerY * 150 * stageScale,
-                  maxWidth: (cornerX < 0 ? pillAnchorX : stageSize.width - pillAnchorX) - 8,
+                  left: tagPlacement.pillX,
+                  top: tagPlacement.pillY,
+                  maxWidth: tagPlacement.pillMaxWidth,
+                  translate: tagPlacement.pillTranslate,
                   animationDelay: `${0.35 + tagIndex * 0.12}s`,
                 }}
               >
@@ -223,7 +231,7 @@ export function HeroScene() {
             href={focusedCard.linkHref}
             tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
-            style={{ top: centerY + 128 * stageScale, borderColor: focusedCard.accentColor }}
+            style={{ top: focusLayout.chipTop, borderColor: focusedCard.accentColor }}
             {...(focusedCard.linkHref.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
           >
             {focusedCard.title} ↗
