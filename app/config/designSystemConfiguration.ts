@@ -41,14 +41,12 @@ export const designSystemColorTokens: ReadonlyArray<ColorToken> = [
 ] as const;
 
 export const designSystemTypographyTokens: ReadonlyArray<TypographyToken> = [
-  { name: "Heading 1", tailwindClass: "text-3xl font-semibold leading-tight tracking-tight", sampleText: "Heading 1" },
-  { name: "Heading 2", tailwindClass: "text-2xl font-semibold leading-tight tracking-tight", sampleText: "Heading 2" },
-  { name: "Heading 3", tailwindClass: "text-xl font-semibold leading-snug", sampleText: "Heading 3" },
-  { name: "Heading 4", tailwindClass: "text-lg font-semibold leading-snug", sampleText: "Heading 4" },
-  { name: "Body Large", tailwindClass: "text-lg leading-7", sampleText: "Body large text" },
-  { name: "Body Base", tailwindClass: "text-base leading-6", sampleText: "Body base text" },
-  { name: "Body Small", tailwindClass: "text-sm leading-5", sampleText: "Body small text" },
-  { name: "Caption", tailwindClass: "text-xs leading-4 text-textSecondary", sampleText: "Caption text" },
+  { name: "Heading 1", tailwindClass: "text-h1 font-semibold tracking-[-0.02em]", sampleText: "Heading 1" },
+  { name: "Heading 2", tailwindClass: "text-h2 font-semibold tracking-[-0.01em]", sampleText: "Heading 2" },
+  { name: "Heading 3", tailwindClass: "text-h3 font-semibold", sampleText: "Heading 3" },
+  { name: "Body", tailwindClass: "text-body", sampleText: "Body text" },
+  { name: "Small", tailwindClass: "text-small", sampleText: "Small text" },
+  { name: "Caption", tailwindClass: "text-caption text-textSecondary", sampleText: "Caption text" },
 ] as const;
 
 export const designSystemSpacingTokens: ReadonlyArray<SpacingToken> = [
