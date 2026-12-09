@@ -9,7 +9,6 @@ import {
   editorialGradientTitlePolicy,
   homepageAnchoredSectionScrollMarginPolicy,
   homepageHeroPolicy,
-  meshEditorialSurfacePolicy,
 } from "@/app/constants/policy";
 import { BodyText, Heading } from "@/design-system/tokens/Typography";
 
@@ -30,9 +29,7 @@ export function HeroSection() {
         <MeshGlowBackdrop
           backdrop={<HeroScene />}
           className={[
-            meshEditorialSurfacePolicy.shellBaseClassName,
-            meshEditorialSurfacePolicy.homepageMeshShellShadowClassName,
-            meshEditorialSurfacePolicy.homepageHeroPaddingClassName,
+            "px-2 py-5 narrowPhoneUp:px-4 narrowPhoneUp:py-6 sm:px-8 sm:py-8",
             homepageHeroPolicy.heroSceneShellClassName,
           ].join(" ")}
         >

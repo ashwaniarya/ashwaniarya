@@ -1,5 +1,5 @@
 export const homepageHeroPolicy = {
-  heroSectionSpacingClassName: "space-y-4",
+  heroSectionSpacingClassName: "space-y-4 [html:has(&)]:overflow-x-clip",
   heroImageWrapperClassName:
     "mx-auto flex h-[176px] w-[176px] items-center justify-center rounded-full border border-borderDefault bg-backgroundPage/80 shadow-sm",
   heroImageSizePx: 160,
@@ -13,7 +13,7 @@ export const homepageHeroPolicy = {
   heroProfileImageSizes: "176px",
   heroProfileRasterImageClassName: "rounded-full object-cover",
   heroTitleStackClassName: "flex flex-col items-center gap-3 sm:gap-4",
-  heroSceneTrackClassName: "md:h-[250vh]",
+  heroSceneTrackClassName: "ml-[calc(50%-50vw)] w-screen md:h-[250vh]",
   heroSceneShellClassName:
     "md:sticky md:top-[6.5rem] md:flex md:min-h-[calc(100vh-7.5rem)] md:flex-col md:justify-center [&>div.z-10]:pointer-events-none [&_a]:pointer-events-auto [&_h1]:pointer-events-auto [&_p]:pointer-events-auto",
   heroCopyFadeClassName:
@@ -21,9 +21,9 @@ export const homepageHeroPolicy = {
   heroTextStackSpacingClassName: "prose-rhythm",
   heroTextAlignmentClassName: "text-center",
   heroTextWrapperClassName: "mx-auto w-full max-w-2xl",
-  /** Frosted panel so copy stays legible over mesh glow orbs. */
+  /** Soft radial scrim (no box) so copy stays legible over the cards. */
   heroTextContrastPanelClassName:
-    "rounded-xl bg-surfaceElevated/95 px-4 py-3 shadow-sm ring-1 ring-borderDefault/70 backdrop-blur-sm narrowPhoneUp:px-5 narrowPhoneUp:py-4 sm:px-6 sm:py-5",
+    "bg-[radial-gradient(ellipse_at_center,rgb(var(--color-background-page)/0.85)_0%,transparent_70%)] px-4 py-8 sm:px-8 sm:py-12",
 } as const;
 
 export const projectSectionPolicy = {
