@@ -18,8 +18,7 @@ function ColorSwatch({
   variable,
   tailwindClass,
 }: Readonly<{ name: string; variable: string; tailwindClass: string }>) {
-  const isDarkToken =
-    name.includes("Text") || name.includes("Accent") || name.includes("Glow");
+  const isDarkToken = name.includes("Text") || name.includes("Accent");
   return (
     <div className="flex flex-col gap-2">
       <div
