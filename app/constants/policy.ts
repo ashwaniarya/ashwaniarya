@@ -380,12 +380,8 @@ export const homepageProductionProofSectionPolicy = {
     "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-[11px] font-medium leading-4 text-textSecondary",
   metricInProductionPillClassName:
     "inline-flex items-center rounded-full border border-accentPrimary/50 bg-accentPrimary/10 px-2 py-0.5 text-[11px] font-medium leading-4 text-accentPrimary",
-  /**
-   * Sits on top of `BodyText size="lg"` (`text-lg`). Only the `sm:` variant sets a size, so there
-   * is no same-variant font-size collision with the primitive's own class.
-   */
   metricValueClassName:
-    "font-semibold tabular-nums tracking-tight text-textPrimary sm:text-2xl",
+    "font-semibold tabular-nums tracking-tight text-textPrimary sm:text-h3",
 } as const;
 
 /** Pulseboard case study (`/work/pulseboard`): header link row, architecture lanes, fact cards, usage bars. */
