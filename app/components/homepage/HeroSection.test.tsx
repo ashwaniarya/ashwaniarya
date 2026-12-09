@@ -22,4 +22,10 @@ describe("HeroSection smoke", () => {
     expect(renderedMarkup.match(/data-hero-scene-card="/g)).toHaveLength(getHeroSceneCards().length);
     expect(renderedMarkup).toContain("data-hero-scene-track");
   });
+
+  // jsdom has no layout, so focus() never scrolls; pin the class that stops the real browser doing it.
+  it("clips the scene shell so Tab focus cannot scroll it sideways", () => {
+    const shellOpeningTag = renderedMarkup.match(/<div data-hero-scene-track[^>]*><div[^>]*>/)?.[0];
+    expect(shellOpeningTag?.split(/["\s]/)).toContain("overflow-clip!");
+  });
 });
