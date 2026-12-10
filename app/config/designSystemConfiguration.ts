@@ -66,6 +66,10 @@ export const designSystemRadiusTokens: ReadonlyArray<RadiusToken> = [
   { name: "Medium", variable: "--radius-md", tailwindClass: "rounded-md" },
   { name: "Large", variable: "--radius-lg", tailwindClass: "rounded-lg" },
   { name: "Full", variable: "--radius-full", tailwindClass: "rounded-full" },
+  { name: "Chip", variable: "--radius-chip", tailwindClass: "rounded-chip" },
+  { name: "Control", variable: "--radius-control", tailwindClass: "rounded-control" },
+  { name: "Card", variable: "--radius-card", tailwindClass: "rounded-card" },
+  { name: "Shell", variable: "--radius-shell", tailwindClass: "rounded-shell" },
 ] as const;
 
 export const designSystemShadowTokens: ReadonlyArray<ShadowToken> = [
