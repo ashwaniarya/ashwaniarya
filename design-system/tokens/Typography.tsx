@@ -1,16 +1,15 @@
 import type { ReactNode } from "react";
 
 const headingLevelClasses = {
-  h1: "text-3xl font-semibold leading-tight tracking-tight text-textPrimary sm:text-4xl",
-  h2: "text-2xl font-semibold leading-tight tracking-tight text-textPrimary",
-  h3: "text-xl font-semibold leading-snug text-textPrimary",
-  h4: "text-lg font-semibold leading-snug text-textPrimary",
+  h1: "text-h1 font-semibold tracking-[-0.02em] text-textPrimary",
+  h2: "text-h2 font-semibold tracking-[-0.01em] text-textPrimary",
+  h3: "text-h3 font-semibold text-textPrimary",
+  h4: "text-h3 font-semibold text-textPrimary",
 } as const;
 
 const bodySizeClasses = {
-  sm: "text-sm leading-5 text-textPrimary",
-  base: "text-base leading-6 text-textPrimary",
-  lg: "text-lg leading-7 text-textPrimary",
+  sm: "text-small text-textPrimary",
+  base: "text-body text-textPrimary",
 } as const;
 
 export type HeadingLevel = keyof typeof headingLevelClasses;
@@ -51,7 +50,7 @@ export type CaptionProps = Readonly<{
 
 export function Caption({ children, className = "" }: CaptionProps) {
   return (
-    <span className={`text-xs leading-4 text-textSecondary ${className}`.trim()}>
+    <span className={`text-caption text-textSecondary ${className}`.trim()}>
       {children}
     </span>
   );
@@ -79,7 +78,7 @@ export type NavigationLabelProps = Readonly<{
 export function NavigationLabel({ children, className = "" }: NavigationLabelProps) {
   return (
     <span
-      className={`text-xs font-semibold uppercase tracking-[0.12em] text-inherit sm:text-sm ${className}`.trim()}
+      className={`text-caption font-semibold uppercase tracking-kicker text-inherit sm:text-small ${className}`.trim()}
     >
       {children}
     </span>
