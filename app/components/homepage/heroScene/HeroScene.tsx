@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { getHeroSceneCards } from "@/app/config/portfolioHeroSceneConfiguration";
+import { chipPolicy } from "@/app/constants/policy";
 
 import { HeroSceneCard } from "./HeroSceneCard";
 import styles from "./HeroScene.module.css";
@@ -212,8 +213,7 @@ export function HeroScene() {
             return (
               <span
                 key={featureTag}
-                className={styles.tagPill}
-                data-side={tagPlacement.side}
+                className={`${styles.tagPill} ${chipPolicy.neutralClassName}`}
                 style={{
                   left: tagPlacement.pillX,
                   top: tagPlacement.pillY,
