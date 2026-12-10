@@ -71,10 +71,10 @@ export function CaseStudyProductChapter({
       <div className="min-w-0 flex-1">
         <div className={caseStudyProductChapterPolicy.chapterTitleRowClassName}>
           <Heading level="h3">{chapter.heading}</Heading>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-accentHighlight/40 bg-surfaceMuted px-3 py-1">
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-accentPrimary/40 bg-surface px-3 py-1">
             <span
               aria-hidden
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accentHighlight"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accentPrimary"
             />
             <Caption className="font-medium text-textPrimary">
               {chapter.segmentLabel}
@@ -168,7 +168,7 @@ export function CaseStudyProductChapter({
                 <li
                   data-chip
                   key={`${chapter.heading}-skill-${index}`}
-                  className="rounded-full border border-borderDefault/30 bg-surfaceMuted/50 px-2.5 py-0.5 text-xs text-textSecondary"
+                  className="rounded-full border border-borderDefault/30 bg-surface/50 px-2.5 py-0.5 text-xs text-textSecondary"
                 >
                   {skill}
                 </li>

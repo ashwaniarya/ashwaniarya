@@ -55,7 +55,7 @@ export const homepageTechnologyStackSectionPolicy = {
   tierCardsListClassName: "mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:mt-8 sm:gap-5",
   technologyItemListClassName: "mt-3 flex list-none flex-wrap gap-2 p-0",
   technologyItemRowClassName:
-    "flex items-center gap-1.5 rounded-md border border-borderDefault/70 bg-surfaceMuted/40 px-2.5 py-1",
+    "flex items-center gap-1.5 rounded-md border border-borderDefault/70 bg-surface/40 px-2.5 py-1",
   technologyItemIconClassName:
     "mt-0.5 h-4 w-4 shrink-0 text-textSecondary",
 } as const;
@@ -95,12 +95,12 @@ export const homepageContactSectionPolicy = {
 /** Editorial mesh surfaces (shared with work case study canvas). */
 export const meshEditorialSurfacePolicy = {
   /** Border + fill only — compose with a shadow token below. */
-  shellBaseClassName: "rounded-2xl border border-borderDefault/70 bg-surfaceMuted",
+  shellBaseClassName: "rounded-2xl border border-borderDefault/70 bg-surface",
   /**
    * Carousel sections: no frame border, and the shell does not clip, so cards slide out past the
    * viewport edge like a window (glows are clipped by an inner layer instead).
    */
-  carouselShellBaseClassName: "rounded-2xl bg-surfaceMuted",
+  carouselShellBaseClassName: "rounded-2xl bg-surface",
   /** Home: keep the frame light; the old case-study shadow felt heavy on marketing pages. */
   homepageMeshShellShadowClassName: "shadow-sm",
   /** Work: deeper lift for long-form reading depth. */
@@ -157,19 +157,19 @@ export const caseStudyArticleShellPolicy = {
   caseStudyBodySectionsVerticalStackClassName: "flex flex-col gap-10 sm:gap-12",
   /** Elevated frosted card holding a case study's title block (shared by every case-study header). */
   caseStudyHeaderCardClassName:
-    "space-y-4 rounded-xl border border-borderDefault/80 bg-surfaceElevated/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
+    "space-y-4 rounded-xl border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
 } as const;
 
 /** Short gradient spine beside Impact Metric labels and introduction h4 rows (single source of truth). */
 const editorialMicroRailClassName =
-  "h-2 w-px shrink-0 rounded-full bg-gradient-to-b from-accentPrimary via-accentHighlight to-accentSecondary opacity-90";
+  "h-2 w-px shrink-0 rounded-full bg-gradient-to-b from-accentPrimary via-accentPrimary to-accentSecondary opacity-90";
 
 /** Product chapter cards: gradient accent rail matches editorial marks + title gradient stops. */
 export const caseStudyProductChapterPolicy = {
   shellFlexClassName:
-    "flex gap-2 rounded-xl border border-borderDefault/80 bg-surfaceElevated p-3 shadow-md narrowPhoneUp:gap-3 narrowPhoneUp:p-4 sm:gap-5 sm:p-7",
+    "flex gap-2 rounded-xl border border-borderDefault/80 bg-surface p-3 shadow-md narrowPhoneUp:gap-3 narrowPhoneUp:p-4 sm:gap-5 sm:p-7",
   accentGradientRailClassName:
-    "w-[3px] sm:w-[4px] shrink-0 self-stretch rounded-full bg-gradient-to-b from-accentPrimary/80 via-accentHighlight/90 to-accentSecondary/80",
+    "w-[3px] sm:w-[4px] shrink-0 self-stretch rounded-full bg-gradient-to-b from-accentPrimary/80 via-accentPrimary/90 to-accentSecondary/80",
   /** Heading row: title + segment chip; bottom padding before first ruled block. */
   chapterTitleRowClassName:
     "flex flex-col gap-2 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3",
@@ -184,7 +184,7 @@ export const caseStudyProductChapterPolicy = {
   productChapterBodyStackWhenAfterImpactClassName: "pt-4 prose-rhythm",
   /** Optional h4-led blocks (Overview / Problem / My role) above technical paragraphs. */
   productChapterIntroductionOuterStackClassName: "space-y-4",
-  productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault/30 bg-surfaceMuted/30 p-3 sm:p-4",
+  productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault/30 bg-surface/30 p-3 sm:p-4",
   /** Micro-rail + h4 row; rail uses `productChapterEditorialMicroRailClassName` (`aria-hidden` in component). */
   productChapterIntroductionHeadingRowClassName:
     "flex min-w-0 items-center gap-1.5",
@@ -198,9 +198,9 @@ export const caseStudyProductChapterPolicy = {
    * structure with deeper surfaces (tokens in `globals.css`).
    */
   impactSnapshotPanelFrameClassName:
-    "flex gap-3 overflow-hidden rounded-xl border border-borderDefault/30 bg-gradient-to-br from-accentPrimary/[0.05] via-surfaceMuted/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
+    "flex gap-3 overflow-hidden rounded-xl border border-borderDefault/30 bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
   impactSnapshotHeadingClassName:
-    "text-xs font-semibold uppercase tracking-[0.14em] text-accentHighlight",
+    "text-xs font-semibold uppercase tracking-[0.14em] text-accentPrimary",
   impactSnapshotMetricsGridClassName:
     "grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3",
   impactSnapshotMetricCellClassName:
@@ -215,7 +215,7 @@ export const caseStudyProductChapterPolicy = {
     "font-semibold tabular-nums tracking-tight text-textPrimary",
   /** Full-width figure inside prose column; matches chapter card chrome. */
   chapterIllustrationFigureClassName:
-    "mt-4 overflow-hidden rounded-lg border border-borderDefault/70 bg-surfaceMuted/30 shadow-sm",
+    "mt-4 overflow-hidden rounded-lg border border-borderDefault/70 bg-surface/30 shadow-sm",
   chapterIllustrationImageClassName:
     "h-auto w-full object-cover object-top",
   /** Responsive hint for chapter screenshots (max ~65ch prose width). */
@@ -294,16 +294,16 @@ export const homepageSelectedWorkSectionPolicy = {
     "has-[.work-primary-link:focus-visible]:border-accentPrimary has-[.work-primary-link:focus-visible]:outline-2 has-[.work-primary-link:focus-visible]:outline-offset-2 has-[.work-primary-link:focus-visible]:outline-accentPrimary",
   ].join(" "),
   tilePreviewFrameClassName:
-    "relative h-[40%] shrink-0 overflow-hidden border-b border-borderDefault bg-surfaceMuted",
+    "relative h-[40%] shrink-0 overflow-hidden border-b border-borderDefault bg-surfaceElevated",
   tileFigureClassName: "m-0 h-full w-full",
-  tileCodePreviewPanelClassName: "flex h-full w-full items-stretch bg-surfaceMuted p-4",
+  tileCodePreviewPanelClassName: "flex h-full w-full items-stretch bg-surfaceElevated p-4",
   tileCodePreviewPreClassName:
     "m-0 min-h-0 w-full flex-1 overflow-hidden whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-textSecondary [mask-image:linear-gradient(to_bottom,black_65%,transparent)]",
   tileImageClassName:
     "block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none",
   tileImageSizes: "(min-width: 640px) 272px, 80vw",
   tileBodyClassName: "flex min-h-0 flex-1 flex-col gap-1.5 p-4",
-  tileKickerClassName: "text-[11px] font-semibold uppercase leading-tight tracking-[0.1em] text-accentSecondary",
+  tileKickerClassName: "text-[11px] font-semibold uppercase leading-tight tracking-[0.1em] text-accentPrimary",
   tileTitleClassName: "font-heading text-lg font-semibold leading-snug text-textPrimary",
   tilePrimaryLinkClassName:
     "work-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
@@ -372,7 +372,7 @@ export const homepageProductionProofSectionPolicy = {
   metricLabelRowClassName: "flex min-w-0 items-center gap-1.5",
   metricLabelRailClassName: editorialMicroRailClassName,
   metricLabelClassName:
-    "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentSecondary/90 [overflow-wrap:anywhere] sm:tracking-[0.1em]",
+    "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentPrimary/90 [overflow-wrap:anywhere] sm:tracking-[0.1em]",
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
   metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
@@ -402,7 +402,7 @@ export const pulseboardCaseStudyPagePolicy = {
   headerLinkIconClassName: "h-4 w-4 shrink-0",
   heroFigureClassName: "m-0 space-y-2",
   heroPictureFrameClassName:
-    "block overflow-hidden rounded-lg border border-borderDefault/70 bg-surfaceMuted/30 shadow-sm",
+    "block overflow-hidden rounded-lg border border-borderDefault/70 bg-surface/30 shadow-sm",
   heroImageClassName: "block h-auto w-full",
   sectionBodyStackClassName: "space-y-6",
   subsectionStackClassName: "space-y-3",
@@ -441,7 +441,7 @@ export const pulseboardCaseStudyPagePolicy = {
   limitIconClassName: "text-textSecondary",
   decisionRecordListClassName: "grid list-none gap-2 p-0 text-sm sm:grid-cols-2",
   factCardClassName:
-    "min-w-0 rounded-lg border border-borderDefault/80 bg-surfaceElevated/60 p-4",
+    "min-w-0 rounded-lg border border-borderDefault/80 bg-surface/60 p-4",
   factCardTitleRowClassName: "flex items-center gap-2 text-sm font-semibold text-textPrimary",
   factCardIconClassName: "h-[18px] w-[18px] shrink-0 text-accentPrimary",
   factCardDescriptionClassName: "mt-1 text-sm text-textSecondary",
@@ -449,7 +449,7 @@ export const pulseboardCaseStudyPagePolicy = {
   testTierGridClassName: "grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4",
   performanceCardsStackClassName: "space-y-4",
   performanceCardClassName:
-    "space-y-3 rounded-lg border border-borderDefault/80 bg-surfaceElevated/60 p-4 sm:p-5",
+    "space-y-3 rounded-lg border border-borderDefault/80 bg-surface/60 p-4 sm:p-5",
   performanceCardTitleRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   statGridClassName: "m-0 grid grid-cols-2 gap-3",
   statBoxClassName: "min-w-0 rounded-lg border border-borderDefault/70 p-3",
@@ -478,7 +478,7 @@ export const caseStudyDemoVideoPolicy = {
   /** Same air below as the header card, so the video and the screenshot under it read as separate figures. */
   figureClassName: "m-0 mb-6",
   frameClassName:
-    "relative block overflow-hidden rounded-lg border border-borderDefault/70 bg-surfaceMuted/30 shadow-sm",
+    "relative block overflow-hidden rounded-lg border border-borderDefault/70 bg-surface/30 shadow-sm",
   videoClassName: "block h-auto w-full bg-black",
   /** `none` keeps the page weight to the poster until the visitor presses play. */
   videoPreload: "none",
@@ -503,7 +503,7 @@ export const homepageServicesSectionPolicy = {
   bookLinkClassName:
     "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-[13px] font-medium text-accentPrimary sm:px-3.5 sm:text-sm transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   dialogClassName:
-    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surfaceElevated p-5 text-textPrimary shadow-2xl backdrop:bg-black/70 sm:p-6",
+    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-black/70 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
   dialogCloseButtonClassName:
     "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-textSecondary/60 text-textPrimary hover:border-accentPrimary hover:text-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
