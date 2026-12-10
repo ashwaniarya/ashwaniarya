@@ -27,8 +27,11 @@ describe("CaseStudyProductChapter", () => {
         }}
       />,
     );
-    expect(html).not.toMatch(/bg-gradient-to-b(?!r)/);
-    expect(html).not.toContain("w-[3px]");
+    expect(
+      html.startsWith(
+        `<div class="${caseStudyProductChapterPolicy.shellFlexClassName}"><div class="min-w-0 flex-1">`,
+      ),
+    ).toBe(true);
     expect(html).toContain(
       `class="${caseStudyProductChapterPolicy.productChapterBodyStackClassName}"`,
     );
@@ -76,8 +79,16 @@ describe("CaseStudyProductChapter", () => {
       caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName,
     );
     expect(html.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(3);
-    expect(
-      caseStudyProductChapterPolicy.productChapterIntroductionSectionBlockClassName,
-    ).not.toMatch(/\b(border|bg-|rounded|p-\d)/);
+    const introductionHtml = html.slice(
+      html.indexOf(
+        `<div class="${caseStudyProductChapterPolicy.productChapterIntroductionOuterStackClassName}">`,
+      ),
+      html.indexOf("Technical paragraph one."),
+    );
+    const introductionClassNames = [...introductionHtml.matchAll(/class="([^"]*)"/g)];
+    expect(introductionClassNames.length).toBeGreaterThan(0);
+    for (const [, className] of introductionClassNames) {
+      expect(className).not.toMatch(/(^|\s)(border|bg-|rounded|p-\d|px-|py-)/);
+    }
   });
 });
