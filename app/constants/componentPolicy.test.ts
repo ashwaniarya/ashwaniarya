@@ -61,7 +61,7 @@ describe("card policy keys", () => {
 });
 
 const primaryButtonKeys = {
-    button3DPrimary: button3DPolicy.variantClassName.primary,
+  button3DPrimary: button3DPolicy.variantClassName.primary,
   servicesSubmit: homepageServicesSectionPolicy.submitButtonClassName,
   servicesBookLink: homepageServicesSectionPolicy.bookLinkClassName,
 };
