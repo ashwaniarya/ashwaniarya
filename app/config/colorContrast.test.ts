@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { homepageServicesSectionPolicy } from "../constants/policy";
 
 type RgbTriplet = [number, number, number];
 
@@ -53,6 +54,13 @@ describe("palette contrast", () => {
       });
     }
   }
+
+  it("form input border token is at least 3:1 on surface (WCAG 1.4.11)", () => {
+    const borderToken = /border border-(\w+)/.exec(homepageServicesSectionPolicy.fieldInputClassName)?.[1] ?? "";
+    const tokenName = borderToken.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+    const ratio = contrastRatio(colorTriplets.get(tokenName)!, colorTriplets.get("surface")!);
+    expect(ratio, `${borderToken} on surface is ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(3);
+  });
 
   it("reports a known failing pair below 4.5:1", () => {
     expect(contrastRatio([119, 119, 119], [255, 255, 255])).toBeLessThan(4.5);
