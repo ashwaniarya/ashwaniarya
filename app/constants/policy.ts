@@ -95,12 +95,12 @@ export const homepageContactSectionPolicy = {
 /** Editorial mesh surfaces (shared with work case study canvas). */
 export const meshEditorialSurfacePolicy = {
   /** Border + fill only — compose with a shadow token below. */
-  shellBaseClassName: "rounded-2xl border border-borderDefault/70 bg-surface",
+  shellBaseClassName: "rounded-shell border border-borderDefault/70 bg-surface",
   /**
    * Carousel sections: no frame border, and the shell does not clip, so cards slide out past the
    * viewport edge like a window (glows are clipped by an inner layer instead).
    */
-  carouselShellBaseClassName: "rounded-2xl bg-surface",
+  carouselShellBaseClassName: "rounded-shell bg-surface",
   /** Home: keep the frame light; the old case-study shadow felt heavy on marketing pages. */
   homepageMeshShellShadowClassName: "shadow-sm",
   /** Work: deeper lift for long-form reading depth. */
@@ -157,7 +157,7 @@ export const caseStudyArticleShellPolicy = {
   caseStudyBodySectionsVerticalStackClassName: "flex flex-col gap-10 sm:gap-12",
   /** Elevated frosted card holding a case study's title block (shared by every case-study header). */
   caseStudyHeaderCardClassName:
-    "space-y-4 rounded-xl border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
+    "space-y-4 rounded-shell border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
 } as const;
 
 /** Short gradient spine beside Impact Metric labels and introduction h4 rows (single source of truth). */
@@ -496,7 +496,7 @@ export const homepageServicesSectionPolicy = {
   bookLinkClassName:
     "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-small font-medium text-accentPrimary sm:px-3.5 transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   dialogClassName:
-    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
+    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-shell border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
   dialogCloseButtonClassName:
     "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-textSecondary/60 text-textPrimary hover:border-accentPrimary hover:text-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",

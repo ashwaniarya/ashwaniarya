@@ -71,7 +71,7 @@ describe("carousel bleed and snap styles", () => {
     const shell = markup.match(/<div class="relative isolate ([^"]*)">/);
     expect(shell).not.toBeNull();
     expect(classes(shell![1])).toContain("overflow-hidden");
-    expect(classes(shell![1])).toContain("rounded-2xl");
+    expect(classes(shell![1])).toContain("rounded-shell");
     expect(markup).not.toContain('data-bleed="true"');
     expect(markup).toContain('class="carousel-bleed ');
   });
@@ -97,7 +97,7 @@ describe("carousel bleed and snap styles", () => {
     const shell = markup.match(/<div class="relative isolate ([^"]*)">/);
     expect(shell).not.toBeNull();
     expect(classes(shell![1])).toContain("overflow-hidden");
-    expect(classes(shell![1])).toContain("rounded-2xl");
+    expect(classes(shell![1])).toContain("rounded-shell");
     expect(markup).not.toContain('data-bleed="true"');
     expect(shell![1]).toContain(meshEditorialSurfacePolicy.carouselShellBaseClassName);
     const scrollerCount = (markup.match(/class="carousel-bleed /g) ?? []).length;

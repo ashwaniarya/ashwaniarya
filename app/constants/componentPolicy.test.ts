@@ -4,10 +4,20 @@ import { describe, expect, it } from "vitest";
 
 import {
   button3DPolicy,
+  caseStudyArticleShellPolicy,
   contentCardPolicy,
   homepageSelectedWorkSectionPolicy,
+  homepageServicesSectionPolicy,
+  meshEditorialSurfacePolicy,
   pulseboardCaseStudyPagePolicy,
 } from "@/app/constants/policy";
+
+const shellKeys = {
+  meshShell: meshEditorialSurfacePolicy.shellBaseClassName,
+  carouselShell: meshEditorialSurfacePolicy.carouselShellBaseClassName,
+  caseStudyHeaderCard: caseStudyArticleShellPolicy.caseStudyHeaderCardClassName,
+  servicesDialog: homepageServicesSectionPolicy.dialogClassName,
+};
 
 const cardKeys = {
   contentCard: contentCardPolicy.containerBaseClassName,
@@ -23,12 +33,23 @@ describe("card policy keys", () => {
     expect(className).not.toMatch(/-translate-y|rgb\(0 0 0|rgb\(0_0_0|shadow-\[|rounded-(xl|lg)\b|bg-gradient-to/);
   });
 
+  it.each(Object.entries(shellKeys))("%s uses rounded-shell radius", (_, className) => {
+    expect(className.split(/\s+/)).toContain("rounded-shell");
+    expect(className).not.toMatch(/rounded-(xl|2xl)\b/);
+  });
+
+  it("selected-work tile keeps its focus-visible outline", () => {
+    expect(homepageSelectedWorkSectionPolicy.tileCardClassName).toContain(
+      "has-[.work-primary-link:focus-visible]:outline-accentPrimary",
+    );
+  });
+
   it("content card hover classes carry no lift", () => {
     expect(contentCardPolicy.linkInteractiveClassName).not.toMatch(/-translate-y/);
   });
 
   it("policy.ts holds no dark-theme shadow", () => {
-    const source = readFileSync("app/constants/policy.ts", "utf8");
+    const source = readFileSync(new URL("./policy.ts", import.meta.url), "utf8");
     expect(source).not.toContain("rgb(0 0 0");
     expect(source).not.toContain("rgb(0_0_0");
   });
