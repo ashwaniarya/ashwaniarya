@@ -150,7 +150,7 @@ export function CaseStudyProductChapter({
             </BodyText>
           ))}
           {chapter.impactBullets.length > 0 ? (
-            <ul className="list-outside list-disc ml-5 space-y-4 pt-2 text-textPrimary marker:text-accentPrimary/40">
+            <ul className="list-outside list-disc ml-5 space-y-4 pt-2 text-textPrimary marker:text-textMuted">
               {chapter.impactBullets.map((bullet, index) => (
                 <li key={`${chapter.heading}-impact-${index}`} className="pl-1">
                   <EmphasizedFigures text={bullet} />

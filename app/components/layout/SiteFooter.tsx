@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="border-t border-black/10 bg-backgroundPage">
       <div
         className={[
-          "mx-auto w-full text-sm text-textPrimary/70",
+          "mx-auto w-full text-sm text-textSecondary",
           layoutConfiguration.maximumPageWidthClassName,
           layoutConfiguration.pageHorizontalPaddingClassName,
           layoutConfiguration.footerVerticalPaddingClassName,

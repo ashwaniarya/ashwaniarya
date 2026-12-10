@@ -32,7 +32,7 @@ export const projectSectionPolicy = {
   containerClassName:
     "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10 items-stretch",
   panelBaseClassName:
-    "rounded-lg border border-borderDefault bg-backgroundPage shadow-sm",
+    "rounded-lg border border-borderDefault bg-surface shadow-sm",
   panelPaddingClassName: "p-6 sm:p-8",
   panelLeftClassName: "overflow-hidden",
   panelRightClassName: "overflow-hidden",
@@ -113,10 +113,10 @@ export const meshEditorialSurfacePolicy = {
     "px-2 py-6 narrowPhoneUp:px-4 narrowPhoneUp:py-8 sm:px-8 sm:py-10",
 } as const;
 
-/** Primary display titles (hero name, case study document title) — clip gradient to glyphs. */
+/** Primary display titles (hero name, case study document title). */
 export const editorialGradientTitlePolicy = {
   gradientTextClassName:
-    "bg-gradient-to-r from-textPrimary via-accentPrimary to-accentSecondary bg-clip-text text-transparent",
+    "text-textPrimary",
 } as const;
 
 /** Primary nav in `SiteHeader`: touch-friendly targets; `NavigationLabel` owns type; anchor owns color + focus ring. */
@@ -136,7 +136,7 @@ export const siteHeaderNavigationPolicy = {
  */
 export const siteHeaderChromePolicy = {
   headerShellClassName:
-    "sticky top-0 z-10 border-b border-black/10 bg-backgroundPage/80 backdrop-blur-md",
+    "sticky top-0 z-10 border-b border-borderDefault bg-backgroundPage/80 backdrop-blur-md",
   /** Phones: brand left and call-to-action pill right, nav wrapping to its own full-width row below. From `sm`: brand centered over the nav. */
   headerInnerRowClassName:
     "flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5 sm:flex-col sm:gap-4",
@@ -184,7 +184,7 @@ export const caseStudyProductChapterPolicy = {
   productChapterBodyStackWhenAfterImpactClassName: "pt-4 prose-rhythm",
   /** Optional h4-led blocks (Overview / Problem / My role) above technical paragraphs. */
   productChapterIntroductionOuterStackClassName: "space-y-4",
-  productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault/30 bg-surface/30 p-3 sm:p-4",
+  productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault bg-surface/30 p-3 sm:p-4",
   /** Micro-rail + h4 row; rail uses `productChapterEditorialMicroRailClassName` (`aria-hidden` in component). */
   productChapterIntroductionHeadingRowClassName:
     "flex min-w-0 items-center gap-1.5",
@@ -198,13 +198,13 @@ export const caseStudyProductChapterPolicy = {
    * structure with deeper surfaces (tokens in `globals.css`).
    */
   impactSnapshotPanelFrameClassName:
-    "flex gap-3 overflow-hidden rounded-xl border border-borderDefault/30 bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
+    "flex gap-3 overflow-hidden rounded-xl border border-borderDefault bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
   impactSnapshotHeadingClassName:
     "text-xs font-semibold uppercase tracking-[0.14em] text-accentPrimary",
   impactSnapshotMetricsGridClassName:
     "grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3",
   impactSnapshotMetricCellClassName:
-    "min-w-0 space-y-2 rounded-lg border border-borderDefault/30 bg-surfaceElevated/30 px-3 py-2.5 narrowPhoneUp:px-3.5 narrowPhoneUp:py-3",
+    "min-w-0 space-y-2 rounded-lg border border-borderDefault bg-surfaceElevated/30 px-3 py-2.5 narrowPhoneUp:px-3.5 narrowPhoneUp:py-3",
   /** Flex row: micro-rail + label; rail is decorative only (`aria-hidden` in component). */
   impactSnapshotMetricLabelRowClassName:
     "flex min-w-0 items-center gap-1.5",
@@ -261,7 +261,7 @@ export const button3DPolicy = {
     card:
       "relative block min-w-0 rounded-xl border border-borderDefault bg-gradient-to-b from-surfaceElevated to-backgroundPage p-5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_10px_30px_-18px_rgb(0_0_0/0.9)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accentPrimary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary motion-reduce:transition-none sm:p-6",
     nav:
-      "relative inline-flex min-h-11 items-center rounded-sm px-2 text-textPrimary/80 transition-colors hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage sm:min-h-0 sm:px-1",
+      "relative inline-flex min-h-11 items-center rounded-sm px-2 text-textSecondary transition-colors hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage sm:min-h-0 sm:px-1",
     inlineLink:
       "font-medium text-accentPrimary underline-offset-4 hover:underline",
     externalLink:
@@ -372,7 +372,7 @@ export const homepageProductionProofSectionPolicy = {
   metricLabelRowClassName: "flex min-w-0 items-center gap-1.5",
   metricLabelRailClassName: editorialMicroRailClassName,
   metricLabelClassName:
-    "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentPrimary/90 [overflow-wrap:anywhere] sm:tracking-[0.1em]",
+    "block min-w-0 hyphens-auto text-[11px] font-bold uppercase leading-tight tracking-[0.04em] text-accentPrimary [overflow-wrap:anywhere] sm:tracking-[0.1em]",
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
   metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
@@ -499,14 +499,14 @@ export const homepageServicesSectionPolicy = {
   bookLinkClassName:
     "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-[13px] font-medium text-accentPrimary sm:px-3.5 sm:text-sm transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   dialogClassName:
-    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-black/70 sm:p-6",
+    "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
   dialogCloseButtonClassName:
     "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-textSecondary/60 text-textPrimary hover:border-accentPrimary hover:text-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   formStackClassName: "space-y-4",
   fieldLabelClassName: "mb-1 block text-sm font-medium text-textPrimary",
   fieldInputClassName:
-    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-base text-textPrimary placeholder:text-textSecondary/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-400",
+    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-base text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-400",
   fieldErrorClassName: "mt-1 text-sm text-red-300",
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",
