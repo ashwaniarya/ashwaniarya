@@ -48,6 +48,7 @@ export const homepageProductionProofMetricsConfiguration = [
     metricLabel: "Zoom join time",
     builtAt: "getbujo",
     inProduction: true,
+    contextLine: "End-to-end getbujo platform, from calling to an integrated Zoom Video SDK, with an exceptional average connection time of 6s.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
