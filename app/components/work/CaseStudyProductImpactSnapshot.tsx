@@ -8,9 +8,6 @@ import type { CaseStudyProductImpactSnapshotConfiguration } from "@/app/config/p
 import { caseStudyProductChapterPolicy } from "@/app/constants/policy";
 import { BodyText } from "@/design-system/tokens/Typography";
 
-const productImpactSnapshotAccentRailClassName =
-  caseStudyProductChapterPolicy.accentGradientRailClassName;
-
 function CaseStudyProductImpactSnapshotMetricTitle({
   labelText,
   icon,
@@ -73,10 +70,6 @@ export function CaseStudyProductImpactSnapshot({
       <div
         className={caseStudyProductChapterPolicy.impactSnapshotPanelFrameClassName}
       >
-        <div
-          aria-hidden
-          className={productImpactSnapshotAccentRailClassName}
-        />
         <div className="min-w-0 flex-1 space-y-3">
           <h4
             id={impactSectionHeadingElementId}

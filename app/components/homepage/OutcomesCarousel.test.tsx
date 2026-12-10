@@ -9,6 +9,9 @@ import { OutcomesCarousel } from "./OutcomesCarousel";
 beforeAll(() => {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   globalThis.ResizeObserver = class {
+    constructor(callback: () => void) {
+      resizeCallbacks.push(callback);
+    }
     observe() {}
     unobserve() {}
     disconnect() {}
@@ -31,6 +34,7 @@ beforeAll(() => {
 });
 
 let prefersReducedMotion = false;
+const resizeCallbacks: Array<() => void> = [];
 const pageWidthPx = 300;
 const scrollTo = vi.fn();
 
@@ -55,6 +59,7 @@ const items = Array.from({ length: 8 }, (_, index) => (
 
 beforeEach(() => {
   prefersReducedMotion = false;
+  resizeCallbacks.length = 0;
   scrollTo.mockClear();
   linkClicks.mockClear();
   setPointerCapture.mockClear();
@@ -215,5 +220,25 @@ describe("OutcomesCarousel behaviour", () => {
     act(() => root.unmount());
     for (const spy of removed) expect(spy).toHaveBeenCalledWith("scroll", expect.any(Function));
     root = createRoot(container);
+  });
+
+  it("re-measures pages from their natural height when a track is unhidden (no collapse after crossing lg)", () => {
+    const scroller = inCompact<HTMLElement>('[data-test="outcomes-carousel-scroller"]');
+    scroller.style.paddingTop = "4px";
+    scroller.style.paddingBottom = "8px";
+    let trackHidden = true;
+    // Model the browser: a hidden page is 0px; a visible page stretches to a pinned scroller height, else is 200px.
+    const offsetHeight = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      if (this.dataset.test !== "outcomes-carousel-page") return 0;
+      if (trackHidden) return 0;
+      const pinnedHeight = parseFloat(scroller.style.height);
+      return Number.isNaN(pinnedHeight) ? 200 : pinnedHeight - 12;
+    });
+    act(() => resizeCallbacks.forEach((callback) => callback()));
+    expect(scroller.style.height).toBe("12px");
+    trackHidden = false;
+    act(() => resizeCallbacks.forEach((callback) => callback()));
+    expect(scroller.style.height).toBe("212px");
+    offsetHeight.mockRestore();
   });
 });
