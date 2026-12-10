@@ -1,4 +1,5 @@
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuSparkles } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import { HomepageHeroProfileImage } from "@/app/components/homepage/HomepageHeroProfileImage";
 import { HeroScene } from "@/app/components/homepage/heroScene/HeroScene";
@@ -38,7 +39,7 @@ export function HeroSection() {
               <HomepageHeroProfileImage />
             </div>
             <div className={homepageHeroPolicy.heroTitleStackClassName}>
-              <EditorialAccentMark variant="horizontalTitle" />
+              <AccentIcon icon={LuSparkles} size={24} />
               <div
                 className={[
                   homepageHeroPolicy.heroTextContrastPanelClassName,

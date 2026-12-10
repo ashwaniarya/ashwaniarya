@@ -1,4 +1,5 @@
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuFileText } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
 
 import {
@@ -23,7 +24,7 @@ export function CaseStudyHeader({ caseStudy }: CaseStudyHeaderProps) {
 
   return (
     <header className={caseStudyArticleShellPolicy.caseStudyHeaderCardClassName}>
-      <EditorialAccentMark variant="horizontalTitle" />
+      <AccentIcon icon={LuFileText} size={24} />
       <Heading
         level="h1"
         className={editorialGradientTitlePolicy.gradientTextClassName}

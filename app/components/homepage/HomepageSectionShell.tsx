@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
+import type { IconType } from "react-icons";
 
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import {
   homepageProjectsSectionPolicy,
@@ -14,15 +15,17 @@ export type HomepageSectionShellProps = Readonly<
   Omit<ComponentProps<"section">, "children"> & {
     headingId: string;
     heading: string;
+    headingIcon: IconType;
     introLines?: readonly string[];
     children: ReactNode;
   }
 >;
 
-/** Mesh card + accent bar + h2 + intro lines, shared by the newer homepage sections. */
+/** Mesh card + icon + h2 + intro lines, shared by the newer homepage sections. */
 export function HomepageSectionShell({
   headingId,
   heading,
+  headingIcon,
   introLines = [],
   children,
   ...sectionProps
@@ -42,8 +45,9 @@ export function HomepageSectionShell({
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
+          <AccentIcon
+            icon={headingIcon}
+            size={24}
             className={homepageScrollHighlightPolicy.accentBarClassName}
           />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id={headingId}>

@@ -3,7 +3,8 @@ import { OutcomesCarousel } from "@/app/components/homepage/OutcomesCarousel";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
 import { ServiceCard } from "@/app/components/homepage/ServiceCard";
 import { ServiceInquiryDialogProvider } from "@/app/components/homepage/ServiceInquiryDialog";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuLayers } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import {
   homepageServicesConfiguration,
@@ -36,7 +37,7 @@ export function HomepageServicesSection() {
         ].join(" ")}
       >
         <header className={[homepageProjectsSectionPolicy.headerStackClassName, homepageProjectsSectionPolicy.headingMaxWidthClassName].join(" ")}>
-          <EditorialAccentMark variant="horizontalTitle" className={homepageScrollHighlightPolicy.accentBarClassName} />
+          <AccentIcon icon={LuLayers} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-services-heading">
             {copy.sectionHeading}
           </Heading>

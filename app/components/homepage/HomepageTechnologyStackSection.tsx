@@ -1,6 +1,7 @@
 import { TechnologyCategoryCard } from "@/app/components/homepage/TechnologyCategoryCard";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuCode } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import { homepageTechnologyStackCategoriesConfiguration } from "@/app/config/homepageTechnologyStackConfiguration";
 import { homepageTechnologyStackSectionCopyConfiguration } from "@/app/config/homepageConfiguration";
@@ -32,10 +33,7 @@ export function HomepageTechnologyStackSection() {
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
-            className={homepageScrollHighlightPolicy.accentBarClassName}
-          />
+          <AccentIcon icon={LuCode} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-technology-stack-heading">
             {homepageTechnologyStackSectionCopyConfiguration.sectionHeading}
           </Heading>

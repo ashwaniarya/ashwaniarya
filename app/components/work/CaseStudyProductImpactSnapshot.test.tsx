@@ -46,9 +46,7 @@ describe("CaseStudyProductImpactSnapshot", () => {
     expect(html).toContain(
       caseStudyProductChapterPolicy.impactSnapshotMetricLabelRowClassName,
     );
-    expect(html).toContain(
-      caseStudyProductChapterPolicy.impactSnapshotMetricLabelRailClassName,
-    );
+    expect(html.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(2);
     expect(html).toContain("Early");
     expect(html).toContain("Example reach");
     expect(html).toContain("Stage");

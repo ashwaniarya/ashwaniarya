@@ -1,5 +1,8 @@
 import { useId } from "react";
+import type { IconType } from "react-icons";
+import { LuActivity, LuTarget, LuTrendingUp } from "react-icons/lu";
 
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { caseStudyProductImpactSnapshotCopyConfiguration } from "@/app/config/caseStudyProductImpactSnapshotCopyConfiguration";
 import type { CaseStudyProductImpactSnapshotConfiguration } from "@/app/config/portfolioCaseStudiesConfiguration";
 import { caseStudyProductChapterPolicy } from "@/app/constants/policy";
@@ -10,19 +13,15 @@ const productImpactSnapshotAccentRailClassName =
 
 function CaseStudyProductImpactSnapshotMetricTitle({
   labelText,
-}: Readonly<{ labelText: string }>) {
+  icon,
+}: Readonly<{ labelText: string; icon: IconType }>) {
   return (
     <div
       className={
         caseStudyProductChapterPolicy.impactSnapshotMetricLabelRowClassName
       }
     >
-      <span
-        aria-hidden
-        className={
-          caseStudyProductChapterPolicy.impactSnapshotMetricLabelRailClassName
-        }
-      />
+      <AccentIcon icon={icon} />
       <span
         className={
           caseStudyProductChapterPolicy.impactSnapshotMetricLabelClassName
@@ -98,6 +97,7 @@ export function CaseStudyProductImpactSnapshot({
               >
                 <CaseStudyProductImpactSnapshotMetricTitle
                   labelText={stageMetricLabel}
+                  icon={LuTarget}
                 />
                 <BodyText
                   size="sm"
@@ -117,6 +117,7 @@ export function CaseStudyProductImpactSnapshot({
               >
                 <CaseStudyProductImpactSnapshotMetricTitle
                   labelText={dailyReachMetricLabel}
+                  icon={LuActivity}
                 />
                 <BodyText
                   size="sm"
@@ -136,6 +137,7 @@ export function CaseStudyProductImpactSnapshot({
               >
                 <CaseStudyProductImpactSnapshotMetricTitle
                   labelText={revenueMetricLabel}
+                  icon={LuTrendingUp}
                 />
                 <BodyText
                   size="sm"
