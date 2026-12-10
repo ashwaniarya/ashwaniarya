@@ -367,7 +367,7 @@ export const homepageProductionProofSectionPolicy = {
   metricBuiltAtPillClassName: `inline-flex items-center gap-1 ${chipPolicy.neutralClassName}`,
   metricInProductionPillClassName: `inline-flex items-center gap-1 ${chipPolicy.accentClassName}`,
   metricValueClassName:
-    "text-[2rem]! font-extrabold leading-[1.05] tabular-nums tracking-tight text-accentPrimary sm:text-[2.5rem]!",
+    "text-[1.75rem]! font-extrabold leading-[1.05] tabular-nums tracking-tight text-accentPrimary sm:text-[2.5rem]!",
 } as const;
 
 /** Pulseboard case study (`/work/pulseboard`): header link row, architecture lanes, fact cards, usage bars. */

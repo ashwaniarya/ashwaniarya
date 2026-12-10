@@ -273,11 +273,11 @@ html {
 
 
 
-  /* Keep EditorialAccentMark (aria-hidden span) tightly grouped with its heading */
-  & > span[aria-hidden] + h1,
-  & > span[aria-hidden] + h2,
-  & > span[aria-hidden] + h3,
-  & > span[aria-hidden] + h4 {
+  /* Keep the heading close to its icon when an AccentIcon (aria-hidden svg) sits beside it */
+  & > svg[aria-hidden] + h1,
+  & > svg[aria-hidden] + h2,
+  & > svg[aria-hidden] + h3,
+  & > svg[aria-hidden] + h4 {
     margin-top: 0.5rem;
   }
 }
