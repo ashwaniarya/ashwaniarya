@@ -234,9 +234,9 @@ export const meshGlowBackdropPolicy = {
 
 export const contentCardPolicy = {
   containerBaseClassName:
-    "block min-w-0 rounded-xl border border-borderDefault bg-gradient-to-b from-surfaceElevated to-backgroundPage p-5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_10px_30px_-18px_rgb(0_0_0/0.9)] sm:p-6",
+    "surface-card block min-w-0 p-5 sm:p-6",
   linkInteractiveClassName:
-    "transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accentPrimary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary motion-reduce:transition-none",
+    "motion-reduce:transition-none",
 } as const;
 
 export type Button3DVariant =
@@ -259,7 +259,7 @@ export const button3DPolicy = {
     primary:
       "relative inline-flex items-center justify-center rounded-full border border-accentPrimary/70 bg-surfaceElevated/70 px-7 py-3 text-small font-semibold text-textPrimary shadow-sm backdrop-blur-sm transition-colors hover:border-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
     card:
-      "relative block min-w-0 rounded-xl border border-borderDefault bg-gradient-to-b from-surfaceElevated to-backgroundPage p-5 shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_10px_30px_-18px_rgb(0_0_0/0.9)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accentPrimary/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary motion-reduce:transition-none sm:p-6",
+      `relative ${contentCardPolicy.containerBaseClassName} ${contentCardPolicy.linkInteractiveClassName}`,
     nav:
       "relative inline-flex min-h-11 items-center rounded-sm px-2 text-textSecondary transition-colors hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage sm:min-h-0 sm:px-1",
     inlineLink:
@@ -286,12 +286,9 @@ export const homepageSelectedWorkSectionPolicy = {
     "inline-flex h-10 w-10 items-center justify-center rounded-full border border-textSecondary/70 text-textPrimary transition-colors hover:border-accentPrimary hover:text-accentPrimary aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-textSecondary/70 aria-disabled:hover:text-textPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
   /** 3:4 card. The primary link stretches over the whole card; secondary links sit above it. */
   tileCardClassName: [
-    "group relative flex aspect-[3/4] w-full flex-col overflow-hidden rounded-xl",
-    "border border-borderDefault bg-gradient-to-b from-surfaceElevated to-backgroundPage",
-    "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.05),0_10px_30px_-18px_rgb(0_0_0/0.9)]",
-    "transition-[border-color,transform,box-shadow] duration-200 motion-reduce:transition-none",
-    "hover:-translate-y-0.5 hover:border-accentPrimary/60 hover:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.06),0_16px_36px_-18px_rgb(0_0_0/0.95)]",
-    "has-[.work-primary-link:focus-visible]:border-accentPrimary has-[.work-primary-link:focus-visible]:outline-2 has-[.work-primary-link:focus-visible]:outline-offset-2 has-[.work-primary-link:focus-visible]:outline-accentPrimary",
+    "surface-card group relative flex aspect-[3/4] w-full flex-col overflow-hidden",
+    "motion-reduce:transition-none",
+    "has-[.work-primary-link:focus-visible]:outline-2 has-[.work-primary-link:focus-visible]:outline-offset-2 has-[.work-primary-link:focus-visible]:outline-accentPrimary",
   ].join(" "),
   tilePreviewFrameClassName:
     "relative h-[40%] shrink-0 overflow-hidden border-b border-borderDefault bg-surfaceElevated",
@@ -437,7 +434,7 @@ export const pulseboardCaseStudyPagePolicy = {
   limitIconClassName: "text-textSecondary",
   decisionRecordListClassName: "grid list-none gap-2 p-0 text-small sm:grid-cols-2",
   factCardClassName:
-    "min-w-0 rounded-lg border border-borderDefault/80 bg-surface/60 p-4",
+    "surface-card min-w-0 p-4",
   factCardTitleRowClassName: "flex items-center gap-2 text-small font-semibold text-textPrimary",
   factCardIconClassName: "h-[18px] w-[18px] shrink-0 text-accentPrimary",
   factCardDescriptionClassName: "mt-1 text-small text-textSecondary",
@@ -445,7 +442,7 @@ export const pulseboardCaseStudyPagePolicy = {
   testTierGridClassName: "grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4",
   performanceCardsStackClassName: "space-y-4",
   performanceCardClassName:
-    "space-y-3 rounded-lg border border-borderDefault/80 bg-surface/60 p-4 sm:p-5",
+    "surface-card space-y-3 p-4 sm:p-5",
   performanceCardTitleRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   statGridClassName: "m-0 grid grid-cols-2 gap-3",
   statBoxClassName: "min-w-0 rounded-lg border border-borderDefault/70 p-3",
