@@ -1,3 +1,4 @@
+import { LuBriefcase } from "react-icons/lu";
 import { HomepageSectionShell } from "@/app/components/homepage/HomepageSectionShell";
 import {
   homepageWorkHistoryConfiguration,
@@ -11,6 +12,7 @@ export function HomepageExperienceSection() {
     <HomepageSectionShell
       headingId="homepage-experience-heading"
       heading={homepageWorkHistorySectionCopyConfiguration.sectionHeading}
+      headingIcon={LuBriefcase}
       introLines={homepageWorkHistorySectionCopyConfiguration.sectionIntroLines}
       className={homepageExperienceSectionPolicy.sectionClassName}
       data-test="homepage-experience-section"

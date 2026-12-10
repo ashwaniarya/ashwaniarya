@@ -2,6 +2,7 @@ import type {
   CaseStudyProductChapterConfiguration,
   CaseStudyProductChapterIntroductionSectionConfiguration,
 } from "@/app/config/portfolioCaseStudiesConfiguration";
+import { AccentIcon, resolveSectionTitleIcon } from "@/app/components/layout/AccentIcon";
 import { caseStudyProductChapterPolicy, chipPolicy } from "@/app/constants/policy";
 import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
 
@@ -33,12 +34,7 @@ function CaseStudyProductChapterIntroductionSection({
           caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName
         }
       >
-        <span
-          aria-hidden
-          className={
-            caseStudyProductChapterPolicy.productChapterEditorialMicroRailClassName
-          }
-        />
+        <AccentIcon icon={resolveSectionTitleIcon(section.sectionHeading)} />
         <Heading level="h4" className="min-w-0 flex-1 text-small uppercase tracking-kicker text-textSecondary">
           {section.sectionHeading}
         </Heading>

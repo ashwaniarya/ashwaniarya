@@ -1,7 +1,8 @@
 import { createElement } from "react";
 import { TbArrowLeft } from "react-icons/tb";
 
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuLayoutDashboard, LuMinus } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { InteractiveLink } from "@/app/components/content/InteractiveLink";
 import type {
   PulseboardCaseStudyConfiguration,
@@ -58,10 +59,10 @@ export function PulseboardCaseStudyHeader({ header, links }: PulseboardCaseStudy
         <TbArrowLeft aria-hidden className={pulseboardCaseStudyPagePolicy.backLinkIconClassName} />
         {header.backLinkLabel}
       </InteractiveLink>
-      <EditorialAccentMark variant="horizontalTitle" />
+      <AccentIcon icon={LuLayoutDashboard} size={24} />
       <div className={pulseboardCaseStudyPagePolicy.kickerAndTitleStackClassName}>
         <p className={pulseboardCaseStudyPagePolicy.kickerRowClassName}>
-          <span aria-hidden="true" className={pulseboardCaseStudyPagePolicy.kickerRailClassName} />
+          <AccentIcon icon={LuMinus} size={16} />
           {header.kicker}
         </p>
         <Heading level="h1" className={editorialGradientTitlePolicy.gradientTextClassName}>

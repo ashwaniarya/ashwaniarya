@@ -32,7 +32,7 @@ describe("HomepageProductionProofSection", () => {
   });
 
   it("renders each configured metric once per layout (compact and wide)", () => {
-    const listItemCount = renderedMarkup.split("<li").length - 1;
+    const listItemCount = renderedMarkup.match(/<li[\s>]/g)?.length ?? 0;
     expect(listItemCount).toBe(homepageProductionProofMetricsConfiguration.length * 2);
   });
 
@@ -103,5 +103,21 @@ describe("HomepageProductionProofSection", () => {
     expect(renderedMarkup).toContain(homepageScrollHighlightPolicy.keyFigureClassName);
     expect(renderedMarkup).toContain(homepageScrollHighlightPolicy.staggerItemClassName);
     expect(renderedMarkup).toContain("transition-delay:240ms");
+  });
+
+  it("puts an aria-hidden icon before the section heading and before every metric label", () => {
+    const headingIndex = renderedMarkup.indexOf('id="homepage-outcomes-achieved-heading"');
+    const iconBeforeHeading = renderedMarkup.lastIndexOf('<svg', headingIndex);
+    expect(iconBeforeHeading).toBeGreaterThan(-1);
+    expect(renderedMarkup.slice(iconBeforeHeading, headingIndex)).toContain('aria-hidden="true"');
+    const labelRowMarkup = renderedMarkup.split(homepageProductionProofSectionPolicy.metricLabelRowClassName);
+    for (const rowMarkup of labelRowMarkup.slice(1)) {
+      expect(rowMarkup.startsWith('"><svg')).toBe(true);
+    }
+  });
+
+  it("renders the metric value at 40px on wider screens", () => {
+    expect(homepageProductionProofSectionPolicy.metricValueClassName).toContain("sm:text-[2.5rem]!");
+    expect(homepageProductionProofSectionPolicy.metricValueClassName).toContain("tabular-nums");
   });
 });

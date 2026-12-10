@@ -168,10 +168,6 @@ export const caseStudyArticleShellPolicy = {
     "space-y-4 rounded-shell border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
 } as const;
 
-/** Short gradient spine beside Impact Metric labels and introduction h4 rows (single source of truth). */
-const editorialMicroRailClassName =
-  "h-2 w-px shrink-0 rounded-full bg-gradient-to-b from-accentPrimary via-accentPrimary to-accentSecondary opacity-90";
-
 /** Product chapter cards: gradient accent rail matches editorial marks + title gradient stops. */
 export const caseStudyProductChapterPolicy = {
   shellFlexClassName:
@@ -193,10 +189,9 @@ export const caseStudyProductChapterPolicy = {
   /** Optional h4-led blocks (Overview / Problem / My role) above technical paragraphs. */
   productChapterIntroductionOuterStackClassName: "space-y-4",
   productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault bg-surface/30 p-3 sm:p-4",
-  /** Micro-rail + h4 row; rail uses `productChapterEditorialMicroRailClassName` (`aria-hidden` in component). */
+  /** Icon + h4 row (icon is `aria-hidden` in component). */
   productChapterIntroductionHeadingRowClassName:
     "flex min-w-0 items-center gap-1.5",
-  productChapterEditorialMicroRailClassName: editorialMicroRailClassName,
   /** Skills block at chapter foot. */
   productChapterSkillsSectionClassName: "border-t border-borderDefault pt-5",
   /** Section wrapper — chrome lives on `impactSnapshotPanelFrameClassName`. */
@@ -213,10 +208,9 @@ export const caseStudyProductChapterPolicy = {
     "grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3",
   impactSnapshotMetricCellClassName:
     "min-w-0 space-y-2 rounded-lg border border-borderDefault bg-surfaceElevated/30 px-3 py-2.5 narrowPhoneUp:px-3.5 narrowPhoneUp:py-3",
-  /** Flex row: micro-rail + label; rail is decorative only (`aria-hidden` in component). */
+  /** Flex row: icon + label; icon is decorative only (`aria-hidden`). */
   impactSnapshotMetricLabelRowClassName:
     "flex min-w-0 items-center gap-1.5",
-  impactSnapshotMetricLabelRailClassName: editorialMicroRailClassName,
   impactSnapshotMetricLabelClassName:
     "block min-w-0 truncate text-caption font-bold uppercase leading-none tracking-kicker text-textSecondary",
   impactSnapshotMetricValueClassName:
@@ -369,18 +363,17 @@ export const homepageProductionProofSectionPolicy = {
   carouselDotClassName:
     "block h-2 w-2 rounded-full border border-textSecondary/80 transition-[width,background-color] motion-reduce:transition-none group-aria-[current=true]/dot:w-4 group-aria-[current=true]/dot:border-accentPrimary group-aria-[current=true]/dot:bg-accentPrimary",
   metricTileStackClassName: "flex h-full min-w-0 flex-col gap-1.5",
-  /** Micro-rail + label row, mirroring `caseStudyProductChapterPolicy` (rail is `aria-hidden`). */
+  /** Icon + label row, mirroring `caseStudyProductChapterPolicy` (icon is `aria-hidden`). */
   metricLabelRowClassName: "flex min-w-0 items-center gap-1.5",
-  metricLabelRailClassName: editorialMicroRailClassName,
   metricLabelClassName:
     "block min-w-0 hyphens-auto text-caption font-bold uppercase tracking-kicker text-accentPrimary [overflow-wrap:anywhere]",
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
   metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
-  metricBuiltAtPillClassName: `inline-flex items-center ${chipPolicy.neutralClassName}`,
-  metricInProductionPillClassName: `inline-flex items-center ${chipPolicy.accentClassName}`,
+  metricBuiltAtPillClassName: `inline-flex items-center gap-1 ${chipPolicy.neutralClassName}`,
+  metricInProductionPillClassName: `inline-flex items-center gap-1 ${chipPolicy.accentClassName}`,
   metricValueClassName:
-    "font-semibold tabular-nums tracking-tight text-textPrimary sm:text-h3",
+    "text-[2rem]! font-extrabold leading-[1.05] tabular-nums tracking-tight text-accentPrimary sm:text-[2.5rem]!",
 } as const;
 
 /** Pulseboard case study (`/work/pulseboard`): header link row, architecture lanes, fact cards, usage bars. */
@@ -388,9 +381,8 @@ export const pulseboardCaseStudyPagePolicy = {
   backLinkClassName: "inline-flex items-center gap-1.5 text-small",
   backLinkIconClassName: "h-4 w-4 shrink-0",
   kickerAndTitleStackClassName: "space-y-2",
-  /** Micro-rail + kicker, mirroring the metric label rows (rail is `aria-hidden`). */
+  /** Icon + kicker, mirroring the metric label rows (icon is `aria-hidden`). */
   kickerRowClassName: "flex min-w-0 items-center gap-1.5 text-small font-medium text-accentPrimary",
-  kickerRailClassName: editorialMicroRailClassName,
   headerLinkListClassName: "flex list-none flex-wrap items-center gap-2 p-0",
   /** Neither `primary` nor `pillLink` sets a gap, so icon spacing is added here. */
   headerLinkButtonClassName: "gap-2",

@@ -1,6 +1,7 @@
 import { CaseStudySummaryCard } from "@/app/components/homepage/CaseStudySummaryCard";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuBookOpen } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import { homepageProjectsSectionCopyConfiguration } from "@/app/config/homepageConfiguration";
 import { homepageSectionAnchorConfiguration } from "@/app/config/homepageSectionAnchorConfiguration";
@@ -39,10 +40,7 @@ export function HomepageProjectsSection() {
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
-            className={homepageScrollHighlightPolicy.accentBarClassName}
-          />
+          <AccentIcon icon={LuBookOpen} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-projects-heading">
             {homepageProjectsSectionCopyConfiguration.sectionHeading}
           </Heading>

@@ -1,6 +1,7 @@
 import { ContactChannelRow } from "@/app/components/homepage/ContactChannelRow";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuMail } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import {
   homepageContactChannelsConfiguration,
@@ -40,10 +41,7 @@ export function HomepageContactSection() {
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
-            className={homepageScrollHighlightPolicy.accentBarClassName}
-          />
+          <AccentIcon icon={LuMail} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-contact-heading">
             {homepageContactSectionCopyConfiguration.sectionHeading}
           </Heading>

@@ -1,3 +1,4 @@
+import { LuUsers } from "react-icons/lu";
 import { HomepageSectionShell } from "@/app/components/homepage/HomepageSectionShell";
 import { homepageAboutMeCopyConfiguration } from "@/app/config/homepageConfiguration";
 import { homepageSectionAnchorConfiguration } from "@/app/config/homepageSectionAnchorConfiguration";
@@ -13,6 +14,7 @@ export function HomepageAboutMeSection() {
       id={homepageSectionAnchorConfiguration.aboutSectionDomId}
       headingId="homepage-about-me-heading"
       heading={homepageAboutMeCopyConfiguration.sectionHeading}
+      headingIcon={LuUsers}
       className={[
         homepageAboutMeSectionPolicy.sectionClassName,
         homepageAnchoredSectionScrollMarginPolicy.scrollMarginTopClassName,

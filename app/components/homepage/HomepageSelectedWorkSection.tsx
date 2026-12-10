@@ -1,7 +1,8 @@
 import { HorizontalSnapScroller } from "@/app/components/homepage/HorizontalSnapScroller";
 import { SelectedWorkTile } from "@/app/components/homepage/SelectedWorkTile";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuStar } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import { homepageSectionAnchorConfiguration } from "@/app/config/homepageSectionAnchorConfiguration";
 import {
@@ -43,10 +44,7 @@ export function HomepageSelectedWorkSection() {
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
-            className={homepageScrollHighlightPolicy.accentBarClassName}
-          />
+          <AccentIcon icon={LuStar} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-selected-work-heading">
             {homepageSelectedWorkSectionCopyConfiguration.sectionHeading}
           </Heading>

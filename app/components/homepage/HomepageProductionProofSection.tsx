@@ -1,7 +1,8 @@
 import { OutcomesCarousel } from "@/app/components/homepage/OutcomesCarousel";
 import { ProductionProofMetricTile } from "@/app/components/homepage/ProductionProofMetricTile";
 import { ScrollHighlightSection } from "@/app/components/homepage/ScrollHighlightSection";
-import { EditorialAccentMark } from "@/app/components/layout/EditorialAccentMark";
+import { LuTrendingUp } from "react-icons/lu";
+import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { MeshGlowBackdrop } from "@/app/components/layout/MeshGlowBackdrop";
 import {
   homepageProductionProofMetricsConfiguration,
@@ -35,10 +36,7 @@ export function HomepageProductionProofSection() {
             homepageProjectsSectionPolicy.headingMaxWidthClassName,
           ].join(" ")}
         >
-          <EditorialAccentMark
-            variant="horizontalTitle"
-            className={homepageScrollHighlightPolicy.accentBarClassName}
-          />
+          <AccentIcon icon={LuTrendingUp} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-outcomes-achieved-heading">
             {homepageProductionProofSectionCopyConfiguration.sectionHeading}
           </Heading>

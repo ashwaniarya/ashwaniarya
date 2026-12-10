@@ -78,8 +78,6 @@ describe("CaseStudyProductChapter", () => {
     expect(html).toContain(
       caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName,
     );
-    expect(html).toContain(
-      caseStudyProductChapterPolicy.productChapterEditorialMicroRailClassName,
-    );
+    expect(html.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(3);
   });
 });
