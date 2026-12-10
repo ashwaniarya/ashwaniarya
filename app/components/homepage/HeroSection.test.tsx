@@ -15,6 +15,12 @@ describe("HeroSection smoke", () => {
     expect(renderedMarkup).toContain("View work");
   });
 
+  it("shows no icon between the profile photo and the headline", () => {
+    const copyMarkup = renderedMarkup.slice(renderedMarkup.indexOf("data-hero-copy"), renderedMarkup.indexOf("<h1"));
+    expect(copyMarkup).toContain("<img");
+    expect(copyMarkup).not.toContain("<svg");
+  });
+
   it("renders the hero scene with every card keyboard-reachable", () => {
     const stageOpeningTag = renderedMarkup.match(/<div[^>]*\bdata-hero-scene-stage\b[^>]*>/)?.[0];
     expect(stageOpeningTag).not.toContain("aria-hidden");
