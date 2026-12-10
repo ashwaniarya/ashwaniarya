@@ -14,21 +14,41 @@ const focusedCardWidth = ({ stageScale, focusDepth }: { stageScale: number; focu
   ((236 * stageScale * 900) / (900 - focusDepth));
 
 describe("heroSceneFocusLayout", () => {
-  it("keeps the desktop focus depth, corner pills and chip offset", () => {
-    const layout = heroSceneFocusLayout({ stageWidth: 1280, stageHeight: 700, stageScale: 1.5, focusedCardHeight: 146, tagCount: 4 });
+  it("puts desktop chips beside the card, dots on its side edges, chips inside the stage", () => {
+    const layout = heroSceneFocusLayout({ stageWidth: 1280, stageHeight: 700, stageScale: 1.5, focusedCardHeight: 182, tagCount: 4 });
     expect(layout.focusDepth).toBe(260);
-    expect(layout.chipTop).toBe(350 + 128 * 1.5);
-    expect(layout.tags[0]).toMatchObject({ dotX: 640 - 177, dotY: 350 - 108, pillX: 640 - 321, pillY: 350 - 225, pillTranslate: "-100% -50%", side: "left" });
-    expect(layout.tags[3]).toMatchObject({ pillX: 640 + 321, pillMaxWidth: 1280 - 961 - 8, pillTranslate: "0 -50%", side: "right" });
+    const cardScale = focusedCardWidth({ stageScale: 1.5, focusDepth: 260 }) / 236;
+    const cardHalfWidth = 118 * cardScale;
+    const cardBottom = 350 + 110 * cardScale;
+    expect(layout.chipTop).toBeCloseTo(cardBottom + 16 * 1.5, 6);
+    for (const tag of layout.tags) {
+      expect(Math.abs(tag.dotX - 640)).toBeCloseTo(cardHalfWidth, 6);
+      expect(Math.abs(tag.lineEndX - 640)).toBeGreaterThan(cardHalfWidth);
+      expect(tag.pillMaxWidth).toBeGreaterThanOrEqual(216);
+    }
+    expect(layout.tags[0]).toMatchObject({ pillTranslate: "-100% -50%" });
+    expect(layout.tags[3]).toMatchObject({ pillTranslate: "0 -50%", pillMaxWidth: 1280 - layout.tags[3].pillX - 8 });
   });
 
-  it.each([320, 375, 390, 639])("zooms the focused card to 82%% of a %ipx phone stage", (stageWidth) => {
+  it("shrinks the desktop zoom so the widest chip still fits beside the card", () => {
+    const layout = heroSceneFocusLayout({ stageWidth: 1000, stageHeight: 700, stageScale: 1000 / 760, focusedCardHeight: 182, tagCount: 4 });
+    expect(layout.focusDepth).toBeLessThan(260);
+    expect(layout.tags[0].pillMaxWidth).toBeGreaterThanOrEqual(216);
+  });
+
+  it("falls back to stacked chips when side chips would push the card back", () => {
+    const layout = heroSceneFocusLayout({ stageWidth: 800, stageHeight: 700, stageScale: 800 / 760, focusedCardHeight: 182, tagCount: 4 });
+    expect(layout.tags[0].pillTranslate).toBe("0 -100%");
+    expect(focusedCardWidth({ stageScale: 800 / 760, focusDepth: layout.focusDepth })).toBeCloseTo(360, 6);
+  });
+
+  it.each([320, 375, 390, 439])("zooms the focused card to 82%% of a %ipx phone stage", (stageWidth) => {
     const stage = phoneStage(stageWidth);
     const layout = heroSceneFocusLayout(stage);
     expect(focusedCardWidth({ stageScale: stage.stageScale, focusDepth: layout.focusDepth })).toBeCloseTo(0.82 * stageWidth, 6);
   });
 
-  it("stacks two pills above and two below the card, inside the card's width", () => {
+  it("stacks chips above and below the card, right chips one row out so no line crosses a chip", () => {
     const layout = heroSceneFocusLayout(phoneStage(375));
     const cardHalfWidth = (0.82 * 375) / 2;
     const cardTop = 276 - 72 * ((0.82 * 375) / 236);
@@ -43,8 +63,10 @@ describe("heroSceneFocusLayout", () => {
       expect(tag.lineEndX).toBe(tag.dotX);
       expect(tag.pillY).toBe(tag.lineEndY);
       expect(Math.abs(tag.dotX - 187.5)).toBeLessThan(cardHalfWidth);
-      expect(tag.pillMaxWidth).toBeLessThan(cardHalfWidth);
+      expect(tag.pillMaxWidth).toBe(2 * (cardHalfWidth - 22) - 10);
     }
+    expect(topRight.lineEndY).toBe(topLeft.lineEndY - 34);
+    expect(bottomRight.lineEndY).toBe(bottomLeft.lineEndY + 34);
     expect(topLeft.lineEndY).toBeLessThan(cardTop);
     expect(bottomLeft.lineEndY).toBeGreaterThan(cardBottom);
   });

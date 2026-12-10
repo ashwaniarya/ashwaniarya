@@ -55,7 +55,7 @@ export function HeroSection() {
                   (descriptionLine) => (
                     <BodyText
                       key={descriptionLine}
-                      className="mx-auto max-w-prose text-textSecondary"
+                      className={homepageHeroPolicy.heroDescriptionClassName}
                     >
                       {descriptionLine}
                     </BodyText>
