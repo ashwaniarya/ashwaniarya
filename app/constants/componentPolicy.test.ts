@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   button3DPolicy,
   caseStudyArticleShellPolicy,
+  caseStudyProductChapterPolicy,
   chipPolicy,
   contentCardPolicy,
   homepageExperienceSectionPolicy,
@@ -30,6 +31,7 @@ const cardKeys = {
   selectedWorkTile: homepageSelectedWorkSectionPolicy.tileCardClassName,
   pulseboardFact: pulseboardCaseStudyPagePolicy.factCardClassName,
   pulseboardPerformance: pulseboardCaseStudyPagePolicy.performanceCardClassName,
+  productChapterCard: caseStudyProductChapterPolicy.shellFlexClassName,
 };
 
 describe("card policy keys", () => {

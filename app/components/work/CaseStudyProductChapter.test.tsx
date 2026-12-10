@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import type { CaseStudyProductChapterConfiguration } from "@/app/config/portfolioCaseStudiesConfiguration";
-import { caseStudyProductChapterPolicy } from "@/app/constants/policy";
+import { caseStudyProductChapterPolicy, chipPolicy } from "@/app/constants/policy";
 
 import { CaseStudyProductChapter } from "./CaseStudyProductChapter";
 
@@ -47,6 +47,35 @@ describe("CaseStudyProductChapter", () => {
     expect(html.match(/border-t/g)).toHaveLength(1);
   });
 
+  it("puts impact and skills under one divider, impact as icon rows before the chips", () => {
+    const html = renderToStaticMarkup(
+      <CaseStudyProductChapter
+        chapter={{
+          ...minimalProductChapter,
+          impactBullets: ["One request instead of many."],
+          skills: ["TypeScript", "Postgres"],
+        }}
+      />,
+    );
+    expect(html.match(/border-t/g)).toHaveLength(1);
+    const footHtml = html.slice(
+      html.indexOf(`class="${caseStudyProductChapterPolicy.productChapterFootClassName}"`),
+    );
+    expect(footHtml).toContain("Impact</h4>");
+    expect(footHtml).not.toContain("list-disc");
+    expect(footHtml.indexOf("One request instead of many.")).toBeLessThan(
+      footHtml.indexOf("TypeScript"),
+    );
+    expect(footHtml).toContain('aria-label="Skills"');
+    expect(footHtml).toContain(caseStudyProductChapterPolicy.productChapterSkillsListClassName);
+  });
+
+  it("renders the segment label as the shared neutral chip next to the title", () => {
+    const html = renderToStaticMarkup(<CaseStudyProductChapter chapter={minimalProductChapter} />);
+    expect(html).toContain(`<span class="${chipPolicy.neutralClassName}">B2B</span>`);
+    expect(html).not.toContain("rounded-full");
+  });
+
   it("renders introduction sections as h4 headings with body text before bodyParagraphs", () => {
     const html = renderToStaticMarkup(
       <CaseStudyProductChapter
@@ -76,7 +105,7 @@ describe("CaseStudyProductChapter", () => {
       caseStudyProductChapterPolicy.productChapterIntroductionSectionBlockClassName,
     );
     expect(html).toContain(
-      caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName,
+      caseStudyProductChapterPolicy.productChapterIntroductionHeadingClassName,
     );
     expect(html.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(3);
     const introductionHtml = html.slice(

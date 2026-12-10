@@ -33,4 +33,13 @@ describe("CaseStudySection (behaviour)", () => {
     expect(html.indexOf("<svg")).toBeLessThan(html.indexOf("<h2"));
     expect(html).toContain('aria-hidden="true"');
   });
+
+  it("baseline-aligns the icon with the heading instead of stacking prose margins on it", () => {
+    const html = renderToStaticMarkup(
+      <CaseStudySection title="Engagement overview">body</CaseStudySection>,
+    );
+    expect(html).toContain('<div class="flex items-baseline gap-3">');
+    expect(html).not.toContain("prose-rhythm");
+    expect(html).not.toMatch(/<svg[^>]*class="[^"]*\bmt-/);
+  });
 });

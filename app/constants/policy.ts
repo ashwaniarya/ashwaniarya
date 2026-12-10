@@ -168,26 +168,33 @@ export const caseStudyArticleShellPolicy = {
     "space-y-4 rounded-shell border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
 } as const;
 
-/** Product chapter cards: flat surface card, no accent rail. */
+const productChapterLabelClassName =
+  "text-caption font-bold uppercase tracking-kicker text-textSecondary";
+
+/** Product chapter cards: gradient-border surface card, icon-led facts, one divider above impact and skills. */
 export const caseStudyProductChapterPolicy = {
-  shellFlexClassName:
-    "flex rounded-xl border border-borderDefault/80 bg-surface p-3 shadow-md narrowPhoneUp:p-4 sm:p-7",
-  /** Heading row: title + segment chip; bottom padding before first ruled block. */
-  chapterTitleRowClassName:
-    "flex flex-col gap-2 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3",
-  /** Link / illustration / impact blocks: spacing only, no rule. */
+  shellFlexClassName: "surface-card flex p-4 sm:p-6",
+  chapterTitleRowClassName: "flex flex-wrap items-center gap-x-2.5 gap-y-2",
+  productChapterLinkRowClassName: "pt-1.5",
+  /** Illustration / impact snapshot blocks: spacing only, no rule. */
   productChapterSectionTopClassName: "pt-4",
   /** Primary external link + optional `availabilityCaption` stack under the chapter title. */
-  productPageLinkAvailabilityStackClassName: "space-y-2",
+  productPageLinkAvailabilityStackClassName: "space-y-1",
   productChapterBodyStackClassName: "pt-4 prose-rhythm",
-  /** Optional h4-led blocks (Overview / Problem / My role) above technical paragraphs. */
-  productChapterIntroductionOuterStackClassName: "space-y-4",
-  productChapterIntroductionSectionBlockClassName: "space-y-1",
-  /** Icon + h4 row (icon is `aria-hidden` in component). */
-  productChapterIntroductionHeadingRowClassName:
-    "flex min-w-0 items-center gap-1.5",
-  /** Skills block at chapter foot. */
-  productChapterSkillsSectionClassName: "border-t border-borderDefault pt-5",
+  /** Optional fact blocks (Overview / Problem / My role) above technical paragraphs. */
+  productChapterIntroductionOuterStackClassName: "space-y-3",
+  /** Icon column + label/body column (icon is `aria-hidden` in component). */
+  productChapterIntroductionSectionBlockClassName:
+    "grid grid-cols-[20px_minmax(0,1fr)] gap-x-2.5",
+  productChapterIntroductionIconClassName: "mt-0.5",
+  productChapterIntroductionHeadingClassName: `mb-0.5 ${productChapterLabelClassName}`,
+  /** Chapter foot: the single divider, then impact list, then skill chips. */
+  productChapterFootClassName: "mt-5 space-y-3.5 border-t border-borderDefault pt-5",
+  productChapterImpactHeadingClassName: `flex items-center gap-2 ${productChapterLabelClassName}`,
+  productChapterImpactListClassName: "mt-2 grid list-none gap-1.5 p-0 text-small text-textPrimary",
+  productChapterImpactItemClassName: "grid grid-cols-[16px_minmax(0,1fr)] gap-2",
+  productChapterImpactIconClassName: "mt-[3px]",
+  productChapterSkillsListClassName: "flex list-none flex-wrap gap-2 p-0",
   /** Section wrapper — chrome lives on `impactSnapshotPanelFrameClassName`. */
   impactSnapshotPanelClassName: "min-w-0",
   /**

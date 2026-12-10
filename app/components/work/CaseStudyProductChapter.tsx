@@ -2,6 +2,8 @@ import type {
   CaseStudyProductChapterConfiguration,
   CaseStudyProductChapterIntroductionSectionConfiguration,
 } from "@/app/config/portfolioCaseStudiesConfiguration";
+import { LuCheck, LuTarget } from "react-icons/lu";
+
 import { AccentIcon, resolveSectionTitleIcon } from "@/app/components/layout/AccentIcon";
 import { caseStudyProductChapterPolicy, chipPolicy } from "@/app/constants/policy";
 import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
@@ -29,19 +31,18 @@ function CaseStudyProductChapterIntroductionSection({
         caseStudyProductChapterPolicy.productChapterIntroductionSectionBlockClassName
       }
     >
-      <div
-        className={
-          caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName
-        }
-      >
-        <AccentIcon icon={resolveSectionTitleIcon(section.sectionHeading)} />
-        <Heading level="h4" className="min-w-0 flex-1 text-small uppercase tracking-kicker text-textSecondary">
+      <AccentIcon
+        icon={resolveSectionTitleIcon(section.sectionHeading)}
+        className={caseStudyProductChapterPolicy.productChapterIntroductionIconClassName}
+      />
+      <div className="min-w-0">
+        <h4 className={caseStudyProductChapterPolicy.productChapterIntroductionHeadingClassName}>
           {section.sectionHeading}
-        </Heading>
+        </h4>
+        <BodyText className="text-textPrimary">
+          <EmphasizedFigures text={section.sectionBody} />
+        </BodyText>
       </div>
-      <BodyText className="text-textPrimary">
-        <EmphasizedFigures text={section.sectionBody} />
-      </BodyText>
     </div>
   );
 }
@@ -59,18 +60,10 @@ export function CaseStudyProductChapter({
       <div className="min-w-0 flex-1">
         <div className={caseStudyProductChapterPolicy.chapterTitleRowClassName}>
           <Heading level="h3">{chapter.heading}</Heading>
-          <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-accentPrimary/40 bg-surface px-3 py-1">
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-accentPrimary"
-            />
-            <Caption className="font-medium text-textPrimary">
-              {chapter.segmentLabel}
-            </Caption>
-          </span>
+          <span className={chipPolicy.neutralClassName}>{chapter.segmentLabel}</span>
         </div>
 
-        <div className={caseStudyProductChapterPolicy.productChapterSectionTopClassName}>
+        <div className={caseStudyProductChapterPolicy.productChapterLinkRowClassName}>
           {chapter.productPageLink ? (
             <div
               className={
@@ -137,31 +130,51 @@ export function CaseStudyProductChapter({
               <EmphasizedFigures text={paragraph} />
             </BodyText>
           ))}
-          {chapter.impactBullets.length > 0 ? (
-            <ul className="list-outside list-disc ml-5 space-y-4 pt-2 text-textPrimary marker:text-textMuted">
-              {chapter.impactBullets.map((bullet, index) => (
-                <li key={`${chapter.heading}-impact-${index}`} className="pl-1">
-                  <EmphasizedFigures text={bullet} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
 
-        {chapter.skills.length > 0 ? (
-          <div className={caseStudyProductChapterPolicy.productChapterSkillsSectionClassName}>
-            <Caption className="font-semibold text-textPrimary">Skills</Caption>
-            <ul className="mt-3 flex list-none flex-wrap gap-1.5 p-0">
-              {chapter.skills.map((skill, index) => (
-                <li
-                  data-chip
-                  key={`${chapter.heading}-skill-${index}`}
-                  className={chipPolicy.neutralClassName}
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
+        {chapter.impactBullets.length > 0 || chapter.skills.length > 0 ? (
+          <div className={caseStudyProductChapterPolicy.productChapterFootClassName}>
+            {chapter.impactBullets.length > 0 ? (
+              <div>
+                <h4 className={caseStudyProductChapterPolicy.productChapterImpactHeadingClassName}>
+                  <AccentIcon icon={LuTarget} size={16} />
+                  Impact
+                </h4>
+                <ul className={caseStudyProductChapterPolicy.productChapterImpactListClassName}>
+                  {chapter.impactBullets.map((bullet, index) => (
+                    <li
+                      key={`${chapter.heading}-impact-${index}`}
+                      className={caseStudyProductChapterPolicy.productChapterImpactItemClassName}
+                    >
+                      <AccentIcon
+                        icon={LuCheck}
+                        size={16}
+                        className={caseStudyProductChapterPolicy.productChapterImpactIconClassName}
+                      />
+                      <span>
+                        <EmphasizedFigures text={bullet} />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {chapter.skills.length > 0 ? (
+              <ul
+                aria-label="Skills"
+                className={caseStudyProductChapterPolicy.productChapterSkillsListClassName}
+              >
+                {chapter.skills.map((skill, index) => (
+                  <li
+                    data-chip
+                    key={`${chapter.heading}-skill-${index}`}
+                    className={chipPolicy.neutralClassName}
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         ) : null}
       </div>
