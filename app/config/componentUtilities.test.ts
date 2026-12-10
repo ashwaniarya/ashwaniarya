@@ -37,6 +37,22 @@ describe("component utilities in globals.css", () => {
     expect(disabledRule).toContain("border-color: #B4C2DC");
   });
 
+  for (const utilityName of ["button-primary", "button-secondary", "button-icon"]) {
+    it(`${utilityName} hover and active skip aria-disabled and disabled shares its look`, () => {
+      const block = readUtilityBlock(utilityName);
+      expect(block).toContain('&:hover:not(:disabled):not([aria-disabled="true"])');
+      expect(block).toContain('&:active:not(:disabled):not([aria-disabled="true"])');
+      expect(block).toContain('&:disabled,\n  &[aria-disabled="true"]');
+    });
+  }
+
+  for (const utilityName of utilityNames) {
+    it(`${utilityName} turns transitions off for reduced motion`, () => {
+      const block = readUtilityBlock(utilityName);
+      expect(block).toMatch(/@media \(prefers-reduced-motion: reduce\) \{\s*transition: none;/);
+    });
+  }
+
   it("surface-card is a padding-box/border-box gradient border without movement", () => {
     const block = readUtilityBlock("surface-card");
     for (const expected of ["padding-box", "border-box", "1.5px solid transparent"]) {
