@@ -57,4 +57,30 @@ describe("palette contrast", () => {
   it("reports a known failing pair below 4.5:1", () => {
     expect(contrastRatio([119, 119, 119], [255, 255, 255])).toBeLessThan(4.5);
   });
+
+  const white: RgbTriplet = [255, 255, 255];
+  const whiteTextOnButtonStops: Array<[string, RgbTriplet]> = [
+    ["#2F6DF0", [47, 109, 240]],
+    ["#0B4FD6", [11, 79, 214]],
+    ["#2563EB", [37, 99, 235]],
+    ["#0A47C7", [10, 71, 199]],
+    ["#0A43B8", [10, 67, 184]],
+  ];
+  for (const [stopName, stop] of whiteTextOnButtonStops) {
+    it(`white text on button stop ${stopName} is at least 4.5:1`, () => {
+      expect(contrastRatio(white, stop)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+
+  it("accent-primary on the accent chip tint is at least 4.5:1", () => {
+    expect(contrastRatio([11, 79, 214], [231, 237, 251])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("text-primary on the secondary button gradient end #EEF2F8 is at least 4.5:1", () => {
+    expect(contrastRatio([11, 20, 38], [238, 242, 248])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("rejected mockup hover stop #3D7AF5 stays below 4.5:1", () => {
+    expect(contrastRatio(white, [61, 122, 245])).toBeLessThan(4.5);
+  });
 });
