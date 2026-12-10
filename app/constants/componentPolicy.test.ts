@@ -9,7 +9,9 @@ import {
   homepageSelectedWorkSectionPolicy,
   homepageServicesSectionPolicy,
   meshEditorialSurfacePolicy,
+  homepageProductionProofSectionPolicy,
   pulseboardCaseStudyPagePolicy,
+  siteHeaderNavigationPolicy,
 } from "@/app/constants/policy";
 
 const shellKeys = {
@@ -52,5 +54,48 @@ describe("card policy keys", () => {
     const source = readFileSync(new URL("./policy.ts", import.meta.url), "utf8");
     expect(source).not.toContain("rgb(0 0 0");
     expect(source).not.toContain("rgb(0_0_0");
+  });
+});
+
+const primaryButtonKeys = {
+  headerPhonePill: siteHeaderNavigationPolicy.phoneCallToActionPillClassName,
+  button3DPrimary: button3DPolicy.variantClassName.primary,
+  servicesSubmit: homepageServicesSectionPolicy.submitButtonClassName,
+};
+
+const secondaryButtonKeys = {
+  button3DPillLink: button3DPolicy.variantClassName.pillLink,
+  servicesBookLink: homepageServicesSectionPolicy.bookLinkClassName,
+};
+
+const iconButtonKeys = {
+  selectedWorkScroll: homepageSelectedWorkSectionPolicy.scrollControlButtonClassName,
+  proofCarouselArrow: homepageProductionProofSectionPolicy.carouselArrowButtonClassName,
+  servicesDialogClose: homepageServicesSectionPolicy.dialogCloseButtonClassName,
+};
+
+describe("button policy keys", () => {
+  it.each(Object.entries(primaryButtonKeys))("%s uses button-primary", (_, className) => {
+    expect(className.split(/\s+/)).toContain("button-primary");
+  });
+
+  it.each(Object.entries(secondaryButtonKeys))("%s uses button-secondary", (_, className) => {
+    expect(className.split(/\s+/)).toContain("button-secondary");
+  });
+
+  it.each(Object.entries(iconButtonKeys))("%s uses button-icon", (_, className) => {
+    expect(className.split(/\s+/)).toContain("button-icon");
+  });
+
+  it.each(Object.entries({ ...primaryButtonKeys, ...secondaryButtonKeys, ...iconButtonKeys }))(
+    "%s carries no pill radius, blur or accent fill",
+    (_, className) => {
+      expect(className).not.toMatch(/rounded-full|backdrop-blur|bg-accentPrimary|hover:bg-/);
+    },
+  );
+
+  it("the three icon button keys are identical", () => {
+    const [first, ...rest] = Object.values(iconButtonKeys);
+    for (const className of rest) expect(className).toBe(first);
   });
 });

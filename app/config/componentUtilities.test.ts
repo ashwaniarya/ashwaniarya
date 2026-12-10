@@ -31,6 +31,12 @@ describe("component utilities in globals.css", () => {
     }
   });
 
+  it("button-primary disabled state recolours the border to match the pale fill", () => {
+    const block = readUtilityBlock("button-primary");
+    const disabledRule = block.slice(block.indexOf("&:disabled"));
+    expect(disabledRule).toContain("border-color: #B4C2DC");
+  });
+
   it("surface-card is a padding-box/border-box gradient border without movement", () => {
     const block = readUtilityBlock("surface-card");
     for (const expected of ["padding-box", "border-box", "1.5px solid transparent"]) {
