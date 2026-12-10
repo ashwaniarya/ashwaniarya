@@ -57,7 +57,7 @@ export const homepageProductionProofMetricsConfiguration = [
     metricLabel: "Widget sessions",
     builtAt: "getbujo",
     inProduction: true,
-    contextLine: "Optimised widget delivery to scale while keeping CDN usage and cost low.",
+    contextLine: "With 4K-5K opens. Optimised widget delivery to scale while keeping CDN usage and cost low.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
