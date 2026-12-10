@@ -1,3 +1,6 @@
+const iconButtonClassName =
+  "button-icon shrink-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
+
 export const homepageHeroPolicy = {
   heroSectionSpacingClassName: "space-y-4 [html:has(&)]:overflow-x-clip",
   heroImageWrapperClassName:
@@ -127,7 +130,7 @@ export const siteHeaderNavigationPolicy = {
   /** On phones `phoneCallToActionPillClassName` shows this link beside the brand instead, so it is exposed once at every width. */
   phoneHiddenCallToActionListItemClassName: "max-sm:hidden",
   phoneCallToActionPillClassName:
-    "inline-flex h-11 items-center rounded-full border border-accentPrimary/70 bg-accentPrimary/5 px-3.5 text-accentPrimary transition-colors hover:bg-accentPrimary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage sm:hidden",
+    "button-primary inline-flex h-11 items-center px-3.5 text-small font-semibold sm:hidden",
 } as const;
 
 /**
@@ -257,7 +260,7 @@ export const button3DPolicy = {
   canvasVariants: ["primary", "card", "nav"] as ReadonlyArray<Button3DVariant>,
   variantClassName: {
     primary:
-      "relative inline-flex items-center justify-center rounded-full border border-accentPrimary/70 bg-surfaceElevated/70 px-7 py-3 text-small font-semibold text-textPrimary shadow-sm backdrop-blur-sm transition-colors hover:border-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
+      "button-primary relative inline-flex items-center justify-center px-7 py-3 text-small font-semibold",
     card:
       `relative ${contentCardPolicy.containerBaseClassName} ${contentCardPolicy.linkInteractiveClassName}`,
     nav:
@@ -267,7 +270,7 @@ export const button3DPolicy = {
     externalLink:
       "rounded-sm font-medium text-accentPrimary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
     pillLink:
-      "inline-flex items-center rounded-full border border-textSecondary/60 px-3.5 py-1.5 text-small font-medium text-textPrimary transition-colors hover:border-accentPrimary/60 hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage",
+      "button-secondary inline-flex items-center px-3.5 py-1.5 text-small font-medium",
   } satisfies Record<Button3DVariant, string>,
 } as const;
 
@@ -283,7 +286,7 @@ export const homepageSelectedWorkSectionPolicy = {
   tileListItemClassName: "w-[80%] shrink-0 snap-start snap-always sm:w-[17rem]",
   scrollControlsRowClassName: "mt-2 flex items-center justify-end gap-2",
   scrollControlButtonClassName:
-    "inline-flex h-10 w-10 items-center justify-center rounded-full border border-textSecondary/70 text-textPrimary transition-colors hover:border-accentPrimary hover:text-accentPrimary aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-textSecondary/70 aria-disabled:hover:text-textPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
+    iconButtonClassName,
   /** 3:4 card. The primary link stretches over the whole card; secondary links sit above it. */
   tileCardClassName: [
     "surface-card group relative flex aspect-[3/4] w-full flex-col overflow-hidden",
@@ -358,7 +361,7 @@ export const homepageProductionProofSectionPolicy = {
   carouselDotsRowClassName: "flex items-center",
   /** Transitions only text and border colour, so the focus outline is accent from the first frame. */
   carouselArrowButtonClassName:
-    "inline-flex h-10 w-10 items-center justify-center rounded-full border border-textSecondary/70 text-textPrimary transition-[color,border-color] hover:border-accentPrimary hover:text-accentPrimary aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:border-textSecondary/70 aria-disabled:hover:text-textPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary motion-reduce:transition-none",
+    iconButtonClassName,
   /** 32px hit area around an 8px dot; the active dot is filled and wider. */
   carouselDotButtonClassName:
     "group/dot inline-flex h-8 w-8 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accentPrimary",
@@ -494,12 +497,12 @@ export const homepageServicesSectionPolicy = {
     "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-caption font-medium text-textSecondary",
   cardFooterClassName: "mt-auto pt-2",
   bookLinkClassName:
-    "inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-accentPrimary/70 px-3 text-small font-medium text-accentPrimary sm:px-3.5 transition-colors hover:bg-accentPrimary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
+    "button-secondary inline-flex min-h-10 items-center whitespace-nowrap px-3 text-small font-medium sm:px-3.5",
   dialogClassName:
     "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-shell border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
   dialogCloseButtonClassName:
-    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-textSecondary/60 text-textPrimary hover:border-accentPrimary hover:text-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary",
+    iconButtonClassName,
   formStackClassName: "space-y-4",
   fieldLabelClassName: "mb-1 block text-small font-medium text-textPrimary",
   fieldInputClassName:
@@ -508,6 +511,6 @@ export const homepageServicesSectionPolicy = {
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",
   submitButtonClassName:
-    "inline-flex min-h-11 items-center justify-center rounded-full border border-accentPrimary/70 bg-accentPrimary/10 px-5 text-small font-semibold text-textPrimary hover:bg-accentPrimary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary disabled:opacity-60",
+    "button-primary inline-flex min-h-11 items-center justify-center px-5 text-small font-semibold",
   statusClassName: "text-small text-textSecondary",
 } as const;
