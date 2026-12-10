@@ -20,6 +20,7 @@ const config: Config = {
         backgroundPage: "rgb(var(--color-background-page) / <alpha-value>)",
         textPrimary: "rgb(var(--color-text-primary) / <alpha-value>)",
         textSecondary: "rgb(var(--color-text-secondary) / <alpha-value>)",
+        textMuted: "rgb(var(--color-text-muted) / <alpha-value>)",
         accentPrimary: "rgb(var(--color-accent-primary) / <alpha-value>)",
         accentSecondary: "rgb(var(--color-accent-secondary) / <alpha-value>)",
         borderDefault: "rgb(var(--color-border-default) / <alpha-value>)",

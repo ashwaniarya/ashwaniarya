@@ -32,6 +32,7 @@ export const designSystemColorTokens: ReadonlyArray<ColorToken> = [
   { name: "Background Page", variable: "--color-background-page", tailwindClass: "bg-backgroundPage" },
   { name: "Text Primary", variable: "--color-text-primary", tailwindClass: "bg-textPrimary" },
   { name: "Text Secondary", variable: "--color-text-secondary", tailwindClass: "bg-textSecondary" },
+  { name: "Text Muted", variable: "--color-text-muted", tailwindClass: "bg-textMuted" },
   { name: "Accent Primary", variable: "--color-accent-primary", tailwindClass: "bg-accentPrimary" },
   { name: "Accent Secondary", variable: "--color-accent-secondary", tailwindClass: "bg-accentSecondary" },
   { name: "Border Default", variable: "--color-border-default", tailwindClass: "bg-borderDefault" },
