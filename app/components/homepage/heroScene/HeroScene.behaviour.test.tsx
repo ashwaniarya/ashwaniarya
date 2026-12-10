@@ -72,6 +72,13 @@ describe("HeroScene focus behaviour", () => {
     expect(isFirstCardFocused()).toBe(false);
   });
 
+  it("draws connectors in cobalt, whatever the card accent", () => {
+    focusFirstCardByTap();
+    const connectorGroup = stage().querySelector("svg[class*=connectors] g");
+    expect(connectorGroup?.getAttribute("color")).toBe("rgb(var(--color-accent-primary))");
+    focusFirstCardByTap();
+  });
+
   it("marks the track focused so the hero copy fades at every breakpoint", () => {
     focusFirstCardByTap();
     expect(sceneTrack().dataset.heroSceneFocused).toBe("true");
