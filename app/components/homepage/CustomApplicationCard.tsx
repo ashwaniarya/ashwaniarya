@@ -13,7 +13,7 @@ export function CustomApplicationCard() {
   return (
     <Card className={policy.cardClassName}>
       <h3 className={policy.cardTitleClassName}>{copy.title}</h3>
-      <p className="text-sm text-textSecondary">{copy.summary}</p>
+      <p className="text-small text-textSecondary">{copy.summary}</p>
       <div className={policy.cardFooterClassName}>
         <button
           type="button"

@@ -143,7 +143,7 @@ export function ServiceInquiryDialogProvider({ children }: Readonly<{ children: 
         data-test="custom-application-dialog"
       >
         <div className={policy.dialogHeaderClassName}>
-          <h2 id={fieldId("title")} className="text-lg font-semibold">
+          <h2 id={fieldId("title")} className="text-body font-semibold">
             {copy.title}
           </h2>
           <button
@@ -157,11 +157,11 @@ export function ServiceInquiryDialogProvider({ children }: Readonly<{ children: 
           </button>
         </div>
 
-        <p className="mb-1 text-sm text-textSecondary" data-test="inquiry-privacy">{copy.privacyLine}</p>
-        <p className="mb-4 text-sm text-textSecondary">{copy.requiredFieldsLine}</p>
+        <p className="mb-1 text-small text-textSecondary" data-test="inquiry-privacy">{copy.privacyLine}</p>
+        <p className="mb-4 text-small text-textSecondary">{copy.requiredFieldsLine}</p>
         {status === "success" ? (
           <div className="space-y-4">
-            <p role="status" className="text-base text-textPrimary" data-test="inquiry-success">
+            <p role="status" className="text-body text-textPrimary" data-test="inquiry-success">
               {statusMessage}
             </p>
             <button type="button" className={policy.submitButtonClassName} onClick={close}>

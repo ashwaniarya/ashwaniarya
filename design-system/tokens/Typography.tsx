@@ -63,7 +63,7 @@ export type LabelProps = Readonly<{
 
 export function Label({ children, className = "" }: LabelProps) {
   return (
-    <span className={`text-sm font-medium text-textPrimary ${className}`.trim()}>
+    <span className={`text-small font-medium text-textPrimary ${className}`.trim()}>
       {children}
     </span>
   );

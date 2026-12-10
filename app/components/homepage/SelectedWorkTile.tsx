@@ -51,12 +51,12 @@ export function SelectedWorkTile({ work }: SelectedWorkTileProps) {
           {caseStudyHref || sourceUrl ? (
             <div className={policy.tileSecondaryLinksClassName}>
               {caseStudyHref ? (
-                <InteractiveLink variant="externalLink" href={work.liveUrl} isExternal className="text-sm">
+                <InteractiveLink variant="externalLink" href={work.liveUrl} isExternal className="text-small">
                   {copy.liveLinkLabel}
                 </InteractiveLink>
               ) : null}
               {sourceUrl ? (
-                <InteractiveLink variant="externalLink" href={sourceUrl} isExternal className="text-sm">
+                <InteractiveLink variant="externalLink" href={sourceUrl} isExternal className="text-small">
                   {copy.sourceLinkLabel}
                 </InteractiveLink>
               ) : null}

@@ -39,7 +39,7 @@ function CaseStudyProductChapterIntroductionSection({
             caseStudyProductChapterPolicy.productChapterEditorialMicroRailClassName
           }
         />
-        <Heading level="h4" className="min-w-0 flex-1 text-sm uppercase tracking-[0.14em] text-textSecondary">
+        <Heading level="h4" className="min-w-0 flex-1 text-small uppercase tracking-kicker text-textSecondary">
           {section.sectionHeading}
         </Heading>
       </div>
@@ -168,7 +168,7 @@ export function CaseStudyProductChapter({
                 <li
                   data-chip
                   key={`${chapter.heading}-skill-${index}`}
-                  className="rounded-full border border-borderDefault/30 bg-surface/50 px-2.5 py-0.5 text-xs text-textSecondary"
+                  className="rounded-full border border-borderDefault/30 bg-surface/50 px-2.5 py-0.5 text-caption text-textSecondary"
                 >
                   {skill}
                 </li>
