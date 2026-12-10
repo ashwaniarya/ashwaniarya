@@ -130,6 +130,8 @@ function OutcomesCarouselTrack({
     if (!scroller) return;
     const pageElements = Array.from(scroller.children) as HTMLElement[];
     const fit = () => {
+      // Pages stretch to the scroller, so a stale height (e.g. 12px set while display:none) would pin them; measure natural heights first.
+      scroller.style.height = "";
       const { paddingTop, paddingBottom } = getComputedStyle(scroller);
       const tallest = Math.max(0, ...pageElements.map((page) => page.offsetHeight));
       scroller.style.height = `${tallest + parseFloat(paddingTop) + parseFloat(paddingBottom)}px`;
