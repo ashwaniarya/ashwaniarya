@@ -15,7 +15,7 @@ const minimalProductChapter: CaseStudyProductChapterConfiguration = {
 };
 
 describe("CaseStudyProductChapter", () => {
-  it("omits top border on body stack when product impact snapshot renders", () => {
+  it("drops the left accent bar and redundant divider rules around the body", () => {
     const html = renderToStaticMarkup(
       <CaseStudyProductChapter
         chapter={{
@@ -27,24 +27,21 @@ describe("CaseStudyProductChapter", () => {
         }}
       />,
     );
+    expect(html).not.toMatch(/bg-gradient-to-b(?!r)/);
+    expect(html).not.toContain("w-[3px]");
     expect(html).toContain(
-      `class="${caseStudyProductChapterPolicy.productChapterBodyStackWhenAfterImpactClassName}"`,
+      `class="${caseStudyProductChapterPolicy.productChapterBodyStackClassName}"`,
     );
-    expect(html).not.toContain(
-      `class="${caseStudyProductChapterPolicy.productChapterBodyStackWhenTopRuleClassName}"`,
-    );
+    expect(html).not.toContain("border-t");
   });
 
-  it("keeps top border on body stack when product impact snapshot is absent", () => {
+  it("keeps a single divider above skills", () => {
     const html = renderToStaticMarkup(
-      <CaseStudyProductChapter chapter={minimalProductChapter} />,
+      <CaseStudyProductChapter
+        chapter={{ ...minimalProductChapter, skills: ["TypeScript"] }}
+      />,
     );
-    expect(html).toContain(
-      `class="${caseStudyProductChapterPolicy.productChapterBodyStackWhenTopRuleClassName}"`,
-    );
-    expect(html).not.toContain(
-      `class="${caseStudyProductChapterPolicy.productChapterBodyStackWhenAfterImpactClassName}"`,
-    );
+    expect(html.match(/border-t/g)).toHaveLength(1);
   });
 
   it("renders introduction sections as h4 headings with body text before bodyParagraphs", () => {
@@ -79,5 +76,8 @@ describe("CaseStudyProductChapter", () => {
       caseStudyProductChapterPolicy.productChapterIntroductionHeadingRowClassName,
     );
     expect(html.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(3);
+    expect(
+      caseStudyProductChapterPolicy.productChapterIntroductionSectionBlockClassName,
+    ).not.toMatch(/\b(border|bg-|rounded|p-\d)/);
   });
 });

@@ -54,16 +54,8 @@ export function CaseStudyProductChapter({
     productImpactSnapshotConfiguration !== undefined &&
     productImpactSnapshotHasRenderableContent(productImpactSnapshotConfiguration);
 
-  const productChapterBodyStackClassName = chapterShowsProductImpactSnapshot
-    ? caseStudyProductChapterPolicy.productChapterBodyStackWhenAfterImpactClassName
-    : caseStudyProductChapterPolicy.productChapterBodyStackWhenTopRuleClassName;
-
   return (
     <div className={caseStudyProductChapterPolicy.shellFlexClassName}>
-      <div
-        aria-hidden
-        className={caseStudyProductChapterPolicy.accentGradientRailClassName}
-      />
       <div className="min-w-0 flex-1">
         <div className={caseStudyProductChapterPolicy.chapterTitleRowClassName}>
           <Heading level="h3">{chapter.heading}</Heading>
@@ -78,7 +70,7 @@ export function CaseStudyProductChapter({
           </span>
         </div>
 
-        <div className={caseStudyProductChapterPolicy.productChapterBorderedSectionTopCPlassName}>
+        <div className={caseStudyProductChapterPolicy.productChapterSectionTopClassName}>
           {chapter.productPageLink ? (
             <div
               className={
@@ -107,7 +99,7 @@ export function CaseStudyProductChapter({
         </div>
 
         {chapter.chapterIllustration ? (
-          <div className={caseStudyProductChapterPolicy.productChapterBorderedSectionTopCPlassName}>
+          <div className={caseStudyProductChapterPolicy.productChapterSectionTopClassName}>
             <CaseStudyProductChapterIllustration
               illustration={chapter.chapterIllustration}
             />
@@ -115,14 +107,14 @@ export function CaseStudyProductChapter({
         ) : null}
 
         {chapterShowsProductImpactSnapshot && productImpactSnapshotConfiguration ? (
-          <div className={caseStudyProductChapterPolicy.productChapterBorderedSectionTopCPlassName}>
+          <div className={caseStudyProductChapterPolicy.productChapterSectionTopClassName}>
             <CaseStudyProductImpactSnapshot
               snapshot={productImpactSnapshotConfiguration}
             />
           </div>
         ) : null}
 
-        <div className={productChapterBodyStackClassName}>
+        <div className={caseStudyProductChapterPolicy.productChapterBodyStackClassName}>
           {chapter.introductionSections && chapter.introductionSections.length > 0 ? (
             <div
               className={

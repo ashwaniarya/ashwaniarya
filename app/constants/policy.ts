@@ -168,27 +168,21 @@ export const caseStudyArticleShellPolicy = {
     "space-y-4 rounded-shell border border-borderDefault/80 bg-surface/95 p-4 shadow-md backdrop-blur-sm narrowPhoneUp:p-6 sm:p-8 mb-6",
 } as const;
 
-/** Product chapter cards: gradient accent rail matches editorial marks + title gradient stops. */
+/** Product chapter cards: flat surface card, no accent rail. */
 export const caseStudyProductChapterPolicy = {
   shellFlexClassName:
-    "flex gap-2 rounded-xl border border-borderDefault/80 bg-surface p-3 shadow-md narrowPhoneUp:gap-3 narrowPhoneUp:p-4 sm:gap-5 sm:p-7",
-  accentGradientRailClassName:
-    "w-[3px] sm:w-[4px] shrink-0 self-stretch rounded-full bg-gradient-to-b from-accentPrimary/80 via-accentPrimary/90 to-accentSecondary/80",
+    "flex rounded-xl border border-borderDefault/80 bg-surface p-3 shadow-md narrowPhoneUp:p-4 sm:p-7",
   /** Heading row: title + segment chip; bottom padding before first ruled block. */
   chapterTitleRowClassName:
     "flex flex-col gap-2 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3",
-  /** Link / illustration / impact blocks that sit below a horizontal rule. */
-  productChapterBorderedSectionTopCPlassName:
-    "border-t border-borderDefault pt-4",
+  /** Link / illustration / impact blocks: spacing only, no rule. */
+  productChapterSectionTopClassName: "pt-4",
   /** Primary external link + optional `availabilityCaption` stack under the chapter title. */
   productPageLinkAvailabilityStackClassName: "space-y-2",
-  /** Body + impact bullets when a rule sits above (no Impact KPI strip, or flush spacing handled separately). */
-  productChapterBodyStackWhenTopRuleClassName: "border-t border-borderDefault pt-6 prose-rhythm",
-  /** Body after Impact KPI strip: no extra rule; tighter top padding. */
-  productChapterBodyStackWhenAfterImpactClassName: "pt-4 prose-rhythm",
+  productChapterBodyStackClassName: "pt-4 prose-rhythm",
   /** Optional h4-led blocks (Overview / Problem / My role) above technical paragraphs. */
   productChapterIntroductionOuterStackClassName: "space-y-4",
-  productChapterIntroductionSectionBlockClassName: "space-y-2 rounded-lg border border-borderDefault bg-surface/30 p-3 sm:p-4",
+  productChapterIntroductionSectionBlockClassName: "space-y-1",
   /** Icon + h4 row (icon is `aria-hidden` in component). */
   productChapterIntroductionHeadingRowClassName:
     "flex min-w-0 items-center gap-1.5",
@@ -197,11 +191,11 @@ export const caseStudyProductChapterPolicy = {
   /** Section wrapper — chrome lives on `impactSnapshotPanelFrameClassName`. */
   impactSnapshotPanelClassName: "min-w-0",
   /**
-   * Highlight rail + wash: light mode reads as a soft teal glass strip; dark mode uses the same
+   * Highlight wash: light mode reads as a soft teal glass strip; dark mode uses the same
    * structure with deeper surfaces (tokens in `globals.css`).
    */
   impactSnapshotPanelFrameClassName:
-    "flex gap-3 overflow-hidden rounded-xl border border-borderDefault bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:gap-3.5 narrowPhoneUp:p-4 sm:gap-4",
+    "overflow-hidden rounded-xl border border-borderDefault bg-gradient-to-br from-accentPrimary/[0.05] via-surface/40 to-accentSecondary/[0.04] p-3 narrowPhoneUp:p-4",
   impactSnapshotHeadingClassName:
     "text-caption font-semibold uppercase tracking-kicker text-accentPrimary",
   impactSnapshotMetricsGridClassName:
