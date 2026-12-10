@@ -304,7 +304,7 @@ export const homepageSelectedWorkSectionPolicy = {
   tileImageSizes: "(min-width: 640px) 272px, 80vw",
   tileBodyClassName: "flex min-h-0 flex-1 flex-col gap-1.5 p-4",
   tileKickerClassName: "text-[11px] font-semibold uppercase leading-tight tracking-[0.1em] text-accentPrimary",
-  tileTitleClassName: "font-heading text-lg font-semibold leading-snug text-textPrimary",
+  tileTitleClassName: "text-lg font-semibold leading-snug text-textPrimary",
   tilePrimaryLinkClassName:
     "work-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
   tileTaglineClassName: "text-sm leading-snug text-textSecondary",
