@@ -326,33 +326,8 @@ export const homepageSelectedWorkSectionPolicy = {
   scrollControlsRowClassName: "mt-2 flex items-center justify-end gap-2",
   scrollControlButtonClassName:
     iconButtonClassName,
-  /** 3:4 card. The primary link stretches over the whole card; secondary links sit above it. */
-  tileCardClassName: [
-    "surface-card group relative flex aspect-[3/4] w-full flex-col overflow-hidden",
-    "has-[.work-primary-link:focus-visible]:outline-2 has-[.work-primary-link:focus-visible]:outline-offset-2 has-[.work-primary-link:focus-visible]:outline-accentPrimary",
-  ].join(" "),
-  tilePreviewFrameClassName:
-    "relative h-[40%] shrink-0 overflow-hidden border-b border-borderDefault bg-surfaceElevated",
-  tileFigureClassName: "m-0 h-full w-full",
-  tileCodePreviewPanelClassName: "flex h-full w-full items-stretch bg-surfaceElevated p-4",
-  tileCodePreviewPreClassName:
-    "m-0 min-h-0 w-full flex-1 overflow-hidden whitespace-pre-wrap font-mono text-caption text-textSecondary [mask-image:linear-gradient(to_bottom,black_65%,transparent)]",
-  tileImageClassName:
-    "block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none",
-  tileImageSizes: "(min-width: 640px) 272px, 80vw",
-  tileBodyClassName: "flex min-h-0 flex-1 flex-col gap-1.5 p-4",
-  tileKickerClassName: "text-caption font-semibold uppercase tracking-kicker text-accentPrimary",
-  tileTitleClassName: "text-body font-semibold text-textPrimary",
-  tilePrimaryLinkClassName:
-    "work-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
-  tileTaglineClassName: "text-small text-textSecondary",
   stackListClassName: "mt-auto flex list-none flex-wrap gap-1.5 p-0 pt-1",
   stackChipClassName: chipPolicy.neutralClassName,
-  tileMaxStackChips: 3,
-  tileFooterClassName: "flex items-center justify-between gap-2 border-t border-borderDefault pt-2.5",
-  tileCaseStudyCueClassName: "inline-flex items-center gap-1 text-small font-medium text-accentPrimary",
-  tileCaseStudyCueIconClassName: "h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none",
-  tileSecondaryLinksClassName: "relative z-10 flex items-center gap-3",
   /** Must match `WORK_SCREENSHOT_WIDTH_PX` in `scripts/optimize-work-screenshots.mjs`. */
   selectedWorkTileImageWidthPx: 1200,
 } as const;

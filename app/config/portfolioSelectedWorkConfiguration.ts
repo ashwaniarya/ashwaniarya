@@ -32,14 +32,14 @@ export type SelectedWorkRecord = Readonly<{
   slug: string;
   title: string;
   kicker: string;
-  /** One short sentence for the 3:4 card. Keep it under ~60 characters so it fits two lines at 375px. */
+  /** One short sentence for the card; it is clamped to two lines, so keep it under ~60 characters. */
   tagline: string;
   summary: string;
   liveUrl: string;
   /** Footer cue when there is no case study and `liveUrl` is not a live app (contact or source). */
   cueLabel?: string;
   sourceUrl?: string;
-  /** Internal case-study page; when set, the tile card opens it instead of `liveUrl`. */
+  /** Internal case-study page; when set, the card opens it instead of `liveUrl`. */
   caseStudyHref?: CaseStudyPagePath;
   stackLabels: readonly string[];
   tilePreview: SelectedWorkTilePreviewConfiguration;
@@ -50,7 +50,7 @@ export const homepageSelectedWorkSectionCopyConfiguration = {
   sectionIntroLines: [
     "Things I built myself, from the first version to deployment. Private repos link to contact for a demo.",
   ],
-  caseStudyCueLabel: "Read the case study",
+  caseStudyCueLabel: "Case study",
   liveCueLabel: "Open the live app",
   liveLinkLabel: "Live",
   sourceLinkLabel: "Source",
