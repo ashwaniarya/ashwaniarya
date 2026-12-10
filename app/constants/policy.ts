@@ -35,6 +35,8 @@ export const homepageHeroPolicy = {
   /** Soft radial scrim (no box) so copy stays legible over the cards. */
   heroTextContrastPanelClassName:
     "bg-[radial-gradient(ellipse_at_center,rgb(var(--color-background-page)/0.92)_0%,rgb(var(--color-background-page)/0.6)_45%,transparent_72%)] px-4 py-8 sm:px-8 sm:py-12",
+  heroDescriptionClassName:
+    "mx-auto max-w-prose text-[1.3125rem]/[1.5]! font-medium text-textSecondary sm:text-[1.4375rem]/[1.5]! [text-shadow:0_0_2px_rgb(var(--color-background-page)),0_0_10px_rgb(var(--color-background-page)),0_0_22px_rgb(var(--color-background-page))]",
 } as const;
 
 export const projectSectionPolicy = {
