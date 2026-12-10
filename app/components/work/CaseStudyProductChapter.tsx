@@ -168,7 +168,7 @@ export function CaseStudyProductChapter({
                 <li
                   data-chip
                   key={`${chapter.heading}-skill-${index}`}
-                  className="rounded-full border border-borderDefault/30 bg-surface/50 px-2.5 py-0.5 text-caption text-textSecondary"
+                  className="rounded-full border border-borderDefault bg-surface/50 px-2.5 py-0.5 text-caption text-textSecondary"
                 >
                   {skill}
                 </li>

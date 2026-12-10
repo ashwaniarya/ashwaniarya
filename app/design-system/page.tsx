@@ -18,23 +18,22 @@ function ColorSwatch({
   variable,
   tailwindClass,
 }: Readonly<{ name: string; variable: string; tailwindClass: string }>) {
-  const isDarkToken =
-    name.includes("Text") || name.includes("Accent") || name.includes("Glow");
+  const isDarkToken = name.includes("Text") || name.includes("Accent");
   return (
     <div className="flex flex-col gap-2">
       <div
         className={`flex h-16 items-center justify-center rounded-md border border-borderDefault ${tailwindClass}`}
       >
         <span
-          className={`text-sm font-medium ${isDarkToken ? "text-white" : "text-textPrimary"}`}
+          className={`text-small font-medium ${isDarkToken ? "text-white" : "text-textPrimary"}`}
         >
           Aa
         </span>
       </div>
       <div className="space-y-0.5">
-        <p className="text-sm font-medium text-textPrimary">{name}</p>
-        <code className="block truncate text-xs text-textSecondary">{variable}</code>
-        <code className="block truncate text-xs text-textSecondary">
+        <p className="text-small font-medium text-textPrimary">{name}</p>
+        <code className="block truncate text-caption text-textSecondary">{variable}</code>
+        <code className="block truncate text-caption text-textSecondary">
           {tailwindClass}
         </code>
       </div>
@@ -49,9 +48,9 @@ function TypographySample({
 }: Readonly<{ name: string; tailwindClass: string; sampleText: string }>) {
   return (
     <div className="space-y-1">
-      <p className="text-xs text-textSecondary">{name}</p>
+      <p className="text-caption text-textSecondary">{name}</p>
       <p className={`text-textPrimary ${tailwindClass}`}>{sampleText}</p>
-      <code className="block truncate text-xs text-textSecondary">
+      <code className="block truncate text-caption text-textSecondary">
         {tailwindClass}
       </code>
     </div>
@@ -70,9 +69,9 @@ function SpacingBlock({
         aria-hidden
       />
       <div className="text-center">
-        <p className="text-sm font-medium text-textPrimary">{name}</p>
-        <p className="text-xs text-textSecondary">{value}</p>
-        <code className="block truncate text-xs text-textSecondary">
+        <p className="text-small font-medium text-textPrimary">{name}</p>
+        <p className="text-caption text-textSecondary">{value}</p>
+        <code className="block truncate text-caption text-textSecondary">
           {tailwindClass}
         </code>
       </div>
@@ -92,9 +91,9 @@ function RadiusSample({
         aria-hidden
       />
       <div className="space-y-0.5">
-        <p className="text-sm font-medium text-textPrimary">{name}</p>
-        <code className="block truncate text-xs text-textSecondary">{variable}</code>
-        <code className="block truncate text-xs text-textSecondary">{tailwindClass}</code>
+        <p className="text-small font-medium text-textPrimary">{name}</p>
+        <code className="block truncate text-caption text-textSecondary">{variable}</code>
+        <code className="block truncate text-caption text-textSecondary">{tailwindClass}</code>
       </div>
     </div>
   );
@@ -112,9 +111,9 @@ function ShadowSample({
         aria-hidden
       />
       <div className="space-y-0.5">
-        <p className="text-sm font-medium text-textPrimary">{name}</p>
-        <code className="block truncate text-xs text-textSecondary">{variable}</code>
-        <code className="block truncate text-xs text-textSecondary">
+        <p className="text-small font-medium text-textPrimary">{name}</p>
+        <code className="block truncate text-caption text-textSecondary">{variable}</code>
+        <code className="block truncate text-caption text-textSecondary">
           {tailwindClass}
         </code>
       </div>
@@ -137,7 +136,7 @@ export default function DesignSystemPage() {
       <div className="space-y-16">
         <header className="space-y-2">
           <Heading level="h1">Design System</Heading>
-          <p className="text-base leading-6 text-textSecondary">
+          <p className="text-body text-textSecondary">
             Token-based design system for the personal website. All values are
             defined in CSS variables and mapped to Tailwind utilities.
           </p>
@@ -229,7 +228,7 @@ export default function DesignSystemPage() {
           </Heading>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="space-y-2">
-              <p className="text-sm font-medium text-textPrimary">Card (static)</p>
+              <p className="text-small font-medium text-textPrimary">Card (static)</p>
               <Card>
                 <Heading level="h3">Project title</Heading>
                 <BodyText size="sm" className="mt-2">
@@ -238,7 +237,7 @@ export default function DesignSystemPage() {
               </Card>
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-medium text-textPrimary">Card (link)</p>
+              <p className="text-small font-medium text-textPrimary">Card (link)</p>
               <Card href="/work/example-case-study">
                 <Heading level="h3">Example case study</Heading>
                 <BodyText size="sm" className="mt-2">
@@ -253,39 +252,39 @@ export default function DesignSystemPage() {
           <Heading level="h2" id="three-d-heading">
             3D Components
           </Heading>
-          <p className="text-sm leading-5 text-textSecondary">
+          <p className="text-small text-textSecondary">
             <code>Button3D</code> variants. Canvas variants (primary, card, nav)
             render a WebGL motif from the shared scene behind a translucent
             surface; inline variants stay flat.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <div className="space-y-2">
-              <p className="text-xs text-textSecondary">primary</p>
+              <p className="text-caption text-textSecondary">primary</p>
               <InteractiveLink variant="primary" href="#three-d-heading">
                 Primary action
               </InteractiveLink>
             </div>
             <div className="space-y-2">
-              <p className="text-xs text-textSecondary">nav</p>
+              <p className="text-caption text-textSecondary">nav</p>
               <InteractiveLink variant="nav" href="#three-d-heading">
                 Nav item
               </InteractiveLink>
             </div>
             <div className="space-y-2">
-              <p className="text-xs text-textSecondary">inlineLink</p>
+              <p className="text-caption text-textSecondary">inlineLink</p>
               <InteractiveLink variant="inlineLink" href="#three-d-heading">
                 Inline link
               </InteractiveLink>
             </div>
             <div className="space-y-2">
-              <p className="text-xs text-textSecondary">externalLink</p>
+              <p className="text-caption text-textSecondary">externalLink</p>
               <InteractiveLink variant="externalLink" href="https://example.com" isExternal>
                 External link
               </InteractiveLink>
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-xs text-textSecondary">card</p>
+            <p className="text-caption text-textSecondary">card</p>
             <InteractiveLink variant="card" href="#three-d-heading" className="max-w-sm">
               <Heading level="h3">3D card</Heading>
               <BodyText size="sm" className="mt-2">
@@ -295,7 +294,7 @@ export default function DesignSystemPage() {
           </div>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {designSystemButton3DVariants.map((entry) => (
-              <li key={entry.variant} className="text-sm text-textSecondary">
+              <li key={entry.variant} className="text-small text-textSecondary">
                 <code className="text-textPrimary">{entry.variant}</code>
                 {entry.hasCanvas ? " (3D)" : " (flat)"}: {entry.description}
               </li>

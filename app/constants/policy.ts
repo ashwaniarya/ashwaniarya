@@ -506,8 +506,8 @@ export const homepageServicesSectionPolicy = {
   formStackClassName: "space-y-4",
   fieldLabelClassName: "mb-1 block text-small font-medium text-textPrimary",
   fieldInputClassName:
-    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-400",
-  fieldErrorClassName: "mt-1 text-small text-red-300",
+    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-600",
+  fieldErrorClassName: "mt-1 text-small text-red-700",
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",
   submitButtonClassName:
