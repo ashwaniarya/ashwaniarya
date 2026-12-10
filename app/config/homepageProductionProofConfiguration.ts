@@ -57,7 +57,7 @@ export const homepageProductionProofMetricsConfiguration = [
     metricLabel: "Widget sessions",
     builtAt: "getbujo",
     inProduction: true,
-    contextLine: "With 4K-5K opens",
+    contextLine: "Optimised widget delivery to scale while keeping CDN usage and cost low.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
@@ -66,6 +66,7 @@ export const homepageProductionProofMetricsConfiguration = [
     metricLabel: "Mention-detection accuracy",
     builtAt: "AIClicks",
     inProduction: true,
+    contextLine: "Fixed tag scraping logic and text extraction to raise detection accuracy.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
@@ -74,6 +75,7 @@ export const homepageProductionProofMetricsConfiguration = [
     metricLabel: "Recommendation engine sources",
     builtAt: "AIClicks",
     inProduction: true,
+    contextLine: "Scraped links across 6 social platforms to recommend the right link to respond to each user.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
