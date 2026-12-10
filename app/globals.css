@@ -17,8 +17,6 @@
 
   --color-surface-elevated: 230 236 246;
   --color-surface: 255 255 255;
-  --color-glow-violet: 203 213 230;
-  --color-glow-cyan: 203 213 230;
 
   /* Radius tokens */
   --radius-sm: 0.25rem;
@@ -50,13 +48,13 @@ html {
 .drifting-glow-primary {
   top: -30vmax;
   left: -20vmax;
-  background: radial-gradient(circle, rgb(var(--color-accent-primary) / 0.1), transparent 65%);
+  background: radial-gradient(circle, rgb(var(--color-accent-primary) / 0.06), transparent 65%);
 }
 
 .drifting-glow-secondary {
   right: -25vmax;
   bottom: -35vmax;
-  background: radial-gradient(circle, rgb(var(--color-accent-primary) / 0.07), transparent 65%);
+  background: radial-gradient(circle, rgb(var(--color-accent-secondary) / 0.04), transparent 65%);
   animation-duration: 34s;
   animation-direction: alternate-reverse;
 }
@@ -64,7 +62,7 @@ html {
 .drifting-glow-tertiary {
   top: 20%;
   left: 30%;
-  background: radial-gradient(circle, rgb(var(--color-surface-elevated) / 0.9), transparent 60%);
+  background: radial-gradient(circle, rgb(var(--color-surface) / 0.9), transparent 60%);
   animation-duration: 43s;
 }
 
