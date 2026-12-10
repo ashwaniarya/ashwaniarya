@@ -1,3 +1,10 @@
+const chipShapeClassName = "rounded-chip px-2.5 py-0.5 text-caption font-medium";
+
+export const chipPolicy = {
+  neutralClassName: `${chipShapeClassName} bg-surfaceElevated text-textSecondary`,
+  accentClassName: `${chipShapeClassName} bg-accentPrimary/10 text-accentPrimary`,
+};
+
 const iconButtonClassName =
   "button-icon shrink-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
 
@@ -57,8 +64,7 @@ export const homepageTechnologyStackSectionPolicy = {
   /** Tiers stack full width so the long primary list wraps as chips instead of a tall column. */
   tierCardsListClassName: "mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:mt-8 sm:gap-5",
   technologyItemListClassName: "mt-3 flex list-none flex-wrap gap-2 p-0",
-  technologyItemRowClassName:
-    "flex items-center gap-1.5 rounded-md border border-borderDefault/70 bg-surface/40 px-2.5 py-1",
+  technologyItemRowClassName: `flex items-center gap-1.5 ${chipPolicy.neutralClassName}`,
   technologyItemIconClassName:
     "mt-0.5 h-4 w-4 shrink-0 text-textSecondary",
 } as const;
@@ -79,8 +85,7 @@ export const homepageExperienceSectionPolicy = {
     "absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accentPrimary bg-backgroundPage",
   timelineHeaderRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   timelineMetaClassName: "text-small text-textSecondary",
-  timelineEngagementTagClassName:
-    "ml-2 inline-block rounded border border-borderDefault/70 px-1.5 py-0.5 text-caption font-semibold uppercase tracking-kicker text-textSecondary",
+  timelineEngagementTagClassName: `ml-2 inline-block ${chipPolicy.neutralClassName}`,
   timelineDetailListClassName: "mt-1.5 list-none space-y-1 p-0",
   educationLineClassName: "mt-6 text-small text-textSecondary",
 } as const;
@@ -309,8 +314,7 @@ export const homepageSelectedWorkSectionPolicy = {
     "work-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
   tileTaglineClassName: "text-small text-textSecondary",
   stackListClassName: "mt-auto flex list-none flex-wrap gap-1.5 p-0 pt-1",
-  stackChipClassName:
-    "rounded-md border border-borderDefault bg-backgroundPage/60 px-2 py-0.5 text-caption text-textSecondary",
+  stackChipClassName: chipPolicy.neutralClassName,
   tileMaxStackChips: 3,
   tileFooterClassName: "flex items-center justify-between gap-2 border-t border-borderDefault pt-2.5",
   tileCaseStudyCueClassName: "inline-flex items-center gap-1 text-small font-medium text-accentPrimary",
@@ -376,10 +380,8 @@ export const homepageProductionProofSectionPolicy = {
   metricTileCardClassName: "h-full p-4! sm:p-5!",
   /** "Built at" and "In production" pills under each outcome. Text only, no logos (Ashwani, 25 Nov 2026). */
   metricPillRowClassName: "mt-auto flex flex-wrap gap-1.5 pt-1",
-  metricBuiltAtPillClassName:
-    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-caption font-medium text-textSecondary",
-  metricInProductionPillClassName:
-    "inline-flex items-center rounded-full border border-accentPrimary/50 bg-accentPrimary/10 px-2 py-0.5 text-caption font-medium text-accentPrimary",
+  metricBuiltAtPillClassName: `inline-flex items-center ${chipPolicy.neutralClassName}`,
+  metricInProductionPillClassName: `inline-flex items-center ${chipPolicy.accentClassName}`,
   metricValueClassName:
     "font-semibold tabular-nums tracking-tight text-textPrimary sm:text-h3",
 } as const;
@@ -460,8 +462,7 @@ export const pulseboardCaseStudyPagePolicy = {
   usageBarFillBaseClassName: "block h-full rounded-full",
   frameUsageFillClassName: "bg-accentSecondary",
   bundleUsageFillClassName: "bg-accentPrimary",
-  highlightedChipClassName:
-    "rounded-full border border-accentPrimary/60 bg-accentPrimary/10 px-2.5 py-0.5 text-caption font-medium text-textPrimary",
+  highlightedChipClassName: chipPolicy.accentClassName,
   ciJobChipClassName: `${homepageSelectedWorkSectionPolicy.stackChipClassName} font-mono`,
   labelledChipRowClassName: "flex flex-wrap items-center gap-x-2 gap-y-1.5",
   chipRowLabelClassName: "text-caption text-textSecondary",
@@ -493,8 +494,7 @@ export const homepageServicesSectionPolicy = {
   cardTitleClassName: "text-small sm:text-body font-semibold text-textPrimary [overflow-wrap:anywhere]",
   priceClassName: "text-h3 font-semibold text-accentPrimary",
   tagRowClassName: "flex flex-wrap gap-1.5",
-  tagClassName:
-    "inline-flex items-center rounded-full border border-textSecondary/40 px-2 py-0.5 text-caption font-medium text-textSecondary",
+  tagClassName: `inline-flex items-center ${chipPolicy.neutralClassName}`,
   cardFooterClassName: "mt-auto pt-2",
   bookLinkClassName:
     "button-secondary inline-flex min-h-10 items-center whitespace-nowrap px-3 text-small font-medium sm:px-3.5",
@@ -505,8 +505,7 @@ export const homepageServicesSectionPolicy = {
     iconButtonClassName,
   formStackClassName: "space-y-4",
   fieldLabelClassName: "mb-1 block text-small font-medium text-textPrimary",
-  fieldInputClassName:
-    "block w-full rounded-lg border border-textSecondary/50 bg-backgroundPage px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accentPrimary aria-invalid:border-red-600",
+  fieldInputClassName: "block w-full rounded-control border border-borderDefault bg-surface px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:border-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary aria-invalid:border-red-600",
   fieldErrorClassName: "mt-1 text-small text-red-700",
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",

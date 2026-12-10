@@ -5,11 +5,14 @@ import { describe, expect, it } from "vitest";
 import {
   button3DPolicy,
   caseStudyArticleShellPolicy,
+  chipPolicy,
   contentCardPolicy,
+  homepageExperienceSectionPolicy,
   homepageSelectedWorkSectionPolicy,
   homepageServicesSectionPolicy,
   meshEditorialSurfacePolicy,
   homepageProductionProofSectionPolicy,
+  homepageTechnologyStackSectionPolicy,
   pulseboardCaseStudyPagePolicy,
   siteHeaderNavigationPolicy,
 } from "@/app/constants/policy";
@@ -97,5 +100,41 @@ describe("button policy keys", () => {
   it("the three icon button keys are identical", () => {
     const [first, ...rest] = Object.values(iconButtonKeys);
     for (const className of rest) expect(className).toBe(first);
+  });
+});
+
+describe("chip and input policy keys", () => {
+  const neutralChipKeys = {
+    technologyItemRow: homepageTechnologyStackSectionPolicy.technologyItemRowClassName,
+    experienceEngagementTag: homepageExperienceSectionPolicy.timelineEngagementTagClassName,
+    selectedWorkStackChip: homepageSelectedWorkSectionPolicy.stackChipClassName,
+    productionProofBuiltAt: homepageProductionProofSectionPolicy.metricBuiltAtPillClassName,
+    servicesTag: homepageServicesSectionPolicy.tagClassName,
+  };
+  const accentChipKeys = {
+    productionProofInProduction: homepageProductionProofSectionPolicy.metricInProductionPillClassName,
+    pulseboardHighlighted: pulseboardCaseStudyPagePolicy.highlightedChipClassName,
+  };
+
+  it.each(Object.entries(neutralChipKeys))("%s uses the neutral chip", (_, className) => {
+    expect(className).toContain(chipPolicy.neutralClassName);
+  });
+
+  it.each(Object.entries(accentChipKeys))("%s uses the accent chip", (_, className) => {
+    expect(className).toContain(chipPolicy.accentClassName);
+  });
+
+  it("neutral chip is a tokenised borderless chip", () => {
+    expect(chipPolicy.neutralClassName).toContain("rounded-chip");
+    expect(chipPolicy.neutralClassName).not.toContain("border");
+  });
+
+  it("form input uses control radius, default border, surface fill and a focus state", () => {
+    const className = homepageServicesSectionPolicy.fieldInputClassName;
+    expect(className).toContain("rounded-control");
+    expect(className).toContain("border-borderDefault");
+    expect(className).toContain("bg-surface");
+    expect(className).toContain("focus-visible:");
+    expect(className).not.toContain("textSecondary/50");
   });
 });

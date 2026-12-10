@@ -2,7 +2,7 @@ import type {
   CaseStudyProductChapterConfiguration,
   CaseStudyProductChapterIntroductionSectionConfiguration,
 } from "@/app/config/portfolioCaseStudiesConfiguration";
-import { caseStudyProductChapterPolicy } from "@/app/constants/policy";
+import { caseStudyProductChapterPolicy, chipPolicy } from "@/app/constants/policy";
 import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
 
 import { EmphasizedFigures } from "./EmphasizedFigures";
@@ -168,7 +168,7 @@ export function CaseStudyProductChapter({
                 <li
                   data-chip
                   key={`${chapter.heading}-skill-${index}`}
-                  className="rounded-full border border-borderDefault bg-surface/50 px-2.5 py-0.5 text-caption text-textSecondary"
+                  className={chipPolicy.neutralClassName}
                 >
                   {skill}
                 </li>
