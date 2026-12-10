@@ -127,7 +127,7 @@ html {
     linear-gradient(rgb(var(--color-surface)), rgb(var(--color-surface))) padding-box,
     linear-gradient(135deg, rgb(11 79 214 / 0.8), rgb(107 63 208 / 0.35) 50%, rgb(179 18 95 / 0.65)) border-box;
   box-shadow: var(--shadow-card);
-  transition: box-shadow 180ms, border-color 180ms, color 180ms;
+  transition: box-shadow 180ms, color 180ms;
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }

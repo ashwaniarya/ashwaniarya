@@ -84,7 +84,7 @@ Hover changed from the mockup's `#3D7AF5` top stop: that stop gives 3.96:1 with 
 
 - **Neutral chip**: `rounded-chip bg-surfaceElevated px-2.5 py-0.5 text-caption font-medium text-textSecondary`, no border.
 - **Accent chip**: same shape, `bg-accentPrimary/10 text-accentPrimary`.
-- **Input**: `rounded-control border border-borderDefault bg-surface`; focus `border-accentPrimary` plus the focus ring.
+- **Input**: `rounded-control border border-textMuted bg-surface` (`borderDefault` is 1.48:1 on surface, below the 3:1 WCAG 1.4.11 floor for input boundaries); focus `border-accentPrimary` plus the focus ring.
 
 ### Mapping (current key → new look)
 

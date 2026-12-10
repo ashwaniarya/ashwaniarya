@@ -42,7 +42,7 @@ describe("component utilities in globals.css", () => {
       const block = readUtilityBlock(utilityName);
       expect(block).toContain('&:hover:not(:disabled):not([aria-disabled="true"])');
       expect(block).toContain('&:active:not(:disabled):not([aria-disabled="true"])');
-      expect(block).toContain('&:disabled,\n  &[aria-disabled="true"]');
+      expect(block).toMatch(/&:disabled,\s*&\[aria-disabled="true"\]/);
     });
   }
 

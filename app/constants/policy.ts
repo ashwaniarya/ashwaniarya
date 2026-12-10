@@ -6,7 +6,7 @@ export const chipPolicy = {
 };
 
 const iconButtonClassName =
-  "button-icon shrink-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-40";
+  "button-icon shrink-0";
 
 export const homepageHeroPolicy = {
   heroSectionSpacingClassName: "space-y-4 [html:has(&)]:overflow-x-clip",
@@ -135,7 +135,7 @@ export const siteHeaderNavigationPolicy = {
   /** On phones `phoneCallToActionPillClassName` shows this link beside the brand instead, so it is exposed once at every width. */
   phoneHiddenCallToActionListItemClassName: "max-sm:hidden",
   phoneCallToActionPillClassName:
-    "button-primary inline-flex h-11 items-center px-3.5 text-small font-semibold sm:hidden",
+    "button-secondary inline-flex h-11 items-center px-3.5 text-small font-semibold sm:hidden",
 } as const;
 
 /**
@@ -243,8 +243,6 @@ export const meshGlowBackdropPolicy = {
 export const contentCardPolicy = {
   containerBaseClassName:
     "surface-card block min-w-0 p-5 sm:p-6",
-  linkInteractiveClassName:
-    "motion-reduce:transition-none",
 } as const;
 
 export type Button3DVariant =
@@ -267,7 +265,7 @@ export const button3DPolicy = {
     primary:
       "button-primary relative inline-flex items-center justify-center px-7 py-3 text-small font-semibold",
     card:
-      `relative ${contentCardPolicy.containerBaseClassName} ${contentCardPolicy.linkInteractiveClassName}`,
+      `relative ${contentCardPolicy.containerBaseClassName}`,
     nav:
       "relative inline-flex min-h-11 items-center rounded-sm px-2 text-textSecondary transition-colors hover:text-accentPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accentPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-backgroundPage sm:min-h-0 sm:px-1",
     inlineLink:
@@ -295,7 +293,6 @@ export const homepageSelectedWorkSectionPolicy = {
   /** 3:4 card. The primary link stretches over the whole card; secondary links sit above it. */
   tileCardClassName: [
     "surface-card group relative flex aspect-[3/4] w-full flex-col overflow-hidden",
-    "motion-reduce:transition-none",
     "has-[.work-primary-link:focus-visible]:outline-2 has-[.work-primary-link:focus-visible]:outline-offset-2 has-[.work-primary-link:focus-visible]:outline-accentPrimary",
   ].join(" "),
   tilePreviewFrameClassName:
@@ -497,7 +494,7 @@ export const homepageServicesSectionPolicy = {
   tagClassName: `inline-flex items-center ${chipPolicy.neutralClassName}`,
   cardFooterClassName: "mt-auto pt-2",
   bookLinkClassName:
-    "button-secondary inline-flex min-h-10 items-center whitespace-nowrap px-3 text-small font-medium sm:px-3.5",
+    "button-primary inline-flex min-h-10 items-center whitespace-nowrap px-3 text-small font-medium sm:px-3.5",
   dialogClassName:
     "m-auto w-[min(34rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-shell border border-borderDefault bg-surface p-5 text-textPrimary shadow-2xl backdrop:bg-textPrimary/40 sm:p-6",
   dialogHeaderClassName: "mb-4 flex items-start justify-between gap-4",
@@ -505,7 +502,7 @@ export const homepageServicesSectionPolicy = {
     iconButtonClassName,
   formStackClassName: "space-y-4",
   fieldLabelClassName: "mb-1 block text-small font-medium text-textPrimary",
-  fieldInputClassName: "block w-full rounded-control border border-borderDefault bg-surface px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:border-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary aria-invalid:border-red-600",
+  fieldInputClassName: "block w-full rounded-control border border-textMuted bg-surface px-3 py-2 text-body text-textPrimary placeholder:text-textMuted focus-visible:border-accentPrimary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accentPrimary aria-invalid:border-red-600",
   fieldErrorClassName: "mt-1 text-small text-red-700",
   fieldRowClassName: "grid gap-4 sm:grid-cols-2",
   honeypotClassName: "absolute -left-[10000px] h-px w-px overflow-hidden",

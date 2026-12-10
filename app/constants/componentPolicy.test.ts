@@ -49,8 +49,8 @@ describe("card policy keys", () => {
     );
   });
 
-  it("content card hover classes carry no lift", () => {
-    expect(contentCardPolicy.linkInteractiveClassName).not.toMatch(/-translate-y/);
+  it("content card carries no lift", () => {
+    expect(contentCardPolicy.containerBaseClassName).not.toMatch(/-translate-y/);
   });
 
   it("policy.ts holds no dark-theme shadow", () => {
@@ -61,14 +61,14 @@ describe("card policy keys", () => {
 });
 
 const primaryButtonKeys = {
-  headerPhonePill: siteHeaderNavigationPolicy.phoneCallToActionPillClassName,
-  button3DPrimary: button3DPolicy.variantClassName.primary,
+    button3DPrimary: button3DPolicy.variantClassName.primary,
   servicesSubmit: homepageServicesSectionPolicy.submitButtonClassName,
+  servicesBookLink: homepageServicesSectionPolicy.bookLinkClassName,
 };
 
 const secondaryButtonKeys = {
   button3DPillLink: button3DPolicy.variantClassName.pillLink,
-  servicesBookLink: homepageServicesSectionPolicy.bookLinkClassName,
+  headerPhonePill: siteHeaderNavigationPolicy.phoneCallToActionPillClassName,
 };
 
 const iconButtonKeys = {
@@ -132,7 +132,7 @@ describe("chip and input policy keys", () => {
   it("form input uses control radius, default border, surface fill and a focus state", () => {
     const className = homepageServicesSectionPolicy.fieldInputClassName;
     expect(className).toContain("rounded-control");
-    expect(className).toContain("border-borderDefault");
+    expect(className).toContain("border-textMuted");
     expect(className).toContain("bg-surface");
     expect(className).toContain("focus-visible:");
     expect(className).not.toContain("textSecondary/50");
