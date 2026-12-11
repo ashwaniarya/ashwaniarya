@@ -242,6 +242,45 @@ export const contentCardPolicy = {
     "surface-card block min-w-0 p-5 sm:p-6",
 } as const;
 
+/** Project card that reads its own width (the `project-card` container), not the viewport: roomier at 320px, media on the left at 540px. */
+export const projectCardPolicy = {
+  containerClassName: "@container/project-card flex h-full",
+  /** The primary link stretches over the whole card; secondary links sit above it. */
+  cardClassName: [
+    "group relative flex w-full flex-col overflow-hidden p-0! @min-[540px]/project-card:flex-row",
+    "has-[.project-card-primary-link:focus-visible]:outline-2 has-[.project-card-primary-link:focus-visible]:outline-offset-2 has-[.project-card-primary-link:focus-visible]:outline-accentPrimary",
+  ].join(" "),
+  mediaFrameClassName:
+    "relative m-0 aspect-[16/10] shrink-0 overflow-hidden border-b border-borderDefault bg-surfaceElevated @min-[540px]/project-card:aspect-auto @min-[540px]/project-card:w-[46%] @min-[540px]/project-card:border-r @min-[540px]/project-card:border-b-0",
+  mediaImageClassName:
+    "absolute inset-0 block h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none",
+  codePanelClassName:
+    "absolute inset-0 overflow-hidden px-[7cqi] py-[6cqi] font-mono text-[clamp(10.5px,4.2cqi,13px)] font-medium leading-[1.65] text-textSecondary [mask-image:linear-gradient(to_bottom,black_70%,transparent)] @min-[540px]/project-card:px-[22px] @min-[540px]/project-card:py-5 @min-[540px]/project-card:text-[13px]",
+  codeLineClassName: "block overflow-hidden text-ellipsis whitespace-pre",
+  codeCommentLineClassName: "text-textMuted",
+  bodyClassName:
+    "flex min-w-0 flex-1 flex-col gap-1.5 px-3.5 pt-3.5 pb-3 @min-[320px]/project-card:gap-2 @min-[320px]/project-card:px-5 @min-[320px]/project-card:pt-[18px] @min-[320px]/project-card:pb-3.5 @min-[540px]/project-card:gap-2.5 @min-[540px]/project-card:px-6 @min-[540px]/project-card:pt-[22px] @min-[540px]/project-card:pb-[18px]",
+  eyebrowClassName: "truncate text-caption font-semibold uppercase tracking-kicker text-accentPrimary",
+  titleClassName:
+    "text-body leading-[1.3] font-semibold text-textPrimary @min-[320px]/project-card:text-[1.1875rem] @min-[540px]/project-card:text-h3",
+  primaryLinkClassName:
+    "project-card-primary-link rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none",
+  /** Reserves its lines even when the text is shorter, so cards in a row line up. */
+  descriptionClassName:
+    "line-clamp-2 min-h-[2lh] text-small text-textSecondary @min-[540px]/project-card:line-clamp-3 @min-[540px]/project-card:min-h-[3lh]",
+  /** Exactly one chip row: chips that do not fit wrap to a second row that the max height hides. */
+  chipListClassName:
+    "mt-auto flex max-h-[calc(1.5em+0.5rem)] list-none flex-wrap gap-1.5 overflow-hidden p-0 pt-1 text-caption",
+  chipClassName: `whitespace-nowrap ${chipPolicy.neutralClassName}`,
+  footerClassName:
+    "mt-1.5 flex flex-wrap items-center justify-between gap-x-3.5 gap-y-1.5 border-t border-borderDefault pt-2.5 text-small",
+  primaryActionCueClassName: "inline-flex items-center gap-1 whitespace-nowrap font-medium text-accentPrimary",
+  primaryActionCueIconClassName:
+    "h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none",
+  secondaryActionsClassName: "relative z-10 flex gap-3.5",
+  secondaryActionLinkClassName: "whitespace-nowrap text-small",
+} as const;
+
 export type Button3DVariant =
   | "primary"
   | "card"
