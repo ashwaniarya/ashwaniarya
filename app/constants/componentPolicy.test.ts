@@ -14,6 +14,7 @@ import {
   meshEditorialSurfacePolicy,
   homepageProductionProofSectionPolicy,
   homepageTechnologyStackSectionPolicy,
+  projectCardPolicy,
   pulseboardCaseStudyPagePolicy,
   siteHeaderNavigationPolicy,
 } from "@/app/constants/policy";
@@ -28,7 +29,6 @@ const shellKeys = {
 const cardKeys = {
   contentCard: contentCardPolicy.containerBaseClassName,
   button3DCard: button3DPolicy.variantClassName.card,
-  selectedWorkTile: homepageSelectedWorkSectionPolicy.tileCardClassName,
   pulseboardFact: pulseboardCaseStudyPagePolicy.factCardClassName,
   pulseboardPerformance: pulseboardCaseStudyPagePolicy.performanceCardClassName,
   productChapterCard: caseStudyProductChapterPolicy.shellFlexClassName,
@@ -45,9 +45,9 @@ describe("card policy keys", () => {
     expect(className).not.toMatch(/rounded-(xl|2xl)\b/);
   });
 
-  it("selected-work tile keeps its focus-visible outline", () => {
-    expect(homepageSelectedWorkSectionPolicy.tileCardClassName).toContain(
-      "has-[.work-primary-link:focus-visible]:outline-accentPrimary",
+  it("project card keeps its focus-visible outline", () => {
+    expect(projectCardPolicy.cardClassName).toContain(
+      "has-[.project-card-primary-link:focus-visible]:outline-accentPrimary",
     );
   });
 

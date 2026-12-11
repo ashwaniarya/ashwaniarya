@@ -89,11 +89,27 @@ describe("SelectedWorkTile", () => {
     });
   });
 
-  it("is a fixed 3:4 card with a one-line tagline and at most three stack chips", () => {
+  it("renders through ProjectCard with the tagline and every stack chip, sized by content not a fixed aspect", () => {
     const markup = renderToStaticMarkup(<SelectedWorkTile work={pulseboardWork} />);
-    expect(markup).toContain("aspect-[3/4]");
+    expect(markup).toContain("@container/project-card");
+    expect(markup).not.toContain("aspect-[3/4]");
     expect(markup).toContain(pulseboardWork.tagline);
-    expect((markup.match(/<li /g) ?? []).length).toBeLessThanOrEqual(3);
+    expect((markup.match(/<li /g) ?? []).length).toBe(pulseboardWork.stackLabels.length);
+  });
+
+  it("renders a code panel for code previews", () => {
+    const postgresMcpWork = allSelectedWork.find((work) => work.slug === "postgres-mcp")!;
+    expect(postgresMcpWork.tilePreview.previewKind).toBe("code");
+    const markup = renderToStaticMarkup(<SelectedWorkTile work={postgresMcpWork} />);
+    expect(markup).toContain('role="img"');
+    expect(markup).not.toContain("<img");
+  });
+
+  it("renders the webp and png assets for screenshot previews", () => {
+    const automixWork = allSelectedWork.find((work) => work.slug === "automixpilot")!;
+    const markup = renderToStaticMarkup(<SelectedWorkTile work={automixWork} />);
+    expect(markup).toContain("/images/work/automixpilot.webp");
+    expect(markup).toContain("/images/work/automixpilot.png");
   });
 
   it("keeps every tagline short enough for two lines at 375px", () => {
