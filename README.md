@@ -12,8 +12,6 @@ I build products end to end, from the first version to production: UI, backend, 
 | Backend | APIs and services, data models | Node.js (NestJS, Express), FastAPI, MySQL |
 | Payments | Payment and investment services, Stripe PaymentIntents and invoices, idempotent ledger | Stripe |
 | AI / LLM | Embeddings, semantic clustering, topic extraction, sentiment score | Python, LLM APIs |
-| Real-time video | Video-commerce on the Zoom SDK, call starts tuned well below the ~24s default | Zoom SDK, EC2, Railway |
-| Infra | Small PaaS and deploy tooling, hosting on EC2 and Railway | Go, Terraform, AWS |
 
 ## Selected work
 - **getbujo (now Cignara)**: Founding Engineer. Built the platform end to end: AI copilot, co-browsing, video calling and chat. Integrated Zoom SDK with exceptional 6s call connection, paired with fast global call UI and clear join states, and moved from AWS EC2 to Railway to cut DevOps load. The widget delivered 100K-150K sessions, with 4K-5K opens.
