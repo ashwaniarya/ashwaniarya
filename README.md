@@ -22,7 +22,7 @@ I build products end to end, from the first version to production: UI, backend, 
 ## Open source
 - [pulseboard](https://github.com/ashwaniarya/pulseboard): React 19 analytics frontend with Storybook and Cypress
 - [mindflow-ai](https://github.com/ashwaniarya/mindflow-ai): agentic mind-map builder (LangGraph, Gemini)
-- [minirail](https://github.com/ashwaniarya/minirail): small Railway-style PaaS (Go, Terraform, DigitalOcean)
+- [minirail](https://github.com/ashwaniarya/minirail): small PaaS
 - [effective-agent](https://github.com/ashwaniarya/effective-agent): guardrails for AI coding agents
 - [ai-secure-share](https://github.com/ashwaniarya/ai-secure-share): secure AI response sharing
 - [scroll-engine](https://github.com/ashwaniarya/scroll-engine): scroll-driven 3D site engine
