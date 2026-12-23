@@ -11,7 +11,7 @@ I build products end to end, from the first version to production: UI, backend, 
 | Frontend | Frontend architecture, atomic-design systems, server-driven UI | React, Next.js, TypeScript |
 | Backend | APIs and services, data models | Node.js (NestJS, Express), FastAPI, MySQL |
 | Payments | Payment and investment services, Stripe PaymentIntents and invoices, idempotent ledger | Stripe |
-| AI / LLM | Embeddings, semantic clustering, topic extraction, a per-call sentiment score | Python, LLM APIs |
+| AI / LLM | Embeddings, semantic clustering, topic extraction, sentiment score | Python, LLM APIs |
 | Real-time video | Video-commerce on the Zoom SDK, call starts tuned well below the ~24s default | Zoom SDK, EC2, Railway |
 | Infra | Small PaaS and deploy tooling, hosting on EC2 and Railway | Go, Terraform, AWS |
 
