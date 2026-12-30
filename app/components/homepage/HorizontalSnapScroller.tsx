@@ -2,16 +2,18 @@
 
 import {
   useCallback,
-  useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
+  type FocusEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
 } from "react";
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb";
 
+import { calculateSwipeSlots, findNearestSlotIndex, type SwipeSlots } from "@/app/components/homepage/selectedWorkSwipeSlots";
 import { homepageSelectedWorkSectionPolicy } from "@/app/constants/policy";
 
 export type HorizontalSnapScrollerProps = Readonly<{
@@ -19,16 +21,24 @@ export type HorizontalSnapScrollerProps = Readonly<{
   children: ReactNode;
 }>;
 
-/** Distance between the first two direct cards, so a step always lands on the next snap point. */
-export function measureCardPitch(scroller: HTMLElement): number {
-  const cards = scroller.querySelectorAll<HTMLElement>(":scope > ul > li");
-  if (cards.length > 1) return cards[1].offsetLeft - cards[0].offsetLeft;
-  return scroller.clientWidth * 0.85;
+function getCards(scroller: HTMLElement): HTMLElement[] {
+  return Array.from(scroller.querySelectorAll<HTMLElement>(":scope > ul > li"));
 }
 
+function measureSwipeSlots(container: HTMLElement, cards: readonly HTMLElement[]): SwipeSlots {
+  const firstCard = cards[0];
+  const lastCard = cards[cards.length - 1];
+  const cardWidth = firstCard?.offsetWidth ?? 0;
+  // Averaged over the row, because offsetLeft rounds each card to a whole pixel.
+  const cardPitch = cards.length > 1 ? (lastCard.offsetLeft - firstCard.offsetLeft) / (cards.length - 1) : cardWidth;
+  return calculateSwipeSlots({ containerWidth: container.clientWidth, cardWidth, cardPitch, cardCount: cards.length });
+}
+
+/** The browser rounds scroll positions, so a slot counts as reached within this distance. */
+const slotReachedTolerancePx = 2;
 /** A mouse press becomes a drag only past this distance, so plain clicks on links still work. */
 const dragStartThresholdPx = 6;
-/** A drag shorter than this springs back to the card it started on. */
+/** A drag shorter than this springs back to the slot it started on. */
 const dragStepThresholdPx = 40;
 const dragExcludedTargetSelector = "input, textarea, select, [contenteditable], dialog";
 
@@ -38,12 +48,14 @@ function scrollBehavior(): ScrollBehavior {
 
 /**
  * Focusable scroll-snap region (snap lives on this scrolling element). Touch swipes and trackpads
- * scroll it natively, arrow keys scroll it once focused, prev/next step one card pitch, and a mouse
- * drag moves it and settles on a card on release (snap is paused while dragging).
+ * scroll it natively, arrow keys scroll it once focused, and prev/next, snapping and mouse drags all
+ * move by one slot: as many whole cards as the container shows, re-measured when it resizes.
  * Prev is aria-disabled at the start and Next at the end (they stay focusable, so keyboard focus is not lost).
  */
 export function HorizontalSnapScroller({ label, children }: HorizontalSnapScrollerProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const swipeSlotsRef = useRef<SwipeSlots>({ visibleCardCount: 1, scrollPositions: [0] });
   const regionId = useId();
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -51,27 +63,51 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
   const updateEdges = useCallback(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    setAtStart(scroller.scrollLeft <= 1);
-    setAtEnd(scroller.scrollLeft >= scroller.scrollWidth - scroller.clientWidth - 1);
+    const lastSlotPosition = swipeSlotsRef.current.scrollPositions.at(-1) ?? 0;
+    setAtStart(scroller.scrollLeft <= slotReachedTolerancePx);
+    setAtEnd(scroller.scrollLeft >= lastSlotPosition - slotReachedTolerancePx);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const container = containerRef.current;
     const scroller = scrollerRef.current;
-    if (!scroller) return;
-    updateEdges();
+    if (!container || !scroller) return;
+    const measure = () => {
+      const cards = getCards(scroller);
+      swipeSlotsRef.current = measureSwipeSlots(container, cards);
+      const { visibleCardCount } = swipeSlotsRef.current;
+      cards.forEach((card, cardIndex) => {
+        card.style.scrollSnapAlign = cardIndex % visibleCardCount === 0 ? "" : "none";
+      });
+      updateEdges();
+    };
+    measure();
     scroller.addEventListener("scroll", updateEdges, { passive: true });
-    const resizeObserver = new ResizeObserver(updateEdges);
-    resizeObserver.observe(scroller);
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(container);
     return () => {
       scroller.removeEventListener("scroll", updateEdges);
       resizeObserver.disconnect();
     };
   }, [updateEdges]);
 
-  const scrollByOneCard = (direction: 1 | -1) => {
+  const scrollToSlot = (slotIndex: number) => {
+    const { scrollPositions } = swipeSlotsRef.current;
+    const reachableIndex = Math.min(Math.max(slotIndex, 0), scrollPositions.length - 1);
+    scrollerRef.current?.scrollTo({ left: scrollPositions[reachableIndex], behavior: scrollBehavior() });
+  };
+
+  const scrollByOneSlot = (direction: 1 | -1) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    scroller.scrollBy({ left: direction * measureCardPitch(scroller), behavior: scrollBehavior() });
+    scrollToSlot(findNearestSlotIndex(swipeSlotsRef.current.scrollPositions, scroller.scrollLeft) + direction);
+  };
+
+  // Tabbing to a card in the middle of a slot would otherwise snap back and hide it.
+  const onFocus = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.target.matches(":focus-visible")) return;
+    const cardIndex = getCards(event.currentTarget).findIndex((card) => card.contains(event.target));
+    if (cardIndex >= 0) scrollToSlot(Math.floor(cardIndex / swipeSlotsRef.current.visibleCardCount));
   };
 
   const dragRef = useRef<{ pointerId: number; startX: number; startScroll: number; captured: boolean } | null>(null);
@@ -109,11 +145,11 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
     // The click that follows a real drag must not open the link under the cursor. A cancelled pointer
     // gets no click, so only a release arms the guard (otherwise the next real click would be eaten).
     suppressNextClickRef.current = event.type === "pointerup";
-    const pitch = measureCardPitch(scroller);
     const deltaX = event.clientX - drag.startX;
-    const cards = Math.abs(deltaX) < dragStepThresholdPx ? 0 : Math.max(1, Math.round(Math.abs(deltaX) / pitch));
-    const startCard = Math.round(drag.startScroll / pitch);
-    scroller.scrollTo({ left: (startCard + (deltaX < 0 ? cards : -cards)) * pitch, behavior: scrollBehavior() });
+    const { scrollPositions } = swipeSlotsRef.current;
+    const slotWidth = scrollPositions[1] || scroller.clientWidth;
+    const slotsMoved = Math.abs(deltaX) < dragStepThresholdPx ? 0 : Math.max(1, Math.round(Math.abs(deltaX) / slotWidth));
+    scrollToSlot(findNearestSlotIndex(scrollPositions, drag.startScroll) + (deltaX < 0 ? slotsMoved : -slotsMoved));
   };
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
     if (!suppressNextClickRef.current) return;
@@ -125,7 +161,7 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
   const policy = homepageSelectedWorkSectionPolicy;
 
   return (
-    <div className={policy.scrollerFrameClassName}>
+    <div ref={containerRef} className={policy.scrollerFrameClassName}>
       <div
         ref={scrollerRef}
         id={regionId}
@@ -139,6 +175,7 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
+        onFocus={onFocus}
         onDragStart={(event) => event.preventDefault()}
         data-test="selected-work-scroller"
       >
@@ -152,7 +189,7 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
           aria-disabled={atStart}
           className={policy.scrollControlButtonClassName}
           onClick={() => {
-            if (!atStart) scrollByOneCard(-1);
+            if (!atStart) scrollByOneSlot(-1);
           }}
         >
           <TbChevronLeft aria-hidden className="h-5 w-5" />
@@ -164,7 +201,7 @@ export function HorizontalSnapScroller({ label, children }: HorizontalSnapScroll
           aria-disabled={atEnd}
           className={policy.scrollControlButtonClassName}
           onClick={() => {
-            if (!atEnd) scrollByOneCard(1);
+            if (!atEnd) scrollByOneSlot(1);
           }}
         >
           <TbChevronRight aria-hidden className="h-5 w-5" />

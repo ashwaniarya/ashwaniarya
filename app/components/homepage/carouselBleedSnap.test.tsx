@@ -40,7 +40,7 @@ describe("carousel bleed and snap styles", () => {
     expect(list).toContain("motion-safe:scroll-smooth");
   });
 
-  it("snaps per card (Selected work) and per page (Outcomes and Services)", () => {
+  it("snaps per slot (Selected work) and per page (Outcomes and Services)", () => {
     expect(classes(homepageSelectedWorkSectionPolicy.tileListItemClassName)).toEqual(expect.arrayContaining(["snap-start", "snap-always"]));
     expect(classes(homepageProductionProofSectionPolicy.carouselPageClassName)).toEqual(expect.arrayContaining(["snap-start", "snap-always"]));
   });
@@ -106,13 +106,12 @@ describe("carousel bleed and snap styles", () => {
   });
 });
 
-// jsdom has no layout: cards sit 340px apart, so one card pitch is 340px.
+// jsdom has no layout: two 320px cards sit 340px apart in a 320px container, so the second slot is at 340px.
 describe("Selected work scroller mouse drag and reduced motion", () => {
   let container: HTMLDivElement;
   let root: Root;
   let reduced = false;
   const scrollTo = vi.fn();
-  const scrollBy = vi.fn();
   const linkClicks = vi.fn();
   const setPointerCapture = vi.fn();
 
@@ -124,9 +123,9 @@ describe("Selected work scroller mouse drag and reduced motion", () => {
     } as unknown as typeof ResizeObserver;
     window.matchMedia = ((query: string) => ({ matches: query.includes("reduce") ? reduced : false, media: query })) as unknown as typeof window.matchMedia;
     HTMLElement.prototype.scrollTo = scrollTo as unknown as typeof HTMLElement.prototype.scrollTo;
-    HTMLElement.prototype.scrollBy = scrollBy as unknown as typeof HTMLElement.prototype.scrollBy;
     HTMLElement.prototype.setPointerCapture = setPointerCapture;
-    Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 400 });
+    Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 320 });
+    Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, get: () => 320 });
     Object.defineProperty(HTMLElement.prototype, "scrollWidth", { configurable: true, get: () => 1000 });
     const scrollLefts = new WeakMap<HTMLElement, number>();
     Object.defineProperty(HTMLElement.prototype, "scrollLeft", {
@@ -148,7 +147,6 @@ describe("Selected work scroller mouse drag and reduced motion", () => {
   beforeEach(() => {
     reduced = false;
     scrollTo.mockClear();
-    scrollBy.mockClear();
     linkClicks.mockClear();
     setPointerCapture.mockClear();
     container = document.createElement("div");
@@ -184,7 +182,7 @@ describe("Selected work scroller mouse drag and reduced motion", () => {
     });
   }
 
-  it("drags with the mouse, pauses snap while dragging, settles one card on, and swallows the click after", () => {
+  it("drags with the mouse, pauses snap while dragging, settles one slot on, and swallows the click after", () => {
     const link = container.querySelector("a")!;
     pointer(link, "pointerdown", 300);
     pointer(link, "pointermove", 200);
@@ -213,7 +211,8 @@ describe("Selected work scroller mouse drag and reduced motion", () => {
   it("uses instant scrolling for arrows and drags under reduced motion", () => {
     reduced = true;
     act(() => container.querySelector<HTMLButtonElement>('[aria-label="Next project"]')!.click());
-    expect(scrollBy).toHaveBeenCalledWith({ left: 340, behavior: "auto" });
+    expect(scrollTo).toHaveBeenCalledWith({ left: 340, behavior: "auto" });
+    scrollTo.mockClear();
     const link = container.querySelector("a")!;
     pointer(link, "pointerdown", 300);
     pointer(link, "pointermove", 100);
@@ -260,6 +259,6 @@ describe("Selected work scroller mouse drag and reduced motion", () => {
     expect(prev.getAttribute("aria-disabled")).toBe("true");
     expect(prev.disabled).toBe(false);
     act(() => prev.click());
-    expect(scrollBy).not.toHaveBeenCalled();
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 });
