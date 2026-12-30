@@ -43,6 +43,19 @@ html {
   background-color: rgb(var(--color-background-page));
 }
 
+/* Routes marked data-plain-background: flat surface colour and no glow; :has() keeps it correct across client navigation. */
+html:has([data-plain-background]) {
+  &,
+  & body > div > header,
+  & body > div > footer {
+    background-color: rgb(var(--color-surface));
+  }
+
+  & .drifting-glow {
+    display: none;
+  }
+}
+
 .drifting-glow {
   position: absolute;
   width: 70vmax;
