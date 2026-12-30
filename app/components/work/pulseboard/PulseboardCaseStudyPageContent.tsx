@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { TbArrowUpRight, TbInfoCircle, TbShieldCheck } from "react-icons/tb";
 
-import { ProductionProofMetricTile } from "@/app/components/homepage/ProductionProofMetricTile";
 import {
   pulseboardCaseStudyConfiguration,
   type PulseboardLimitRecord,
 } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
-import { resolvePulseboardDesignSystemRuleIcon } from "@/app/config/pulseboardCaseStudyIconRegistry";
+import {
+  resolvePulseboardDesignSystemRuleIcon,
+  resolvePulseboardGlanceMetricIcon,
+} from "@/app/config/pulseboardCaseStudyIconRegistry";
 import {
   caseStudyArticleShellPolicy,
   caseStudyDemoVideoPolicy,
@@ -16,6 +18,7 @@ import {
 import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
 
 import { CaseStudyArticleShell } from "../CaseStudyArticleShell";
+import { MetricCard } from "../CaseStudyCards";
 import { CaseStudyDemoVideoPlayer } from "../CaseStudyDemoVideoPlayer";
 import { CaseStudyReadingCanvas } from "../CaseStudyReadingCanvas";
 import { CaseStudySection } from "../CaseStudySection";
@@ -72,8 +75,13 @@ export function PulseboardCaseStudyPageContent() {
             className={homepageProductionProofSectionPolicy.metricCardsListClassName}
           >
             {glance.metrics.map((metric) => (
-              <li key={metric.metricLabel} className="min-w-0">
-                <ProductionProofMetricTile metric={metric} />
+              <li key={metric.metricKey} className="min-w-0">
+                <MetricCard
+                  icon={resolvePulseboardGlanceMetricIcon(metric.metricKey)}
+                  label={metric.metricLabel}
+                  value={metric.valueLabel}
+                  context={metric.contextLine}
+                />
               </li>
             ))}
           </ul>
@@ -185,7 +193,11 @@ export function PulseboardCaseStudyPageContent() {
                     {limit.decisionRecord ? (
                       <>
                         {" ("}
-                        <ExternalTextLink href={limit.decisionRecord.href} isExternal>
+                        <ExternalTextLink
+                          href={limit.decisionRecord.href}
+                          isExternal
+                          className="whitespace-nowrap"
+                        >
                           {limit.decisionRecord.decisionNumberLabel}
                         </ExternalTextLink>
                         {")"}

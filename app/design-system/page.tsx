@@ -13,6 +13,7 @@ import {
 } from "@/app/config/designSystemConfiguration";
 import { BodyText, Heading } from "@/design-system/tokens/Typography";
 
+import { CaseStudyCardSpecimens } from "./CaseStudyCardSpecimens";
 import { ParagraphSpecimens } from "./ParagraphSpecimens";
 
 function ColorSwatch({
@@ -256,6 +257,8 @@ export default function DesignSystemPage() {
             </div>
           </div>
         </section>
+
+        <CaseStudyCardSpecimens />
 
         <section className="space-y-6" aria-labelledby="three-d-heading">
           <Heading level="h2" id="three-d-heading">

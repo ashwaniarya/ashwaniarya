@@ -1,39 +1,29 @@
-import { createElement } from "react";
 import type { IconType } from "react-icons";
 
 import type { PulseboardFactCardRecord } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
-import { pulseboardCaseStudyPagePolicy } from "@/app/constants/policy";
 
-export type PulseboardFactCardGridProps<FactCard extends PulseboardFactCardRecord> = Readonly<{
-  factCards: readonly FactCard[];
+import { FactCard } from "../CaseStudyCards";
+
+export type PulseboardFactCardGridProps<FactCardRecord extends PulseboardFactCardRecord> = Readonly<{
+  factCards: readonly FactCardRecord[];
   listClassName: string;
-  resolveFactCardIcon?: (factCard: FactCard) => IconType;
+  resolveFactCardIcon?: (factCard: FactCardRecord) => IconType;
 }>;
 
-export function PulseboardFactCardGrid<FactCard extends PulseboardFactCardRecord>({
+export function PulseboardFactCardGrid<FactCardRecord extends PulseboardFactCardRecord>({
   factCards,
   listClassName,
   resolveFactCardIcon,
-}: PulseboardFactCardGridProps<FactCard>) {
+}: PulseboardFactCardGridProps<FactCardRecord>) {
   return (
     <ul className={listClassName}>
       {factCards.map((factCard) => (
-        <li
-          key={`${factCard.title}: ${factCard.description}`}
-          className={pulseboardCaseStudyPagePolicy.factCardClassName}
-        >
-          <p className={pulseboardCaseStudyPagePolicy.factCardTitleRowClassName}>
-            {resolveFactCardIcon
-              ? createElement(resolveFactCardIcon(factCard), {
-                  "aria-hidden": true,
-                  className: pulseboardCaseStudyPagePolicy.factCardIconClassName,
-                })
-              : null}
-            {factCard.title}
-          </p>
-          <p className={pulseboardCaseStudyPagePolicy.factCardDescriptionClassName}>
-            {factCard.description}
-          </p>
+        <li key={`${factCard.title}: ${factCard.description}`} className="min-w-0">
+          <FactCard
+            icon={resolveFactCardIcon?.(factCard)}
+            title={factCard.title}
+            description={factCard.description}
+          />
         </li>
       ))}
     </ul>

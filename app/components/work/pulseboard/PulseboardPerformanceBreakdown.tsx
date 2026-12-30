@@ -1,10 +1,7 @@
-import { TbArrowUpRight } from "react-icons/tb";
-
 import type { PulseboardCaseStudyConfiguration } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
 import { pulseboardCaseStudyPagePolicy } from "@/app/constants/policy";
-import { BodyText, Caption, Heading } from "@/design-system/tokens/Typography";
 
-import { ExternalTextLink } from "../ExternalTextLink";
+import { PanelCard } from "../CaseStudyCards";
 import { PulseboardChipList } from "./PulseboardChipList";
 
 export type PulseboardPerformanceBreakdownProps = Readonly<{
@@ -16,31 +13,15 @@ export function PulseboardPerformanceBreakdown({ performance }: PulseboardPerfor
 
   return (
     <div className={pulseboardCaseStudyPagePolicy.performanceCardsStackClassName}>
-      <div className={pulseboardCaseStudyPagePolicy.performanceCardClassName}>
-        <div className={pulseboardCaseStudyPagePolicy.performanceCardTitleRowClassName}>
-          <Heading level="h3">{virtualizedTable.title}</Heading>
-          <ExternalTextLink
-            href={virtualizedTable.benchmarkHref}
-            isExternal
-            className={pulseboardCaseStudyPagePolicy.inlineIconLinkClassName}
-          >
-            {virtualizedTable.benchmarkLinkLabel}
-            <TbArrowUpRight aria-hidden className={pulseboardCaseStudyPagePolicy.inlineIconLinkIconClassName} />
-          </ExternalTextLink>
-        </div>
-        <BodyText size="sm" className="text-textSecondary">
-          {virtualizedTable.summaryLine}
-        </BodyText>
-      </div>
-      <div className={pulseboardCaseStudyPagePolicy.performanceCardClassName}>
-        <Heading level="h3">{bundleBudgets.title}</Heading>
-        <BodyText size="sm" className="text-textSecondary">
-          {bundleBudgets.summaryLine}
-        </BodyText>
-        <p>
-          <Caption>{bundleBudgets.shellNote}</Caption>
-        </p>
-      </div>
+      <PanelCard
+        title={virtualizedTable.title}
+        externalLink={{ label: virtualizedTable.benchmarkLinkLabel, href: virtualizedTable.benchmarkHref }}
+      >
+        {virtualizedTable.summaryLine}
+      </PanelCard>
+      <PanelCard title={bundleBudgets.title} note={bundleBudgets.shellNote}>
+        {bundleBudgets.summaryLine}
+      </PanelCard>
       <PulseboardChipList
         chipLabels={performance.renderingPractices}
         ariaLabel={performance.renderingPracticesAriaLabel}

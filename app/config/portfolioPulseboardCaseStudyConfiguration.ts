@@ -15,7 +15,10 @@ export type PulseboardCaseStudyLinkRecord = Readonly<{
   href: string;
 }>;
 
+export type PulseboardGlanceMetricKey = "table" | "frames" | "tests" | "continuousIntegration";
+
 export type PulseboardGlanceMetricRecord = Readonly<{
+  metricKey: PulseboardGlanceMetricKey;
   metricLabel: string;
   valueLabel: string;
   contextLine: string;
@@ -285,21 +288,25 @@ export const pulseboardCaseStudyConfiguration = {
     listAriaLabel: "Pulseboard at a glance",
     metrics: [
       {
+        metricKey: "table",
         metricLabel: "Table",
         valueLabel: "Virtualized",
         contextLine: "Only visible rows in the DOM",
       },
       {
+        metricKey: "frames",
         metricLabel: "Frames",
         valueLabel: "In budget",
         contextLine: "Measured by Cypress",
       },
       {
+        metricKey: "tests",
         metricLabel: "Tests",
         valueLabel: `${pulseboardTestTiers.length} tiers`,
         contextLine: "Unit, two behavioural tiers and smoke",
       },
       {
+        metricKey: "continuousIntegration",
         metricLabel: "CI",
         valueLabel: `${pulseboardCiJobNames.length} jobs`,
         contextLine: "Quality, Storybook tests, build and e2e",

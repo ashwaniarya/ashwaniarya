@@ -20,4 +20,11 @@ describe("CaseStudyPageContent", () => {
       `class="${caseStudyArticleShellPolicy.caseStudyBodySectionsVerticalStackClassName}"`,
     );
   });
+
+  it("spaces the engagement overview paragraphs like chapter text", () => {
+    const html = renderToStaticMarkup(
+      <CaseStudyPageContent caseStudy={getCaseStudyBySlug("getbujo")!} />,
+    );
+    expect(html).toMatch(/Engagement overview[\s\S]*?<div class="prose-rhythm"><p/);
+  });
 });

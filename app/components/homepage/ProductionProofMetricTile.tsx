@@ -14,9 +14,7 @@ import {
 import { BodyText, Caption } from "@/design-system/tokens/Typography";
 
 export type ProductionProofMetricTileProps = Readonly<{
-  /** `builtAt` and `inProduction` are optional so the Pulseboard case study can reuse the tile without pills. */
-  metric: Pick<ProductionProofMetricRecord, "metricLabel" | "valueLabel" | "contextLine"> &
-    Partial<Pick<ProductionProofMetricRecord, "metricKey" | "builtAt" | "inProduction">>;
+  metric: ProductionProofMetricRecord;
 }>;
 
 const metricLabelIcons: Readonly<Record<string, IconType>> = {
@@ -32,7 +30,7 @@ export function ProductionProofMetricTile({ metric }: ProductionProofMetricTileP
     <Card className={homepageProductionProofSectionPolicy.metricTileCardClassName}>
       <div className={homepageProductionProofSectionPolicy.metricTileStackClassName}>
         <div className={homepageProductionProofSectionPolicy.metricLabelRowClassName}>
-          <AccentIcon icon={metricLabelIcons[metric.metricKey ?? ""] ?? LuTarget} />
+          <AccentIcon icon={metricLabelIcons[metric.metricKey] ?? LuTarget} />
           <span className={homepageProductionProofSectionPolicy.metricLabelClassName}>
             {metric.metricLabel}
           </span>
