@@ -78,13 +78,13 @@ export function CaseStudyProductChapter({
                 </ExternalTextLink>
               </div>
               {chapter.availabilityCaption ? (
-                <Caption className="max-w-prose text-textSecondary">
+                <Caption className="text-textSecondary">
                   {chapter.availabilityCaption}
                 </Caption>
               ) : null}
             </div>
           ) : (
-            <Caption className="max-w-prose text-textSecondary">
+            <Caption className="text-textSecondary">
               {chapter.availabilityCaption ??
                 "No standalone public URL: work shipped inside client or partner systems."}
             </Caption>

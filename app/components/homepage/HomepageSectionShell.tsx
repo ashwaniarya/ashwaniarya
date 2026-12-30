@@ -39,12 +39,7 @@ export function HomepageSectionShell({
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon
             icon={headingIcon}
             size={24}
@@ -56,7 +51,7 @@ export function HomepageSectionShell({
           {introLines.map((line) => (
             <BodyText
               key={line}
-              className={[homepageProjectsSectionPolicy.introMaxWidthClassName, "text-textSecondary"].join(" ")}
+              className="text-textSecondary"
             >
               {line}
             </BodyText>

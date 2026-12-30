@@ -27,6 +27,7 @@ describe("HeroSection smoke", () => {
     expect(renderedMarkup.match(/role="button" tabindex="0"/g)).toHaveLength(getHeroSceneCards().length);
     expect(renderedMarkup.match(/data-hero-scene-card="/g)).toHaveLength(getHeroSceneCards().length);
     expect(renderedMarkup).toContain("data-hero-scene-track");
+    expect(new Set(renderedMarkup.match(/translate3d\([^)]*\)/g)).size).toBe(getHeroSceneCards().length);
   });
 
   // jsdom has no layout, so focus() never scrolls; pin the class that stops the real browser doing it.

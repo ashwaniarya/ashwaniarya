@@ -13,6 +13,8 @@ import {
 } from "@/app/config/designSystemConfiguration";
 import { BodyText, Heading } from "@/design-system/tokens/Typography";
 
+import { ParagraphSpecimens } from "./ParagraphSpecimens";
+
 function ColorSwatch({
   name,
   variable,
@@ -172,6 +174,13 @@ export default function DesignSystemPage() {
               />
             ))}
           </div>
+        </section>
+
+        <section className="space-y-6" aria-labelledby="paragraphs-heading">
+          <Heading level="h2" id="paragraphs-heading">
+            Paragraphs
+          </Heading>
+          <ParagraphSpecimens />
         </section>
 
         <section className="space-y-6" aria-labelledby="spacing-heading">

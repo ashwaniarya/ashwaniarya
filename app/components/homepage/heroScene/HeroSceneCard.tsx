@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 import type { ResolvedHeroSceneCard } from "@/app/config/portfolioHeroSceneConfiguration";
 
@@ -38,14 +38,6 @@ const waveformBarHeights = Array.from({ length: 46 }, (_, barIndex) =>
   Math.round(8 + 46 * Math.abs(Math.sin(barIndex * 0.45)) * (0.4 + 0.6 * Math.abs(Math.cos(barIndex * 1.7)))),
 );
 
-function SequencedLine({ order, children }: Readonly<{ order: number; children: ReactNode }>) {
-  return (
-    <div className={styles.sequencedLine} style={{ animationDelay: `${order * 0.55}s` }}>
-      {children}
-    </div>
-  );
-}
-
 function FlippingLabel({ before, after }: Readonly<{ before: string; after: string }>) {
   return (
     <span className={styles.flipFrame}>
@@ -77,15 +69,6 @@ function CardBody({ card }: Readonly<{ card: ResolvedHeroSceneCard }>) {
           </div>
         </>
       );
-    case "terminal":
-      return (
-        <div className={styles.terminal}>
-          <SequencedLine order={0}><span className={styles.terminalMuted}>$ mcp connect --role analyst</span></SequencedLine>
-          <SequencedLine order={1}><span className={styles.terminalOk}>✓ org scope applied</span></SequencedLine>
-          <SequencedLine order={2}><span className={styles.terminalOk}>✓ prisma migrate deploy</span></SequencedLine>
-          <SequencedLine order={3}><span className={`${styles.terminalDenied} ${styles.flashing}`}>✗ write denied</span></SequencedLine>
-        </div>
-      );
     case "invoiceTable":
       return (
         <>
@@ -109,27 +92,6 @@ function CardBody({ card }: Readonly<{ card: ResolvedHeroSceneCard }>) {
               </div>
             ))}
           </div>
-        </div>
-      );
-    case "secureLink":
-      return (
-        <div className={styles.centeredStack}>
-          <svg width="22" height="24" viewBox="0 0 22 24">
-            <path className={styles.lockShackle} d="M6 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="var(--card-accent)" strokeWidth="2" />
-            <rect x="3" y="11" width="16" height="12" rx="2" fill="var(--card-accent)" />
-          </svg>
-          <div className={styles.urlField}>share.link/k9#e2e…</div>
-          <FlippingLabel before="Copy link" after="Copied ✓" />
-        </div>
-      );
-    case "agentChat":
-      return (
-        <div className={styles.chatStack}>
-          <SequencedLine order={0}><span className={styles.outgoingBubble}>Ask Grok, no API key</span></SequencedLine>
-          <SequencedLine order={1}>
-            <span className={styles.typingDots}><i /><i /><i /></span>
-          </SequencedLine>
-          <SequencedLine order={2}><span className={styles.incomingBubble}>Done through the MCP tool</span></SequencedLine>
         </div>
       );
     case "poster":

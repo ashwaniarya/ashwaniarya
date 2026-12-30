@@ -8,7 +8,7 @@ describe("hero scene cards", () => {
   const heroSceneCards = getHeroSceneCards();
 
   it("resolves every card to a real portfolio entry with a title and link", () => {
-    expect(heroSceneCards).toHaveLength(12);
+    expect(heroSceneCards).toHaveLength(8);
     for (const card of heroSceneCards) {
       expect(card.title, card.slug).not.toEqual("");
       expect(card.linkHref, card.slug).toMatch(/^(https:\/\/|\/work\/)/);
@@ -46,10 +46,10 @@ describe("hero scene accents", () => {
   const systemAccents = ["#6B3FD0", "#00776A", "#B3125F", "#0B4FD6"];
   const accentColors = getHeroSceneCards().map((card) => card.accentColor);
 
-  it("uses only the four system accents, three cards each", () => {
+  it("uses only the four system accents, two cards each", () => {
     for (const accentColor of accentColors) expect(systemAccents).toContain(accentColor);
     for (const systemAccent of systemAccents) {
-      expect(accentColors.filter((accentColor) => accentColor === systemAccent)).toHaveLength(3);
+      expect(accentColors.filter((accentColor) => accentColor === systemAccent)).toHaveLength(2);
     }
   });
 
