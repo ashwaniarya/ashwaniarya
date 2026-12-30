@@ -14,16 +14,12 @@ type CardPlacement = Readonly<{ x: number; y: number; z: number; rotateY: number
 
 const cardPlacements: readonly CardPlacement[] = [
   { x: -540, y: -220, z: -140, rotateY: 30, rotateX: 6 },
-  { x: -250, y: -310, z: -460, rotateY: 18, rotateX: -4 },
   { x: 60, y: -340, z: -700, rotateY: 0, rotateX: 8 },
-  { x: 340, y: -290, z: -400, rotateY: -20, rotateX: -6 },
   { x: 580, y: -190, z: -120, rotateY: -32, rotateX: 4 },
   { x: -620, y: 60, z: -500, rotateY: 34, rotateX: -2 },
   { x: 620, y: 80, z: -540, rotateY: -34, rotateX: 2 },
-  { x: -480, y: 280, z: -220, rotateY: 24, rotateX: -8 },
-  { x: -170, y: 340, z: -580, rotateY: 12, rotateX: 6 },
-  { x: 180, y: 330, z: -320, rotateY: -12, rotateX: -6 },
-  { x: 480, y: 290, z: -180, rotateY: -24, rotateX: 8 },
+  { x: -340, y: 300, z: -240, rotateY: 18, rotateX: -8 },
+  { x: 340, y: 310, z: -300, rotateY: -18, rotateX: 6 },
   { x: 0, y: 0, z: -950, rotateY: 0, rotateX: 0 },
 ];
 

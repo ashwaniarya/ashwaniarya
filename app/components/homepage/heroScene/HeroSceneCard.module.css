@@ -56,10 +56,6 @@
   color: rgb(var(--color-text-primary));
 }
 
-.sequencedLine {
-  animation: sequenced 4.4s ease-out infinite both;
-}
-
 .waveform {
   position: relative;
   display: flex;
@@ -120,19 +116,6 @@
 .progressFill { animation: fill 3.2s ease-in-out infinite; }
 .shrinkingFill { animation: shrink 4.8s ease-out infinite; }
 
-.terminal {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-.terminalMuted { color: rgb(var(--color-text-secondary)); }
-.terminalOk { color: #00776A; }
-.terminalDenied { color: #B3125F; }
-.flashing { animation: flash 1.4s steps(2) infinite; }
-
 .tableRow {
   display: flex;
   align-items: center;
@@ -182,62 +165,6 @@
 }
 
 .virtualRows { animation: rows 6s linear infinite; }
-
-.centeredStack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.lockShackle { animation: lock 3.6s ease-in-out infinite; }
-
-.urlField {
-  width: 100%;
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid rgb(var(--color-border-default));
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: rgb(var(--color-text-primary));
-}
-
-.chatStack {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.outgoingBubble,
-.incomingBubble {
-  display: inline-block;
-  padding: 4px 8px;
-  border-radius: 10px;
-}
-
-.outgoingBubble {
-  float: right;
-  background: var(--card-accent);
-  color: #fff;
-}
-
-.incomingBubble {
-  background: rgb(var(--color-surface));
-  color: rgb(var(--color-text-primary));
-}
-
-.typingDots { display: inline-flex; gap: 3px; }
-
-.typingDots i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgb(var(--color-text-secondary));
-  animation: dot 1s ease-in-out infinite;
-}
-
-.typingDots i:nth-child(2) { animation-delay: 0.15s; }
-.typingDots i:nth-child(3) { animation-delay: 0.3s; }
 
 .poster {
   position: relative;
@@ -338,7 +265,6 @@
 }
 
 @keyframes bob { 50% { transform: translateY(-6px); } }
-@keyframes sequenced { 0% { opacity: 0; transform: translateY(4px); } 12%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes grow { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
 @keyframes sweep { from { left: 0; } to { left: 100%; } }
 @keyframes flash { 50% { opacity: 0.25; } }
@@ -347,8 +273,6 @@
 @keyframes flipOut { 0%, 40% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: rotateX(90deg); } }
 @keyframes flipIn { 0%, 50% { opacity: 0; transform: rotateX(-90deg); } 60%, 100% { opacity: 1; transform: none; } }
 @keyframes rows { to { transform: translateY(-50%); } }
-@keyframes lock { 0%, 30% { transform: translateY(-3px); } 45%, 100% { transform: none; } }
-@keyframes dot { 50% { transform: translateY(-3px); opacity: 0.4; } }
 @keyframes shine { from { transform: translateX(-100%); } 60%, to { transform: translateX(100%); } }
 @keyframes spin3 { to { transform: rotateX(360deg) rotateY(360deg); } }
 @keyframes flow { to { stroke-dashoffset: -16; } }

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   getAllSelectedWork,
   homepageSelectedWorkSectionCopyConfiguration,
+  type SelectedWorkRecord,
 } from "@/app/config/portfolioSelectedWorkConfiguration";
 
 import { SelectedWorkTile } from "./SelectedWorkTile";
@@ -98,10 +99,13 @@ describe("SelectedWorkTile", () => {
   });
 
   it("renders a code panel for code previews", () => {
-    const postgresMcpWork = allSelectedWork.find((work) => work.slug === "postgres-mcp")!;
-    expect(postgresMcpWork.tilePreview.previewKind).toBe("code");
-    const markup = renderToStaticMarkup(<SelectedWorkTile work={postgresMcpWork} />);
-    expect(markup).toContain('role="img"');
+    const codePreviewWork: SelectedWorkRecord = {
+      ...pulseboardWork,
+      tilePreview: { previewKind: "code", accessibilityLabel: "Scoped query example", codeLines: ["// scoped access"] },
+    };
+    const markup = renderToStaticMarkup(<SelectedWorkTile work={codePreviewWork} />);
+    expect(markup).toContain('role="img" aria-label="Scoped query example"');
+    expect(markup).toContain("// scoped access");
     expect(markup).not.toContain("<img");
   });
 

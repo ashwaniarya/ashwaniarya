@@ -3,11 +3,8 @@ import { getAllSelectedWork } from "@/app/config/portfolioSelectedWorkConfigurat
 
 export type HeroSceneCardVariant =
   | "waveform"
-  | "terminal"
   | "invoiceTable"
   | "virtualTable"
-  | "secureLink"
-  | "agentChat"
   | "poster"
   | "wireCube"
   | "nodeGraph"
@@ -35,13 +32,6 @@ const heroSceneCards: readonly HeroSceneCardRecord[] = [
     featureTags: ["BullMQ ffmpeg worker", "Next.js 15 dashboard", "Express + Prisma API", "Tiered file retention"],
   },
   {
-    slug: "postgres-mcp",
-    source: "selectedWork",
-    cardVariant: "terminal",
-    accentColor: "#00776A",
-    featureTags: ["Permission-gated Postgres", "MCP for AI agents", "Org invitations", "Live Prisma migrations"],
-  },
-  {
     slug: "shop-management",
     source: "selectedWork",
     cardVariant: "invoiceTable",
@@ -56,32 +46,10 @@ const heroSceneCards: readonly HeroSceneCardRecord[] = [
     featureTags: ["Token design system", "Storybook + axe checks", "visx charts", "Virtualized table"],
   },
   {
-    slug: "ai-secure-share",
-    source: "selectedWork",
-    cardVariant: "secureLink",
-    accentColor: "#B3125F",
-    featureTags: ["End-to-end encryption", "Shares AI answers", "Prompts never in the clear"],
-  },
-  {
-    slug: "agent-dev-tools",
-    source: "selectedWork",
-    cardVariant: "agentChat",
-    accentColor: "#6B3FD0",
-    featureTags: ["grok-web-sdk", "PromptBoard overlay", "trello-skill plugin", "Grok without an API key"],
-  },
-  {
-    slug: "syncoderslabs",
-    source: "selectedWork",
-    cardVariant: "poster",
-    accentColor: "#00776A",
-    featureTags: ["AI-native agency site", "Three.js", "GSAP", "Vite + TypeScript"],
-    posterWord: "SYNCODERS",
-  },
-  {
     slug: "scroll-engine",
     source: "selectedWork",
     cardVariant: "wireCube",
-    accentColor: "#0B4FD6",
+    accentColor: "#00776A",
     featureTags: ["Composited layer renderers", "GLSL shader layers", "Visibility culling", "TypeScript engine"],
   },
   {

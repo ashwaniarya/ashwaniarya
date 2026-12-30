@@ -10,10 +10,10 @@ const publicDirectory = path.join(process.cwd(), "public");
 const appDirectory = path.join(process.cwd(), "app");
 
 describe("portfolioSelectedWorkConfiguration", () => {
-  it("lists ten live pieces with unique slugs and https links", () => {
+  it("lists six live pieces with unique slugs and https links", () => {
     const work = getAllSelectedWork();
-    expect(work).toHaveLength(10);
-    expect(new Set(work.map((item) => item.slug)).size).toBe(10);
+    expect(work).toHaveLength(6);
+    expect(new Set(work.map((item) => item.slug)).size).toBe(6);
     for (const item of work) {
       expect(item.liveUrl).toMatch(/^https:\/\//);
       if (item.sourceUrl) expect(item.sourceUrl).toMatch(/^https:\/\/github\.com\//);
@@ -30,11 +30,11 @@ describe("portfolioSelectedWorkConfiguration", () => {
     }
   });
 
-  it("uses code previews for private or tooling entries without public captures", () => {
+  it("gives every entry a public capture, with no code previews", () => {
     const codePreviewSlugs = getAllSelectedWork()
       .filter((item) => item.tilePreview.previewKind === "code")
       .map((item) => item.slug);
-    expect(codePreviewSlugs).toEqual(["postgres-mcp", "agent-dev-tools"]);
+    expect(codePreviewSlugs).toEqual([]);
   });
 
   it("keeps copy free of em dashes", () => {

@@ -48,7 +48,7 @@ export type SelectedWorkRecord = Readonly<{
 export const homepageSelectedWorkSectionCopyConfiguration = {
   sectionHeading: "Selected work",
   sectionIntroLines: [
-    "Things I built myself, from the first version to deployment. Private repos link to contact for a demo.",
+    "Things I built myself, from the first version to deployment.",
   ],
   caseStudyCueLabel: "Case study",
   liveCueLabel: "Open the live app",
@@ -73,29 +73,6 @@ const portfolioSelectedWork = [
       alt: "AutoMixPilot landing page: music channel on autopilot with genre controls and a waveform hero.",
       width: 1024,
       height: 594,
-    },
-  },
-  {
-    slug: "postgres-mcp",
-    title: "postgres-mcp",
-    kicker: "Multi-tenant MCP SaaS",
-    tagline: "Permission-gated Postgres access for AI agents over MCP.",
-    summary:
-      "Permission-gated Postgres access for AI agents over MCP. Organisations, invitations and live Prisma migrations. Private repo; demo on request.",
-    liveUrl: "https://ashwaniarya.vercel.app/#contact",
-    cueLabel: "Ask for a demo",
-    stackLabels: ["MCP", "Prisma", "PostgreSQL", "Vitest"],
-    tilePreview: {
-      previewKind: "code",
-      accessibilityLabel: "postgres-mcp permission model and scoped SQL access for AI agents.",
-      codeLines: [
-        "// postgres-mcp · org-scoped agent access",
-        'mcp.connect({ orgId, role: "analyst" })',
-        "await db.withScope(user, async (tx) => {",
-        '  return tx.$queryRaw`SELECT ...`',
-        "})",
-        "// invitations · live migrations",
-      ],
     },
   },
   {
@@ -129,63 +106,6 @@ const portfolioSelectedWork = [
     caseStudyHref: pulseboardCaseStudyPagePath,
     stackLabels: ["React 19", "Tailwind 4", "Storybook", "Cypress"],
     tilePreview: pulseboardOverviewScreenshot,
-  },
-  {
-    slug: "ai-secure-share",
-    title: "ai-secure-share",
-    kicker: "Encrypted AI answer sharing",
-    tagline: "End-to-end encrypted sharing for AI answers.",
-    summary:
-      "End-to-end encrypted sharing for AI-generated answers so teams can pass along model output without exposing prompts or data in the clear.",
-    liveUrl: "https://airesponseshare.com",
-    stackLabels: ["Next.js", "TypeScript", "E2E encryption"],
-    tilePreview: {
-      previewKind: "screenshot",
-      webpSrc: "/images/work/ai-secure-share.webp",
-      pngSrc: "/images/work/ai-secure-share.png",
-      alt: "ai-secure-share landing page: encrypted AI response sharing with agent CLI install.",
-      width: 1024,
-      height: 594,
-    },
-  },
-  {
-    slug: "agent-dev-tools",
-    title: "Agent dev tools",
-    kicker: "Open-source AI tooling",
-    tagline: "Open-source dev tools for AI agents.",
-    summary:
-      "Dev tools for AI agents: grok-web-sdk (logged-in Grok as MCP, CLI, and HTTP tools without an API key), PromptBoard (SwiftUI overlay for saved prompts in coding tools), and trello-skill (Claude Code plugin for Trello).",
-    liveUrl: "https://github.com/ashwaniarya/grok-web-sdk",
-    cueLabel: "View the source",
-    stackLabels: ["MCP", "Claude Code", "TypeScript", "SwiftUI"],
-    tilePreview: {
-      previewKind: "code",
-      accessibilityLabel: "Open-source agent dev tools: grok-web-sdk, PromptBoard, and trello-skill.",
-      codeLines: [
-        "// grok-web-sdk · MCP + CLI, no API key",
-        'tools: ["grok.chat", "grok.search"]',
-        "// PromptBoard · saved prompts at cursor",
-        "// trello-skill · Claude Code ↔ Trello",
-      ],
-    },
-  },
-  {
-    slug: "syncoderslabs",
-    title: "Syncoders Labs",
-    kicker: "Agency site",
-    tagline: "AI agents, LLM-based products and full-stack solutions.",
-    summary:
-      "Marketing site for an AI-native agency.",
-    liveUrl: "https://syncoderslabs.com",
-    stackLabels: ["Vite", "TypeScript", "Three.js", "GSAP"],
-    tilePreview: {
-      previewKind: "screenshot",
-      webpSrc: "/images/work/syncoderslabs-2026-11.webp",
-      pngSrc: "/images/work/syncoderslabs-2026-11.png",
-      alt: "Syncoders Labs homepage: the headline 'We will help you.' over a dark particle backdrop.",
-      width: 1200,
-      height: 750,
-    },
   },
   {
     slug: "scroll-engine",

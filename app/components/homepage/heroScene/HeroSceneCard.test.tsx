@@ -19,8 +19,8 @@ describe("HeroSceneCard", () => {
     }
   });
 
-  it("covers all eleven card variants", () => {
-    expect(new Set(heroSceneCards.map((card) => card.cardVariant)).size).toBe(11);
+  it("covers all eight card variants", () => {
+    expect(new Set(heroSceneCards.map((card) => card.cardVariant)).size).toBe(8);
   });
 
   it("renders poster cards with their word", () => {
