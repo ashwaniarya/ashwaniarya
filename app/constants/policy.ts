@@ -313,14 +313,19 @@ export const button3DPolicy = {
 
 /** Homepage selected work: screenshot tiles linking to live pieces. Shares the projects section rhythm. */
 export const homepageSelectedWorkSectionPolicy = {
-  /** Horizontal scroll-snap row. The scroller is focusable so arrow keys scroll it. */
+  /**
+   * Horizontal scroll-snap row. The scroller is focusable so arrow keys scroll it. It bleeds to the panel
+   * edge, not the page edge: each added width is twice the panel padding in `homepageProjectsPaddingClassName`.
+   */
   scrollerClassName:
-    "carousel-bleed scrollbar-hidden mt-6 snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth pt-1 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accentPrimary sm:mt-8 data-[dragging=true]:snap-none data-[dragging=true]:scroll-auto data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none",
+    "carousel-bleed [--carousel-page-width:calc(100cqw+1rem)] narrowPhoneUp:[--carousel-page-width:calc(100cqw+2rem)] sm:[--carousel-page-width:calc(100cqw+4rem)] scrollbar-hidden mt-6 snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth pt-1 pb-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accentPrimary sm:mt-8 data-[dragging=true]:snap-none data-[dragging=true]:scroll-auto data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none",
   /** Wraps the scroller so `carousel-bleed` can measure the content width it bleeds out of. */
   scrollerFrameClassName: "carousel-bleed-frame",
-  tilesListClassName: "flex list-none gap-4 p-0 sm:gap-5",
-  /** Fixed width per breakpoint so every card in the row is the same size; mobile peeks the next card. */
-  tileListItemClassName: "w-[80%] shrink-0 snap-start snap-always sm:w-[17rem]",
+  /** `w-max` lets the scroller count its end padding, so the last card can clear the panel edge. */
+  tilesListClassName: "flex w-max list-none gap-4 p-0 @xl:gap-5",
+  /** Whole cards fill the container: three, two, or one with a peek of the next. */
+  tileListItemClassName:
+    "w-[80cqw] shrink-0 snap-start snap-always @xl:w-[calc((100cqw-1.25rem)/2)] @min-[52rem]:w-[calc((100cqw-2.5rem)/3)]",
   scrollControlsRowClassName: "mt-2 flex items-center justify-end gap-2",
   scrollControlButtonClassName:
     iconButtonClassName,
