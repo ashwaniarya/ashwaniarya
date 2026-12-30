@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import { LuActivity, LuFlaskConical, LuTable, LuWorkflow } from "react-icons/lu";
 import {
   TbAlertTriangle,
   TbBook,
@@ -19,6 +20,7 @@ import {
 import type {
   PulseboardCaseStudyLinkKey,
   PulseboardDesignSystemRuleKey,
+  PulseboardGlanceMetricKey,
 } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
 
 const pulseboardCaseStudyLinkIconByKey: Readonly<Record<PulseboardCaseStudyLinkKey, IconType>> = {
@@ -41,6 +43,17 @@ const pulseboardDesignSystemRuleIconByKey: Readonly<
   prunedComponentSet: TbComponents,
   chartsOnCurrentColor: TbChartLine,
 };
+
+const pulseboardGlanceMetricIconByKey: Readonly<Record<PulseboardGlanceMetricKey, IconType>> = {
+  table: LuTable,
+  frames: LuActivity,
+  tests: LuFlaskConical,
+  continuousIntegration: LuWorkflow,
+};
+
+export function resolvePulseboardGlanceMetricIcon(metricKey: PulseboardGlanceMetricKey): IconType {
+  return pulseboardGlanceMetricIconByKey[metricKey];
+}
 
 export function resolvePulseboardCaseStudyLinkIcon(linkKey: PulseboardCaseStudyLinkKey): IconType {
   return pulseboardCaseStudyLinkIconByKey[linkKey] ?? TbExternalLink;

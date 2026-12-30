@@ -158,7 +158,7 @@ export const homepageAnchoredSectionScrollMarginPolicy = {
 /** Vertical rhythm inside long-form case study article wrapper (header + sections). */
 export const caseStudyArticleShellPolicy = {
   /** Article column — spacing comes from child wrappers so header vs body sections can differ. */
-  articleShellColumnClassName: "case-study-reading mx-auto flex flex-col",
+  articleShellColumnClassName: "mx-auto flex flex-col",
   /** Air between the elevated header card and the first prose section. */
   caseStudyHeaderBlockBottomMarginClassName: "mb-12 sm:mb-16",
   /** Tighter stack between “Engagement overview”, “Product surfaces”, etc. */
@@ -395,9 +395,10 @@ export const homepageProductionProofSectionPolicy = {
 export const pulseboardCaseStudyPagePolicy = {
   backLinkClassName: "inline-flex items-center gap-1.5 text-small",
   backLinkIconClassName: "h-4 w-4 shrink-0",
-  kickerAndTitleStackClassName: "space-y-2",
+  titleBlockClassName: "space-y-2 pt-2",
+  stackAndLinksBlockClassName: "space-y-4 pt-2",
   /** Icon + kicker, mirroring the metric label rows (icon is `aria-hidden`). */
-  kickerRowClassName: "flex min-w-0 items-center gap-1.5 text-small font-medium text-accentPrimary",
+  kickerRowClassName: "flex min-w-0 items-center gap-1.5 text-small font-medium text-textSecondary",
   headerLinkListClassName: "flex list-none flex-wrap items-center gap-2 p-0",
   /** Neither `primary` nor `pillLink` sets a gap, so icon spacing is added here. */
   headerLinkButtonClassName: "gap-2",
@@ -408,7 +409,7 @@ export const pulseboardCaseStudyPagePolicy = {
   heroImageClassName: "block h-auto w-full",
   sectionBodyStackClassName: "space-y-6",
   subsectionStackClassName: "space-y-3",
-  diagramFigureClassName: "m-0 space-y-5",
+  diagramFigureClassName: "space-y-5",
   diagramLanesStackClassName: "space-y-5",
   diagramLaneStackClassName: "space-y-2",
   diagramLaneLabelClassName:
@@ -442,17 +443,9 @@ export const pulseboardCaseStudyPagePolicy = {
   behaviourIconClassName: "text-accentPrimary",
   limitIconClassName: "text-textSecondary",
   decisionRecordListClassName: "grid list-none gap-2 p-0 text-small sm:grid-cols-2",
-  factCardClassName:
-    "surface-card min-w-0 p-4",
-  factCardTitleRowClassName: "flex items-center gap-2 text-small font-semibold text-textPrimary",
-  factCardIconClassName: "h-[18px] w-[18px] shrink-0 text-accentPrimary",
-  factCardDescriptionClassName: "mt-1 text-small text-textSecondary",
   designRuleGridClassName: "grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2",
   testTierGridClassName: "grid list-none grid-cols-2 gap-3 p-0 lg:grid-cols-4",
   performanceCardsStackClassName: "space-y-4",
-  performanceCardClassName:
-    "surface-card space-y-3 p-4 sm:p-5",
-  performanceCardTitleRowClassName: "flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1",
   statGridClassName: "m-0 grid grid-cols-2 gap-3",
   statBoxClassName: "min-w-0 rounded-lg border border-borderDefault/70 p-3",
   statLabelClassName: "text-caption text-textSecondary",

@@ -294,18 +294,3 @@ html:has([data-plain-background]) {
     margin-top: 0.5rem;
   }
 }
-
-
-@utility case-study-reading {
-  & p + p,
-  & p + ul,
-  & ul + p {
-    margin-top: 1.15rem;
-  }
-
-  & a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-}

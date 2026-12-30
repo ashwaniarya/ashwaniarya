@@ -1,9 +1,11 @@
 import { TbBrandGithub, TbNumbers, TbPaletteOff, TbTable } from "react-icons/tb";
 import { describe, expect, it } from "vitest";
 
+import { pulseboardCaseStudyConfiguration } from "@/app/config/portfolioPulseboardCaseStudyConfiguration";
 import {
   resolvePulseboardCaseStudyLinkIcon,
   resolvePulseboardDesignSystemRuleIcon,
+  resolvePulseboardGlanceMetricIcon,
 } from "@/app/config/pulseboardCaseStudyIconRegistry";
 
 describe("resolvePulseboardCaseStudyLinkIcon", () => {
@@ -23,5 +25,15 @@ describe("resolvePulseboardDesignSystemRuleIcon", () => {
 
   it("returns numbers icon for the tabular numbers rule key", () => {
     expect(resolvePulseboardDesignSystemRuleIcon("tabularNumbers")).toBe(TbNumbers);
+  });
+});
+
+describe("resolvePulseboardGlanceMetricIcon", () => {
+  it("gives every glance metric its own icon", () => {
+    const glanceMetricIcons = pulseboardCaseStudyConfiguration.glance.metrics.map(({ metricKey }) =>
+      resolvePulseboardGlanceMetricIcon(metricKey),
+    );
+
+    expect(new Set(glanceMetricIcons).size).toBe(glanceMetricIcons.length);
   });
 });

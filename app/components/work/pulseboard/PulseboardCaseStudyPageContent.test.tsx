@@ -79,6 +79,14 @@ describe("PulseboardCaseStudyPageContent", () => {
     }
   });
 
+  it("puts every metric, rule, panel and test tier on the shared card", () => {
+    const performancePanelCount = 2;
+    const expectedCardCount =
+      glance.metrics.length + designSystem.rules.length + performancePanelCount + testing.testTiers.length;
+
+    expect(renderedMarkup.match(/class="[^"]*\bsurface-card\b/g)).toHaveLength(expectedCardCount);
+  });
+
   it("renders one h1 and a heading-labelled section per topic", () => {
     const sections = [architecture, designSystem, performance, failureModes, testing, limits];
 

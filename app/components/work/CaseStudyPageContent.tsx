@@ -23,14 +23,16 @@ export function CaseStudyPageContent({ caseStudy }: CaseStudyPageContentProps) {
         </div>
         <div className={caseStudyArticleShellPolicy.caseStudyBodySectionsVerticalStackClassName}>
           <CaseStudySection title="Engagement overview">
-          {caseStudy.engagementOverviewParagraphs.map((paragraph, index) => (
-            <BodyText
-              key={`engagement-overview-${index}`}
-              className="text-textSecondary"
-            >
-              {paragraph}
-            </BodyText>
-          ))}
+          <div className="prose-rhythm">
+            {caseStudy.engagementOverviewParagraphs.map((paragraph, index) => (
+              <BodyText
+                key={`engagement-overview-${index}`}
+                className="text-textSecondary"
+              >
+                {paragraph}
+              </BodyText>
+            ))}
+          </div>
         </CaseStudySection>
         <CaseStudySection title="Product surfaces">
           <div className="space-y-10">

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { TbArrowLeft } from "react-icons/tb";
 
-import { LuLayoutDashboard, LuMinus } from "react-icons/lu";
+import { LuLayoutDashboard } from "react-icons/lu";
 import { AccentIcon } from "@/app/components/layout/AccentIcon";
 import { InteractiveLink } from "@/app/components/content/InteractiveLink";
 import type {
@@ -59,28 +59,29 @@ export function PulseboardCaseStudyHeader({ header, links }: PulseboardCaseStudy
         <TbArrowLeft aria-hidden className={pulseboardCaseStudyPagePolicy.backLinkIconClassName} />
         {header.backLinkLabel}
       </InteractiveLink>
-      <AccentIcon icon={LuLayoutDashboard} size={24} />
-      <div className={pulseboardCaseStudyPagePolicy.kickerAndTitleStackClassName}>
+      <div className={pulseboardCaseStudyPagePolicy.titleBlockClassName}>
         <p className={pulseboardCaseStudyPagePolicy.kickerRowClassName}>
-          <AccentIcon icon={LuMinus} size={16} />
+          <AccentIcon icon={LuLayoutDashboard} size={16} />
           {header.kicker}
         </p>
         <Heading level="h1" className={editorialGradientTitlePolicy.gradientTextClassName}>
           {header.title}
         </Heading>
+        <BodyText className="text-textSecondary">{header.tagline}</BodyText>
       </div>
-      <BodyText className="text-textSecondary">{header.tagline}</BodyText>
-      <PulseboardChipList chipLabels={header.stackLabels} />
-      <ul className={pulseboardCaseStudyPagePolicy.headerLinkListClassName}>
-        <li>
-          <PulseboardCaseStudyHeaderLink link={links.primaryLink} variant="primary" />
-        </li>
-        {links.secondaryLinks.map((link) => (
-          <li key={link.linkKey}>
-            <PulseboardCaseStudyHeaderLink link={link} variant="pillLink" />
+      <div className={pulseboardCaseStudyPagePolicy.stackAndLinksBlockClassName}>
+        <PulseboardChipList chipLabels={header.stackLabels} />
+        <ul className={pulseboardCaseStudyPagePolicy.headerLinkListClassName}>
+          <li>
+            <PulseboardCaseStudyHeaderLink link={links.primaryLink} variant="primary" />
           </li>
-        ))}
-      </ul>
+          {links.secondaryLinks.map((link) => (
+            <li key={link.linkKey}>
+              <PulseboardCaseStudyHeaderLink link={link} variant="pillLink" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }

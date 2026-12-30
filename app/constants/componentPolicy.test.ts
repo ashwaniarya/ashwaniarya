@@ -29,8 +29,6 @@ const shellKeys = {
 const cardKeys = {
   contentCard: contentCardPolicy.containerBaseClassName,
   button3DCard: button3DPolicy.variantClassName.card,
-  pulseboardFact: pulseboardCaseStudyPagePolicy.factCardClassName,
-  pulseboardPerformance: pulseboardCaseStudyPagePolicy.performanceCardClassName,
   productChapterCard: caseStudyProductChapterPolicy.shellFlexClassName,
 };
 
