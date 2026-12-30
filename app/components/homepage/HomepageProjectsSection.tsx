@@ -34,12 +34,7 @@ export function HomepageProjectsSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuBookOpen} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-projects-heading">
             {homepageProjectsSectionCopyConfiguration.sectionHeading}
@@ -48,10 +43,7 @@ export function HomepageProjectsSection() {
             (line, index) => (
               <BodyText
                 key={`projects-intro-${index}`}
-                className={[
-                  homepageProjectsSectionPolicy.introMaxWidthClassName,
-                  "text-textSecondary",
-                ].join(" ")}
+                className="text-textSecondary"
               >
                 {line}
               </BodyText>

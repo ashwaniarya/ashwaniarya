@@ -27,12 +27,7 @@ export function HomepageTechnologyStackSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuCode} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-technology-stack-heading">
             {homepageTechnologyStackSectionCopyConfiguration.sectionHeading}
@@ -41,10 +36,7 @@ export function HomepageTechnologyStackSection() {
             (line, index) => (
               <BodyText
                 key={`technology-stack-intro-${index}`}
-                className={[
-                  homepageProjectsSectionPolicy.introMaxWidthClassName,
-                  "text-textSecondary",
-                ].join(" ")}
+                className="text-textSecondary"
               >
                 {line}
               </BodyText>

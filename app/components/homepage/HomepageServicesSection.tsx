@@ -36,13 +36,13 @@ export function HomepageServicesSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header className={[homepageProjectsSectionPolicy.headerStackClassName, homepageProjectsSectionPolicy.headingMaxWidthClassName].join(" ")}>
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuLayers} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-services-heading">
             {copy.sectionHeading}
           </Heading>
           {copy.sectionIntroLines.map((line, index) => (
-            <BodyText key={`services-intro-${index}`} className={[homepageProjectsSectionPolicy.introMaxWidthClassName, "text-textSecondary"].join(" ")}>
+            <BodyText key={`services-intro-${index}`} className="text-textSecondary">
               {line}
             </BodyText>
           ))}

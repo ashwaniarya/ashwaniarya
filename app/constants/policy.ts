@@ -36,7 +36,7 @@ export const homepageHeroPolicy = {
   heroTextContrastPanelClassName:
     "bg-[radial-gradient(ellipse_at_center,rgb(var(--color-background-page)/0.92)_0%,rgb(var(--color-background-page)/0.6)_45%,transparent_72%)] px-4 py-8 sm:px-8 sm:py-12",
   heroDescriptionClassName:
-    "mx-auto max-w-prose text-[1.3125rem]/[1.5]! font-medium text-textSecondary sm:text-[1.4375rem]/[1.5]! [text-shadow:0_0_2px_rgb(var(--color-background-page)),0_0_10px_rgb(var(--color-background-page)),0_0_22px_rgb(var(--color-background-page))]",
+    "text-[1.3125rem]/[1.5]! font-medium text-textSecondary sm:text-[1.4375rem]/[1.5]! [text-shadow:0_0_2px_rgb(var(--color-background-page)),0_0_10px_rgb(var(--color-background-page)),0_0_22px_rgb(var(--color-background-page))]",
 } as const;
 
 export const projectSectionPolicy = {
@@ -54,8 +54,6 @@ export const projectSectionPolicy = {
 export const homepageProjectsSectionPolicy = {
   sectionClassName: "mt-10 border-t border-borderDefault/80 pt-8 sm:mt-12 sm:pt-10",
   headerStackClassName: "prose-rhythm",
-  headingMaxWidthClassName: "max-w-2xl",
-  introMaxWidthClassName: "max-w-prose",
   cardsListClassName:
     "mt-6 grid list-none grid-cols-1 gap-4 p-0 sm:mt-8 sm:gap-5 md:grid-cols-2",
 } as const;
@@ -74,7 +72,7 @@ export const homepageTechnologyStackSectionPolicy = {
 /** Homepage about me: short prose block right after the hero. */
 export const homepageAboutMeSectionPolicy = {
   sectionClassName: "mt-10 border-t border-borderDefault/80 pt-8 sm:mt-12 sm:pt-10",
-  bodyStackClassName: "mt-4 max-w-prose space-y-3",
+  bodyStackClassName: "mt-4 space-y-3",
 } as const;
 
 /** Homepage experience job timeline: icon-led tiles in the projects grid rhythm. */

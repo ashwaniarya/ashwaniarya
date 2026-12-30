@@ -35,12 +35,7 @@ export function HomepageContactSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuMail} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-contact-heading">
             {homepageContactSectionCopyConfiguration.sectionHeading}
@@ -49,10 +44,7 @@ export function HomepageContactSection() {
             (line, index) => (
               <BodyText
                 key={`contact-intro-${index}`}
-                className={[
-                  homepageProjectsSectionPolicy.introMaxWidthClassName,
-                  "text-textSecondary",
-                ].join(" ")}
+                className="text-textSecondary"
               >
                 {line}
               </BodyText>

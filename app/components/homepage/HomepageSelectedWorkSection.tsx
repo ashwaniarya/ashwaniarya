@@ -38,12 +38,7 @@ export function HomepageSelectedWorkSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuStar} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-selected-work-heading">
             {homepageSelectedWorkSectionCopyConfiguration.sectionHeading}
@@ -51,7 +46,7 @@ export function HomepageSelectedWorkSection() {
           {homepageSelectedWorkSectionCopyConfiguration.sectionIntroLines.map((line, index) => (
             <BodyText
               key={`selected-work-intro-${index}`}
-              className={[homepageProjectsSectionPolicy.introMaxWidthClassName, "text-textSecondary"].join(" ")}
+              className="text-textSecondary"
             >
               {line}
             </BodyText>

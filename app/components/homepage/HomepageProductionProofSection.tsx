@@ -30,12 +30,7 @@ export function HomepageProductionProofSection() {
           meshEditorialSurfacePolicy.homepageProjectsPaddingClassName,
         ].join(" ")}
       >
-        <header
-          className={[
-            homepageProjectsSectionPolicy.headerStackClassName,
-            homepageProjectsSectionPolicy.headingMaxWidthClassName,
-          ].join(" ")}
-        >
+        <header className={homepageProjectsSectionPolicy.headerStackClassName}>
           <AccentIcon icon={LuTrendingUp} size={24} className={homepageScrollHighlightPolicy.accentBarClassName} />
           <Heading level="h2" className={homepageScrollHighlightPolicy.headingClassName} id="homepage-outcomes-achieved-heading">
             {homepageProductionProofSectionCopyConfiguration.sectionHeading}
@@ -43,10 +38,7 @@ export function HomepageProductionProofSection() {
           {homepageProductionProofSectionCopyConfiguration.sectionIntroLines.map((line, index) => (
             <BodyText
               key={`production-proof-intro-${index}`}
-              className={[
-                homepageProjectsSectionPolicy.introMaxWidthClassName,
-                "text-textSecondary",
-              ].join(" ")}
+              className="text-textSecondary"
             >
               {line}
             </BodyText>
