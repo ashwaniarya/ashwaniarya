@@ -3,7 +3,7 @@ export type TechnologyStackCategoryRecord = Readonly<{
   itemLabels: readonly string[];
 }>;
 
-/** Tiered by how much each one is used. visx and OIDC were dropped on purpose. */
+/** Tiered by how much each one is used. visx, OIDC, NestJS, MySQL, embeddings, Cypress and Datadog were dropped on purpose. */
 export const homepageTechnologyStackCategoriesConfiguration = [
   {
     categoryTitle: "Primary",
@@ -11,34 +11,45 @@ export const homepageTechnologyStackCategoriesConfiguration = [
       "TypeScript",
       "React",
       "Next.js",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Stripe",
-      "Redis + BullMQ",
-      "React Native",
-      "WebSockets / Socket.io",
-      "Docker + AWS",
+      "HTML5",
+      "CSS3",
       "Tailwind CSS",
-      "Chrome extensions",
-      "GitHub Actions",
+      "TanStack Query / Redux / React Context",
+      "Design systems",
+      "UI/UX + usability",
+      "Accessibility (WCAG)",
+      "Web performance",
+      "Cross-browser support",
+      "REST APIs",
+      "Node.js",
     ],
   },
   {
     categoryTitle: "Secondary",
     itemLabels: [
-      "Python + FastAPI",
-      "Prisma",
-      "LangGraph + MCP",
-      "Vitest / Storybook / Cypress",
-      "MongoDB",
-      "Datadog / PostHog",
-      "MySQL",
-      "Embeddings / clustering",
+      "Playwright",
+      "Vitest",
+      "Storybook",
+      "WebSockets / Socket.io",
+      "PostHog",
+      "GitHub Actions",
+      "Docker + AWS",
     ],
   },
   {
     categoryTitle: "Tertiary",
-    itemLabels: ["NestJS", "Three.js / GSAP / WebGL"],
+    itemLabels: [
+      "React Native",
+      "Three.js / GSAP / WebGL",
+      "Chrome extensions",
+      "Express",
+      "Python + FastAPI",
+      "PostgreSQL",
+      "Prisma",
+      "MongoDB",
+      "Redis + BullMQ",
+      "Stripe",
+      "LangGraph + MCP",
+    ],
   },
 ] as const satisfies readonly TechnologyStackCategoryRecord[];

@@ -26,7 +26,7 @@ export const homepageProjectsSectionCopyConfiguration = {
 export const homepageTechnologyStackSectionCopyConfiguration = {
   sectionHeading: "Technology stack",
   sectionIntroLines: [
-    "Grouped by how much I use each one: primary every day, secondary regularly, tertiary now and then.",
+    "Frontend first. Primary is what I use every day, secondary regularly, tertiary now and then.",
   ],
 } as const;
 
