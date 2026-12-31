@@ -114,8 +114,8 @@ const portfolioSelectedWork = [
     tagline: "A TypeScript engine for scroll-driven 3D sites.",
     summary:
       "A TypeScript engine for scroll-driven 3D sites: composited layer renderers, GLSL shader layers and visibility culling.",
-    liveUrl: "https://scroll-engine.syncoderslabs.com",
-    sourceUrl: "https://github.com/ashwaniarya/scroll-engine",
+    liveUrl: "https://github.com/ashwaniarya/scroll-engine",
+    cueLabel: "View the source",
     stackLabels: ["TypeScript", "Three.js", "GSAP", "Vitest"],
     tilePreview: {
       previewKind: "screenshot",
@@ -151,8 +151,8 @@ const portfolioSelectedWork = [
     tagline: "A seven-screen scroll-told promo for a mythic epic.",
     summary:
       "Seven-screen promo for a mythic epic, told through scroll. Instanced yantra mandala, PMREM-lit gold trishul, nebula and god-ray shader passes, ACES tone mapping.",
-    liveUrl: "https://trinetra.syncoderslabs.com",
-    sourceUrl: "https://github.com/ashwaniarya/trinetra",
+    liveUrl: "https://github.com/ashwaniarya/trinetra",
+    cueLabel: "View the source",
     stackLabels: ["Three.js", "GLSL", "GSAP ScrollTrigger"],
     tilePreview: {
       previewKind: "screenshot",

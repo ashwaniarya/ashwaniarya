@@ -37,7 +37,6 @@ export const siteIdentityConfiguration = {
   ownerCountry: "India",
   socialProfileUrls: [
     "https://github.com/ashwaniarya",
-    "https://syncoderslabs.com",
   ],
   expertiseAreas: [
     "Software engineering",

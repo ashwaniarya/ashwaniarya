@@ -24,7 +24,10 @@ function findRenderedAnchorByHref(renderedAnchors: readonly RenderedAnchor[], hr
 
 const allSelectedWork = getAllSelectedWork();
 const pulseboardWork = allSelectedWork.find((work) => work.slug === "pulseboard")!;
-const liveOnlyWorkWithSource = allSelectedWork.find((work) => !work.caseStudyHref && work.sourceUrl)!;
+const liveOnlyWorkWithSource: SelectedWorkRecord = {
+  ...allSelectedWork.find((work) => work.slug === "automixpilot")!,
+  sourceUrl: "https://github.com/ashwaniarya/example",
+};
 const { caseStudyCueLabel, liveLinkLabel, sourceLinkLabel } = homepageSelectedWorkSectionCopyConfiguration;
 
 describe("SelectedWorkTile", () => {
