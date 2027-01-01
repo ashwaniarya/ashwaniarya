@@ -9,12 +9,13 @@ import { homepageServicesSectionCopyConfiguration } from "@/app/config/homepageS
 import { footerConfiguration, siteIdentityConfiguration } from "@/app/config/siteConfiguration";
 
 describe("siteIdentityConfiguration positioning", () => {
-  it("presents the owner as a software engineer in JSON-LD and the share card", () => {
-    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Software Engineer");
+  it("presents the owner as a frontend engineer in JSON-LD and the share card", () => {
+    expect(siteIdentityConfiguration.ownerJobTitle).toBe("Frontend Engineer");
   });
 
-  it("carries the backend and infrastructure terms in knowsAbout", () => {
-    for (const expertiseArea of ["Node.js", "FastAPI", "PostgreSQL", "AWS", "Stripe"]) {
+  it("lists frontend skills first in knowsAbout", () => {
+    expect(siteIdentityConfiguration.expertiseAreas[0]).toBe("Frontend engineering");
+    for (const expertiseArea of ["React", "Next.js", "TypeScript"]) {
       expect(siteIdentityConfiguration.expertiseAreas).toContain(expertiseArea);
     }
   });
@@ -33,13 +34,13 @@ describe("siteIdentityConfiguration positioning", () => {
     expect(siteIdentityConfiguration.homepageTitle.length).toBeLessThanOrEqual(60);
   });
 
-  it("opens the hero with the software engineer line and a plain-language role explanation", () => {
+  it("opens the hero with the frontend engineer line and what he builds", () => {
     expect(homepageHeroCopyConfiguration.descriptionLines[0]).toBe(
-      "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end.",
+      "Frontend engineer in Bengaluru, 6 years. I build data-heavy dashboards, embeddable widgets and real-time UI.",
     );
   });
 
-  it("leads title, descriptions and hero with software engineer, never fractional, part-time, product engineer or a generic full stack title", () => {
+  it("leads title, descriptions and hero with frontend engineer, never fractional, part-time, product engineer or a generic full stack title", () => {
     const identityCopyFields = [
       siteIdentityConfiguration.homepageTitle,
       siteIdentityConfiguration.siteDescription,
@@ -50,25 +51,26 @@ describe("siteIdentityConfiguration positioning", () => {
       ...homepageContactSectionCopyConfiguration.sectionIntroLines,
       ...homepageServicesSectionCopyConfiguration.sectionIntroLines,
       footerConfiguration.footerCopyrightAttributionLine,
-      readFileSync(path.join(process.cwd(), "README.md"), "utf8"),
     ];
     for (const copyField of identityCopyFields) {
       expect(copyField).not.toMatch(/product engineer/i);
       expect(copyField).not.toMatch(/fractional/i);
       expect(copyField).not.toMatch(/part[ -]time/i);
     }
+    // The README experience table names the AIClicks job title, Product Engineer.
+    expect(readFileSync(path.join(process.cwd(), "README.md"), "utf8")).not.toMatch(/fractional|part[ -]time/i);
     for (const copyField of [
       siteIdentityConfiguration.homepageTitle,
       siteIdentityConfiguration.siteDescription,
       siteIdentityConfiguration.homepageDescription,
       ...homepageHeroCopyConfiguration.descriptionLines,
     ]) {
-      expect(copyField).not.toMatch(/full[ -]?stack|frontend engineer/i);
+      expect(copyField).not.toMatch(/full[ -]?stack|software engineer/i);
     }
-    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Software Engineer/);
+    expect(siteIdentityConfiguration.homepageTitle).toMatch(/Frontend Engineer/);
     expect(siteIdentityConfiguration.homepageTitle).not.toMatch(/Fractional/);
-    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, software engineer/);
-    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Software engineer/);
+    expect(siteIdentityConfiguration.siteDescription).toMatch(/^Portfolio of Ashwani Arya, frontend engineer/);
+    expect(siteIdentityConfiguration.homepageDescription).toMatch(/^Frontend engineer/);
     expect(siteIdentityConfiguration.expertiseAreas).not.toContain("Product engineering");
   });
 

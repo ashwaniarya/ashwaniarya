@@ -20,9 +20,8 @@ const shareCardPalette = {
 const highlightedCapabilities = [
   "React",
   "Next.js",
-  "Node",
-  "Postgres",
-  "AWS",
+  "TypeScript",
+  "Design systems",
 ];
 
 export default async function OpenGraphImage() {
@@ -112,8 +111,8 @@ export default async function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Software engineer in Bengaluru. I build and ship your software,
-            end to end.
+            Frontend engineer in Bengaluru. Dashboards, embeddable widgets
+            and real-time UI in React and TypeScript.
           </div>
         </div>
 

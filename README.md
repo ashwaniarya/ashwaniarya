@@ -1,23 +1,24 @@
 # Ashwani Arya
 
-**Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end.**
+**Frontend engineer in Bengaluru, 6 years. I build data-heavy dashboards, embeddable widgets and real-time UI.**
 
 ## About
-I build products end to end, from the first version to production: UI, backend, AI and payments. My background: frontend first (React, Next.js, TypeScript), then deeper into backends and business systems: Node.js (NestJS, Express) and FastAPI services, payment and investment flows, and Stripe. I like being the first engineer on a product and owning it from first commit to production. Remote Bengaluru.
+Most of my work has been in React and TypeScript, with enough Node.js and FastAPI to ship features end to end. Looking for a long-term role on a product team. Open to remote or Bengaluru.
 
-## What I build
-| Area | What I do | Tools |
-|---|---|---|
-| Frontend | Frontend architecture, atomic-design systems, server-driven UI | React, Next.js, TypeScript |
-| Backend | APIs and services, data models | Node.js (NestJS, Express), FastAPI, MySQL |
-| Payments | Payment and investment services, Stripe PaymentIntents and invoices, idempotent ledger | Stripe |
-| AI / LLM | Embeddings, semantic clustering, topic extraction, sentiment score | Python, LLM APIs |
+## What I work with
+| Area | Tools |
+|---|---|
+| Frontend | React, Next.js, TypeScript, React Native, Vue 3, Tailwind CSS |
+| Architecture | State management (Redux Toolkit, TanStack Query), design systems, Storybook, API contracts |
+| Performance and charts | Core Web Vitals, virtualized tables, WebSockets, Recharts, Highcharts, visx |
+| Testing | React Testing Library, Jest, Vitest |
+| Backend and tooling | Node.js, Express, REST APIs, PostgreSQL, GitHub Actions |
 
-## Selected work
-- **getbujo (now Cignara)**: Founding Engineer. Built the platform end to end: AI copilot, co-browsing, video calling and chat. Integrated Zoom SDK with exceptional 6s call connection, paired with fast global call UI and clear join states, and moved from AWS EC2 to Railway to cut DevOps load. The widget delivered 100K-150K sessions, with 4K-5K opens.
-- **Tap Invest**: Founding Engineer, Full Stack. Frontend architecture, backend payment and investment services, MySQL data model, an atomic-design system, and automated onboarding for asset-leasing companies, from document checks to the public listing page, that cut it from 2-3 days to 3-4 hours.
-- **AIClicks** (Apr-Nov 2026, contract, ended): Founding Engineer, Full Stack. Recommendation engine pulling posts from 6 platforms. Raised AI mention-detection accuracy from 90% to 98%. Stripe PaymentIntents and Invoices.
-- **My own products**: [EnvSecure](https://envsecure.syncoderslabs.com) (secrets governance for AI agents)
+## Experience
+- **AIClicks** (contract, Apr-Nov 2026): Product Engineer. Chart and data-table views, the Prompt Analytics UI and a tagging system used across the product.
+- **Cignara, formerly getbujo** (contract, Dec 2024-Feb 2026): Founding Engineer, Frontend. Embeddable shopping widget, live video calls and a Chrome extension. Cut Zoom join time from 24s to 6s.
+- **UiPath** (Oct 2023-Feb 2024): Software Development Engineer 2, Frontend. Schema-driven node component for the low-code workflow builder.
+- **Tap Invest** (Dec 2021-Aug 2023): Frontend Engineer, Full-Stack. Frontend architecture, design system and server-driven UI for an investment app.
 
 ## Open source
 - [pulseboard](https://github.com/ashwaniarya/pulseboard): React 19 analytics frontend with Storybook and Cypress
