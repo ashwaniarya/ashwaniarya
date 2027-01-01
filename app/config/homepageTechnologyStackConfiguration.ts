@@ -13,7 +13,6 @@ export const homepageTechnologyStackCategoriesConfiguration = [
       "TypeScript",
       "JavaScript (ES6+)",
       "React Native",
-      "Vue 3",
       "HTML5",
       "CSS3",
       "Tailwind CSS",

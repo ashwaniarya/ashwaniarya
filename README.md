@@ -8,7 +8,7 @@ Most of my work has been in React and TypeScript, with enough Node.js and FastAP
 ## What I work with
 | Area | Tools |
 |---|---|
-| Frontend | React, Next.js, TypeScript, React Native, Vue 3, Tailwind CSS |
+| Frontend | React, Next.js, TypeScript, React Native, Tailwind CSS |
 | Architecture | State management (Redux Toolkit, TanStack Query), design systems, Storybook, API contracts |
 | Performance and charts | Core Web Vitals, virtualized tables, WebSockets, Recharts, Highcharts, visx |
 | Testing | React Testing Library, Jest, Vitest |
