@@ -5,15 +5,13 @@ import { homepageWorkHistoryConfiguration } from "@/app/config/homepageWorkHisto
 import { getCaseStudyBySlug } from "@/app/config/portfolioCaseStudiesConfiguration";
 import { findRetiredClaims } from "@/app/config/retiredClaimPatterns";
 
-const positioningLine = "I build and ship your software, end to end.";
-
 const roleText = (roleKey: string) =>
   homepageWorkHistoryConfiguration.find((role) => role.roleKey === roleKey)!.detailLines.join(" ");
 const caseStudyText = (slug: string) => getCaseStudyBySlug(slug)!.engagementOverviewParagraphs.join(" ");
 
-describe("software engineer positioning and outcomes (confirmed facts relayed by Head, 25 Nov 2026)", () => {
-  it("uses the plain-language role explanation in About, keeping the hero at two lines", () => {
-    expect(homepageAboutMeCopyConfiguration.paragraphs[0]).toContain(positioningLine);
+describe("frontend engineer positioning and confirmed outcomes", () => {
+  it("opens About as a frontend engineer, keeping the hero at two lines", () => {
+    expect(homepageAboutMeCopyConfiguration.paragraphs[0]).toMatch(/^Frontend engineer with 6 years/);
     expect(homepageHeroCopyConfiguration.descriptionLines).toHaveLength(2);
   });
 

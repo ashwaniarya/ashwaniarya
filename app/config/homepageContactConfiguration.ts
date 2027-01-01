@@ -15,7 +15,7 @@ export type ContactChannelRecord = Readonly<{
 export const homepageContactSectionCopyConfiguration = {
   sectionHeading: "Contact",
   sectionIntroLines: [
-    "Reach out about software engineering, a contract build, or a quick hello. I am in Bengaluru and open to remote or Bengaluru, full-time or contract.",
+    "Reach out about a frontend role or a quick hello. I am looking for a long-term role, remote or in Bengaluru.",
   ],
 } as const;
 

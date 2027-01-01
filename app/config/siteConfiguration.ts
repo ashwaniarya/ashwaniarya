@@ -26,35 +26,35 @@ export const siteIdentityConfiguration = {
    * named Ashwani Arya outrank this site, so the title has to carry the role and
    * stack terms that separate them.
    */
-  homepageTitle: "Ashwani Arya: Software Engineer, Bengaluru",
+  homepageTitle: "Ashwani Arya: Frontend Engineer, Bengaluru",
   siteDescription:
-    "Portfolio of Ashwani Arya, software engineer in Bengaluru with 7+ years. I build and ship your software, end to end.",
+    "Portfolio of Ashwani Arya, frontend engineer in Bengaluru with 6 years building React and TypeScript products.",
   homepageDescription:
-    "Software engineer in Bengaluru, 7+ years. I build and ship your software, end to end. Cut Zoom join time from 24s to 6s at getbujo and raised AI mention-detection accuracy from 90% to 98% at AIClicks. React, Next.js, TypeScript, Node.js and Stripe. Open to remote or Bengaluru, full-time or contract.",
+    "Frontend engineer in Bengaluru, 6 years. I build data-heavy dashboards, embeddable widgets and real-time UI in React, Next.js and TypeScript. Looking for a long-term role, remote or Bengaluru.",
   ownerName: "Ashwani Arya",
-  ownerJobTitle: "Software Engineer",
+  ownerJobTitle: "Frontend Engineer",
   ownerLocality: "Bengaluru",
   ownerCountry: "India",
   socialProfileUrls: [
     "https://github.com/ashwaniarya",
   ],
   expertiseAreas: [
-    "Software engineering",
+    "Frontend engineering",
+    "Frontend architecture",
     "React",
     "Next.js",
     "TypeScript",
-    "Node.js",
-    "Python",
-    "FastAPI",
-    "PostgreSQL",
-    "Stripe",
-    "AWS",
-    "WebSockets",
-    "REST API design",
-    "MCP",
-    "Three.js",
-    "Tailwind CSS",
+    "JavaScript",
+    "React Native",
+    "State management",
     "Design systems",
+    "Storybook",
+    "React Testing Library",
+    "Web performance",
+    "WebSockets",
+    "Tailwind CSS",
+    "Node.js",
+    "REST API design",
   ],
 } as const;
 
@@ -90,7 +90,7 @@ export const searchConfiguration = {
 export const footerConfiguration = {
   /** Shown after the © year in `SiteFooter` (name + short descriptor). */
   footerCopyrightAttributionLine:
-    "Ashwani Arya, software engineer in Bengaluru. Open to remote or Bengaluru, full-time or contract.",
+    "Ashwani Arya, frontend engineer in Bengaluru. Open to remote or Bengaluru.",
 } as const;
 
 export const siteConfiguration = {
