@@ -21,8 +21,6 @@ const metricLabelIcons: Readonly<Record<string, IconType>> = {
   getbujoZoomJoinTime: LuTimer,
   tapInvestOnboardingTime: LuTimer,
   getbujoWidgetSessions: LuActivity,
-  tapInvestRenderEngineOpsWork: LuActivity,
-  tapInvestDesignSystemDelivery: LuActivity,
 };
 
 export function ProductionProofMetricTile({ metric }: ProductionProofMetricTileProps) {

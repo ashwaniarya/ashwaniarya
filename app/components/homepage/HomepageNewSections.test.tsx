@@ -55,10 +55,11 @@ describe("HomepageSelectedWorkSection", () => {
 describe("HomepageTechnologyStackSection", () => {
   const markup = renderToStaticMarkup(<HomepageTechnologyStackSection />);
 
-  it("shows the three tiers and drops visx and OIDC", () => {
-    for (const tier of ["Primary", "Secondary", "Tertiary"]) {
-      expect(markup).toContain(`>${tier}<`);
-    }
-    expect(markup).not.toMatch(/visx|OIDC/);
+  it("shows the resume skill groups, frontend first", () => {
+    const groupPositions = ["Frontend", "Architecture and design", "Testing", "Backend and tooling"].map((group) =>
+      markup.indexOf(`>${group}<`),
+    );
+    expect(groupPositions).not.toContain(-1);
+    expect(groupPositions).toEqual([...groupPositions].sort((first, second) => first - second));
   });
 });
