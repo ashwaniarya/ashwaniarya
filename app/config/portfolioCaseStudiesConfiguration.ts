@@ -72,25 +72,25 @@ export type CaseStudyRecord = Readonly<{
 const portfolioCaseStudies = [
   {
     slug: "getbujo",
-    title: "GetBujo: Founding Engineer, Three Product Surfaces",
-    metaTitle: "GetBujo: Founding Engineer",
+    title: "GetBujo (now Cignara): Live Video, Chrome Extension and AI Copilot",
+    metaTitle: "GetBujo (now Cignara): Frontend",
     metaDescription:
-      "How I shipped a live video dashboard, a Chrome extension, and an AI copilot experience as Founding Engineer at GetBujo: end-to-end product engineering.",
-    role: "Founding Engineer",
+      "Frontend case study from GetBujo (now Cignara): live video calls and dashboards, a Chrome extension and an AI copilot UI.",
+    role: "Founding Engineer, Frontend (contract)",
     company: "GetBujo",
     companySiteUrl: "https://getbujo.com",
     location: "Bengaluru",
     dateRange: "Dec 2024 to Feb 2026",
     summary:
-      "End-to-end ownership across three product streams: live video and dashboards, a browser extension, and AI-assisted workflows, shipping iteratively with a small team.",
+      "Three product areas: live video and dashboards, a browser extension, and AI-assisted workflows, shipped in small steps with a small team.",
     highlights: [
       "Three shippable product surfaces from one engagement",
       "Strong focus on clarity, performance, and user trust",
       "Cross-functional work from discovery to release",
     ],
     engagementOverviewParagraphs: [
-      "GetBujo needed a senior engineer who could move fast across the stack and build a cost-effective, scalable platform. I joined as Founding Engineer to turn ambiguous problems into shippable product: live collaboration, distribution through the browser, and AI-assisted workflows tied back to clear dashboards.",
-      "Problem: salespeople were confused about calls, and joining a Zoom call took 24s. First version: I built the platform end to end. Iteration: I moved calling into a global UI with clear join states and cut Zoom join time from 24s to 6s, added a per-call sentiment score and sales and merchant dashboards with AI video summaries, and moved from AWS EC2 to Railway to cut DevOps load. Outcome: less call churn, and the widget delivered 100K to 150K sessions, with 4K to 5K opens.",
+      "I joined GetBujo on contract as the first frontend engineer. The work covered live calls inside online stores, a browser extension, and AI-assisted workflows tied back to clear dashboards.",
+      "Problem: salespeople were confused about calls, and joining a Zoom call took 24s. First version: I built the widget and the merchant dashboard end to end. Iteration: I moved calling into a global UI with clear join states and cut Zoom join time from 24s to 6s, added a per-call sentiment score and sales and merchant dashboards with AI video summaries, and moved from AWS EC2 to Railway to cut DevOps load. Outcome: less call churn, and the widget delivered 100K to 150K sessions, with 4K to 5K opens.",
     ],
     productChapters: [
       {
@@ -247,26 +247,27 @@ const portfolioCaseStudies = [
   },
   {
     slug: "aiclicks",
-    title: "AIclicks: Founding Engineer, Full Stack, AI Visibility Analytics",
-    metaTitle: "AIclicks: Founding Engineer, Full Stack",
+    title: "AIclicks: AI Visibility Analytics Dashboard",
+    metaTitle: "AIclicks: Analytics Dashboard",
     metaDescription:
-      "Founding Engineer, Full Stack (contract) at AIclicks: prompt tagging and bulk workflows, a multi-stage LLM pipeline for prompt discovery, a mention and citation pipeline, a recommendations service, and the first version of a public Data Explorer.",
-    role: "Founding Engineer, Full Stack (contract)",
+      "Product Engineer (contract) at AIclicks: prompt tagging and bulk workflows, shareable analytics views, the first version of a public Data Explorer, and the APIs and pipelines behind them.",
+    role: "Product Engineer (contract)",
     company: "AIclicks",
     companySiteUrl: "https://aiclicks.io",
     credentialsLine: "GEO analytics SaaS",
     location: "Remote",
     dateRange: "Apr 2026 to Nov 2026",
     summary:
-      "Owned features end to end across a Next.js dashboard, a FastAPI backend on Postgres and two Python workers: prompt tagging and bulk workflows, a multi-stage LLM pipeline for prompt discovery, the mention and citation pipeline, a recommendations service, and the first version of a public Data Explorer.",
+      "Dashboard features in Next.js and React: prompt tagging, bulk workflows, shareable analytics views and the first version of a public Data Explorer. I also worked on the FastAPI, Postgres and Python pipelines behind them.",
     highlights: [
-      "Owned features end to end across five repositories",
+      "Tags, filters and bulk actions for tables with hundreds of prompts",
+      "Filters, tabs and sort kept in the URL, so a view can be shared as a link",
       "Brotli compression on the cited-sources payload, measured in the real app stack",
       "Explorer reach queries use a citations GIN index, with identical results (prod)",
       "Multi-stage LLM pipeline for prompt discovery: topic clustering, planning, generation, similarity filter, LLM judge",
     ],
     engagementOverviewParagraphs: [
-      "AIclicks tracks how AI assistants mention and cite brands. I joined as Founding Engineer, Full Stack, on contract, and took customer problems from ticket to merged PR across the whole stack: schema and migrations, FastAPI routes, Postgres rollups and indexes, background workers, and the React dashboard. Work went out as small PRs behind feature flags, merged to a dev branch and released to main.",
+      "AIclicks tracks how AI assistants mention and cite brands. I joined as a Product Engineer on contract and took customer problems from ticket to merged PR: the React dashboard, plus the FastAPI routes, Postgres queries and background workers it needed. Work went out as small PRs behind feature flags, merged to a dev branch and released to main.",
       "Work spanned the five repositories I committed to, Apr to Oct 2026.",
       "Starting point: an existing codebase, with me as the sole contractor on its product surfaces. First version: a recommendation engine (a scheduled worker pulling posts from 6 platforms), plus Stripe PaymentIntents and Invoices with an idempotent ledger. Iteration: mention detection. Outcome: accuracy went from 90% to 98% across 6 platforms.",
     ],
@@ -315,42 +316,6 @@ const portfolioCaseStudies = [
         ],
       },
       {
-        heading: "Prompt discovery: a multi-stage LLM pipeline with topic clustering",
-        segmentLabel: "LLM pipeline",
-        availabilityCaption: "Backend feature behind the prompt-discovery route; no public page.",
-        introductionSections: [
-          {
-            sectionHeading: "Problem",
-            sectionBody:
-              "Customers needed new prompts to track, but single-shot generation repeated themes the brand already covered and drifted away from what the brand wanted to rank for.",
-          },
-          {
-            sectionHeading: "My role",
-            sectionBody:
-              "Designed and built the pipeline, its tests and the route; the team made later edits.",
-          },
-        ],
-        bodyParagraphs: [
-          "Built the generate-cluster-prompts pipeline in the FastAPI backend as eight stages. It embeds the brand's existing prompts, reduces them with PCA and clusters them with KMeans, picking k by a silhouette sweep from 5 to 40. Pools under 50 prompts skip clustering, and a clustering failure falls back to one bucket. A small model then labels each cluster as a topic.",
-          "A planning call to a larger model reads the labelled topics and returns a brief: saturated themes to avoid, forbidden phrases, and an instruction for the writer. A generation call writes 8 to 12 candidate prompts under geo-targeting rules. Candidates pass a cosine-similarity filter against the existing pool with two bands (0.70 and 0.92); the gray zone goes to an LLM judge, survivors are re-ranked by alignment minus avoidance similarity, and the top 10 are returned, with optional scoring.",
-          "In the recommendations service I extended the content-ideas path with the same idea at a different layer: a breadth-first search over co-cited URLs forms clusters, and each of the top 10 clusters gets one model call with its top 25 URLs to name the topic.",
-        ],
-        impactBullets: [
-          "Topic clustering replaced single-shot generation, so new prompts avoid saturated themes.",
-          "Two cosine bands plus an LLM judge keep near-duplicates out without rejecting useful variants.",
-          "Pipeline and cluster-stats behaviour covered by tests I wrote, as is the content-ideas topic step.",
-        ],
-        skills: [
-          "Python 3.12",
-          "OpenAI models",
-          "Embeddings",
-          "scikit-learn (PCA, KMeans, silhouette)",
-          "Prompt design",
-          "FastAPI (Python)",
-          "pytest",
-        ],
-      },
-      {
         heading: "Data Explorer, first version and groundwork",
         segmentLabel: "Public data product",
         availabilityCaption:
@@ -387,6 +352,42 @@ const portfolioCaseStudies = [
           "brotli",
           "Next.js",
           "Feature flags",
+        ],
+      },
+      {
+        heading: "Prompt discovery: a multi-stage LLM pipeline with topic clustering",
+        segmentLabel: "LLM pipeline",
+        availabilityCaption: "Backend feature behind the prompt-discovery route; no public page.",
+        introductionSections: [
+          {
+            sectionHeading: "Problem",
+            sectionBody:
+              "Customers needed new prompts to track, but single-shot generation repeated themes the brand already covered and drifted away from what the brand wanted to rank for.",
+          },
+          {
+            sectionHeading: "My role",
+            sectionBody:
+              "Designed and built the pipeline, its tests and the route; the team made later edits.",
+          },
+        ],
+        bodyParagraphs: [
+          "Built the generate-cluster-prompts pipeline in the FastAPI backend as eight stages. It embeds the brand's existing prompts, reduces them with PCA and clusters them with KMeans, picking k by a silhouette sweep from 5 to 40. Pools under 50 prompts skip clustering, and a clustering failure falls back to one bucket. A small model then labels each cluster as a topic.",
+          "A planning call to a larger model reads the labelled topics and returns a brief: saturated themes to avoid, forbidden phrases, and an instruction for the writer. A generation call writes 8 to 12 candidate prompts under geo-targeting rules. Candidates pass a cosine-similarity filter against the existing pool with two bands (0.70 and 0.92); the gray zone goes to an LLM judge, survivors are re-ranked by alignment minus avoidance similarity, and the top 10 are returned, with optional scoring.",
+          "In the recommendations service I extended the content-ideas path with the same idea at a different layer: a breadth-first search over co-cited URLs forms clusters, and each of the top 10 clusters gets one model call with its top 25 URLs to name the topic.",
+        ],
+        impactBullets: [
+          "Topic clustering replaced single-shot generation, so new prompts avoid saturated themes.",
+          "Two cosine bands plus an LLM judge keep near-duplicates out without rejecting useful variants.",
+          "Pipeline and cluster-stats behaviour covered by tests I wrote, as is the content-ideas topic step.",
+        ],
+        skills: [
+          "Python 3.12",
+          "OpenAI models",
+          "Embeddings",
+          "scikit-learn (PCA, KMeans, silhouette)",
+          "Prompt design",
+          "FastAPI (Python)",
+          "pytest",
         ],
       },
       {
