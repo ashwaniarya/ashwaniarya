@@ -19,8 +19,8 @@ describe("homepageWorkHistoryConfiguration", () => {
   });
 
   it("uses the confirmed titles for AIClicks and getbujo", () => {
-    expect(homepageWorkHistoryConfiguration[0].title).toBe("Founding Engineer, Full Stack");
-    expect(homepageWorkHistoryConfiguration[1].title).toBe("Founding Engineer");
+    expect(homepageWorkHistoryConfiguration[0].title).toBe("Product Engineer");
+    expect(homepageWorkHistoryConfiguration[1].title).toBe("Founding Engineer, Frontend");
   });
 
   it("shows AIClicks as an ended contract, never as current", () => {

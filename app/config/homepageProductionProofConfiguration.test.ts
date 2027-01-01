@@ -27,7 +27,7 @@ describe("homepageProductionProofConfiguration", () => {
     const timelineMetrics = homepageProductionProofMetricsConfiguration.filter(
       (metric) => metric.sourceReference === experienceTimelineSourceReference,
     );
-    expect(timelineMetrics).toHaveLength(5);
+    expect(timelineMetrics).toHaveLength(6);
     for (const metric of timelineMetrics) {
       // Tiles use a compact "100K-150K" range; the timeline spells it "100K to 150K".
       const expected = metric.valueLabel.replace(" → ", " to ").replace(/(\d+K)-(\d+K)/g, "$1 to $2").replace(/\bhrs$/, "hours");
@@ -51,7 +51,7 @@ describe("homepageProductionProofConfiguration", () => {
     );
   });
 
-  it("adds the Tap Invest frontend and CV outcome cards with their cited sources", () => {
+  it("adds the Tap Invest frontend and single-codebase cards, and cites a source on every card", () => {
     const byKey = Object.fromEntries(
       homepageProductionProofMetricsConfiguration.map((metric) => [metric.metricKey, metric]),
     );
@@ -59,13 +59,9 @@ describe("homepageProductionProofConfiguration", () => {
       valueLabel: "Built from scratch",
       metricLabel: "Frontend web app",
       builtAt: "Tap Invest",
-      contextLine: "Architecture and build",
+      contextLine: "State management, CI/CD and an atomic design system.",
     });
-    expect(byKey.tapInvestRenderEngineOpsWork).toMatchObject({ valueLabel: "~10x", metricLabel: "Less ops work" });
-    expect(byKey.tapInvestDesignSystemDelivery).toMatchObject({
-      valueLabel: "~10x",
-      metricLabel: "Faster feature delivery",
-    });
+    expect(byKey.tapInvestSingleCodebase).toMatchObject({ valueLabel: "Web + Android", metricLabel: "One codebase" });
     for (const metric of homepageProductionProofMetricsConfiguration) {
       expect(metric.sourceReference.trim().length, metric.metricKey).toBeGreaterThan(0);
     }
@@ -83,13 +79,11 @@ describe("homepageProductionProofConfiguration", () => {
     expect(homepageProductionProofSectionCopyConfiguration.carouselLabel).toBe("Outcome cards");
   });
 
-  it("backs the Tap Invest frontend and ~10x cards with lines in the Tap Invest timeline entry", () => {
+  it("backs the Tap Invest frontend and single-codebase cards with lines in the Tap Invest timeline entry", () => {
     const tapInvestLines = homepageWorkHistoryConfiguration.find((role) => role.roleKey === "tapinvest")!.detailLines;
-    expect(tapInvestLines).toContain("Architected the frontend web app from scratch.");
-    expect(tapInvestLines.join(" ")).toContain("server-driven page-render engine that reads layout from the database: about 10x less ops work");
-    expect(tapInvestLines.join(" ")).toContain(
-      "design system and the designer-to-developer handoff: about 10x faster feature delivery",
-    );
+    expect(tapInvestLines.join(" ")).toContain("Architected the frontend web app from scratch");
+    expect(tapInvestLines.join(" ")).toContain("Shipped the investor app to web and Android from a single codebase");
+    expect(JSON.stringify([tapInvestLines, homepageProductionProofMetricsConfiguration])).not.toContain("10x");
     expect(tapInvestLines.join(" ")).not.toMatch(/[\u2013\u2014]/);
   });
 
@@ -98,17 +92,17 @@ describe("homepageProductionProofConfiguration", () => {
     expect(findRetiredClaims(JSON.stringify(homepageProductionProofSectionCopyConfiguration))).toEqual([]);
   });
 
-  it("splits the tiles two from getbujo, two from AIClicks and four from Tap Invest", () => {
+  it("leads with frontend outcomes and ends with the backend one", () => {
     const sources = homepageProductionProofMetricsConfiguration.map((metric) => metric.builtAt);
     expect(sources).toEqual([
-      "getbujo",
-      "getbujo",
+      "Cignara",
+      "Cignara",
+      "UiPath",
       "AIClicks",
+      "Tap Invest",
+      "Tap Invest",
+      "Tap Invest",
       "AIClicks",
-      "Tap Invest",
-      "Tap Invest",
-      "Tap Invest",
-      "Tap Invest",
     ]);
   });
 
@@ -138,13 +132,15 @@ describe("homepageProductionProofConfiguration", () => {
     for (const metric of typedMetrics) {
       expect(timelineCompanies, metric.metricKey).toContain(metric.builtAt);
       // The company is carried by the pill, so the caption does not repeat it.
-      expect(metric.contextLine ?? "", metric.metricKey).not.toMatch(/^(getbujo|AIClicks|Tap Invest)\b/);
+      expect(metric.contextLine ?? "", metric.metricKey).not.toMatch(/^(Cignara|UiPath|AIClicks|Tap Invest)\b/);
     }
     expect(JSON.stringify(homepageProductionProofMetricsConfiguration)).not.toMatch(/logo|\.(svg|png|webp)/i);
   });
 
-  it("marks all eight outcomes as shipped to production (each describes live production work)", () => {
-    expect(typedMetrics.every((metric) => metric.inProduction === true)).toBe(true);
+  it("marks every outcome as in production except UiPath, where the resume does not say so", () => {
+    expect(typedMetrics.filter((metric) => !metric.inProduction).map((metric) => metric.metricKey)).toEqual([
+      "uipathSupportedApis",
+    ]);
     expect(homepageProductionProofSectionCopyConfiguration.builtAtPillPrefix).toBe("Built at");
     expect(homepageProductionProofSectionCopyConfiguration.inProductionPillLabel).toBe("In production");
   });

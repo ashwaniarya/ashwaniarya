@@ -1,12 +1,12 @@
 export type ProductionProofMetricKey =
   | "getbujoZoomJoinTime"
   | "getbujoWidgetSessions"
-  | "aiclicksMentionDetectionAccuracy"
-  | "aiclicksRecommendationSources"
-  | "tapInvestOnboardingTime"
+  | "uipathSupportedApis"
+  | "aiclicksChartViews"
   | "tapInvestFrontendFromScratch"
-  | "tapInvestRenderEngineOpsWork"
-  | "tapInvestDesignSystemDelivery";
+  | "tapInvestSingleCodebase"
+  | "tapInvestOnboardingTime"
+  | "aiclicksMentionDetectionAccuracy";
 
 /** Where a card's fact comes from. Timeline cards are checked against the Experience copy by test. */
 export const experienceTimelineSourceReference = "Experience timeline";
@@ -21,7 +21,7 @@ export type ProductionProofMetricRecord = Readonly<{
   valueLabel: string;
   metricLabel: string;
   /** Company the work was built at, shown as a "Built at" pill (exact name as in the Experience timeline). */
-  builtAt: "getbujo" | "AIClicks" | "Tap Invest";
+  builtAt: "Cignara" | "UiPath" | "AIClicks" | "Tap Invest";
   /** True only when the work shipped to production; shows the "In production" pill. */
   inProduction: boolean;
   /** Optional detail under the value. The company lives in `builtAt`, so it is not repeated here. */
@@ -33,7 +33,7 @@ export type ProductionProofMetricRecord = Readonly<{
 export const homepageProductionProofSectionCopyConfiguration = {
   sectionHeading: "Outcomes achieved",
   sectionIntroLines: [
-    "Numbers from getbujo, AIClicks and Tap Invest. The roles behind them are in Experience below.",
+    "Results from Cignara, UiPath, AIClicks and Tap Invest. The roles behind them are in Experience below.",
   ],
   /** Differs from the section heading so the two landmarks have unique names (axe landmark-unique). */
   carouselLabel: "Outcome cards",
@@ -46,37 +46,55 @@ export const homepageProductionProofMetricsConfiguration = [
     metricKey: "getbujoZoomJoinTime",
     valueLabel: "24s → 6s",
     metricLabel: "Zoom join time",
-    builtAt: "getbujo",
+    builtAt: "Cignara",
     inProduction: true,
-    contextLine: "End-to-end getbujo platform, from calling to an integrated Zoom Video SDK, with an exceptional average connection time of 6s.",
+    contextLine: "Live video calls inside online stores, with one global call UI and clear join states.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
     metricKey: "getbujoWidgetSessions",
     valueLabel: "100K-150K",
     metricLabel: "Widget sessions",
-    builtAt: "getbujo",
+    builtAt: "Cignara",
     inProduction: true,
-    contextLine: "With 4K-5K opens. Optimised widget delivery to scale while keeping CDN usage and cost low.",
+    contextLine: "With 4K-5K opens. Embeddable shopping widget, isolated with Shadow DOM.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
-    metricKey: "aiclicksMentionDetectionAccuracy",
-    valueLabel: "90% → 98%",
-    metricLabel: "Mention-detection accuracy",
-    builtAt: "AIClicks",
-    inProduction: true,
-    contextLine: "Fixed tag scraping logic and text extraction to raise detection accuracy.",
+    metricKey: "uipathSupportedApis",
+    valueLabel: "200+",
+    metricLabel: "Third-party APIs supported",
+    builtAt: "UiPath",
+    inProduction: false,
+    contextLine: "One schema-driven node component for the low-code workflow builder.",
     sourceReference: experienceTimelineSourceReference,
   },
   {
-    metricKey: "aiclicksRecommendationSources",
-    valueLabel: "6 platforms",
-    metricLabel: "Recommendation engine sources",
+    metricKey: "aiclicksChartViews",
+    valueLabel: "20+",
+    metricLabel: "Chart and table views",
     builtAt: "AIClicks",
     inProduction: true,
-    contextLine: "Scraped links across 6 social platforms to recommend the right link to respond to each user.",
+    contextLine: "React and Recharts, from the UI to the API.",
     sourceReference: experienceTimelineSourceReference,
+  },
+  {
+    metricKey: "tapInvestFrontendFromScratch",
+    valueLabel: "Built from scratch",
+    metricLabel: "Frontend web app",
+    builtAt: "Tap Invest",
+    inProduction: true,
+    contextLine: "State management, CI/CD and an atomic design system.",
+    sourceReference: "Ashwani, 25 Nov 2026 2:10 PM IST, relayed by Head",
+  },
+  {
+    metricKey: "tapInvestSingleCodebase",
+    valueLabel: "Web + Android",
+    metricLabel: "One codebase",
+    builtAt: "Tap Invest",
+    inProduction: true,
+    contextLine: "Investor app built on a server-driven UI engine in React and React Native.",
+    sourceReference: "Frontend resume, Tap Invest section",
   },
   {
     metricKey: "tapInvestOnboardingTime",
@@ -88,30 +106,12 @@ export const homepageProductionProofMetricsConfiguration = [
     sourceReference: experienceTimelineSourceReference,
   },
   {
-    metricKey: "tapInvestFrontendFromScratch",
-    valueLabel: "Built from scratch",
-    metricLabel: "Frontend web app",
-    builtAt: "Tap Invest",
+    metricKey: "aiclicksMentionDetectionAccuracy",
+    valueLabel: "90% → 98%",
+    metricLabel: "Mention-detection accuracy",
+    builtAt: "AIClicks",
     inProduction: true,
-    contextLine: "Architecture and build",
-    sourceReference: "Ashwani, 25 Nov 2026 2:10 PM IST, relayed by Head",
-  },
-  {
-    metricKey: "tapInvestRenderEngineOpsWork",
-    valueLabel: "~10x",
-    metricLabel: "Less ops work",
-    builtAt: "Tap Invest",
-    inProduction: true,
-    contextLine: "Server-driven page-render engine reading layout from the database",
-    sourceReference: "/workspace/cv/build_cv_tree.py:80-81 (tap_render)",
-  },
-  {
-    metricKey: "tapInvestDesignSystemDelivery",
-    valueLabel: "~10x",
-    metricLabel: "Faster feature delivery",
-    builtAt: "Tap Invest",
-    inProduction: true,
-    contextLine: "Company design system and designer-to-developer handoff",
-    sourceReference: "/workspace/cv/build_cv_tree.py:82 (tap_ds)",
+    contextLine: "Fixed tag scraping logic and text extraction to raise detection accuracy.",
+    sourceReference: experienceTimelineSourceReference,
   },
 ] as const satisfies readonly ProductionProofMetricRecord[];

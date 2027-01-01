@@ -3,42 +3,76 @@ export type TechnologyStackCategoryRecord = Readonly<{
   itemLabels: readonly string[];
 }>;
 
-/** Tiered by how much each one is used. visx and OIDC were dropped on purpose. */
+/** Same groups and order as the Frontend resume. */
 export const homepageTechnologyStackCategoriesConfiguration = [
   {
-    categoryTitle: "Primary",
+    categoryTitle: "Frontend",
     itemLabels: [
-      "TypeScript",
-      "React",
+      "React 19",
       "Next.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "React Native",
+      "Vue 3",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    categoryTitle: "Architecture and design",
+    itemLabels: [
+      "Frontend architecture",
+      "Redux Toolkit",
+      "TanStack Query",
+      "Reusable components",
+      "Design systems",
+      "Storybook",
+      "API contract design",
+      "Shadow DOM",
+      "Chrome extensions (MV3)",
+    ],
+  },
+  {
+    categoryTitle: "Performance and charts",
+    itemLabels: [
+      "Core Web Vitals",
+      "SSR / CSR",
+      "TanStack Virtual",
+      "TanStack Table",
+      "WebSockets",
+      "Streaming UI",
+      "Recharts",
+      "Highcharts",
+      "visx",
+    ],
+  },
+  {
+    categoryTitle: "Testing",
+    itemLabels: [
+      "React Testing Library",
+      "Jest",
+      "Vitest",
+    ],
+  },
+  {
+    categoryTitle: "Backend and tooling",
+    itemLabels: [
       "Node.js",
       "Express",
+      "REST APIs",
       "PostgreSQL",
-      "Stripe",
-      "Redis + BullMQ",
-      "React Native",
-      "WebSockets / Socket.io",
-      "Docker + AWS",
-      "Tailwind CSS",
-      "Chrome extensions",
+      "Vite",
+      "Webpack",
       "GitHub Actions",
     ],
   },
   {
-    categoryTitle: "Secondary",
+    categoryTitle: "AI workflow",
     itemLabels: [
-      "Python + FastAPI",
-      "Prisma",
-      "LangGraph + MCP",
-      "Vitest / Storybook / Cypress",
-      "MongoDB",
-      "Datadog / PostHog",
-      "MySQL",
-      "Embeddings / clustering",
+      "Claude Code",
+      "Codex",
+      "MCP",
     ],
-  },
-  {
-    categoryTitle: "Tertiary",
-    itemLabels: ["NestJS", "Three.js / GSAP / WebGL"],
   },
 ] as const satisfies readonly TechnologyStackCategoryRecord[];

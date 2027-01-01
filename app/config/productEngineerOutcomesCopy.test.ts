@@ -17,29 +17,29 @@ describe("frontend engineer positioning and confirmed outcomes", () => {
 
   it("frames getbujo with the confirmed outcomes in the timeline and the case study", () => {
     for (const text of [roleText("getbujo"), caseStudyText("getbujo")]) {
-      expect(text).toMatch(/built the platform end to end/i);
       expect(text).toContain("24s to 6s");
       expect(text).toMatch(/global UI with clear join states/);
-      expect(text).toMatch(/per-call sentiment score/);
-      expect(text).toMatch(/AWS EC2 to Railway/);
       expect(text).toContain("100K to 150K sessions, with 4K to 5K opens");
     }
+    expect(caseStudyText("getbujo")).toMatch(/built the platform end to end/i);
+    expect(caseStudyText("getbujo")).toMatch(/per-call sentiment score/);
+    expect(caseStudyText("getbujo")).toMatch(/AWS EC2 to Railway/);
   });
 
   it("frames AIClicks with the confirmed outcomes in the timeline and the case study", () => {
     for (const text of [roleText("aiclicks"), caseStudyText("aiclicks")]) {
-      expect(text).toMatch(/sole contractor on (the|its) product surfaces/i);
       expect(text).toContain("90% to 98% across 6 platforms");
-      expect(text).toMatch(/scheduled worker pulling posts from 6 platforms/);
-      expect(text).toMatch(/Stripe PaymentIntents and Invoices with an idempotent ledger/);
     }
+    expect(caseStudyText("aiclicks")).toMatch(/sole contractor on (the|its) product surfaces/i);
+    expect(caseStudyText("aiclicks")).toMatch(/scheduled worker pulling posts from 6 platforms/);
+    expect(caseStudyText("aiclicks")).toMatch(/Stripe PaymentIntents and Invoices with an idempotent ledger/);
   });
 
   it("keeps the decided role titles", () => {
-    expect(homepageWorkHistoryConfiguration.find((r) => r.roleKey === "getbujo")!.title).toBe("Founding Engineer");
-    expect(homepageWorkHistoryConfiguration.find((r) => r.roleKey === "aiclicks")!.title).toBe(
-      "Founding Engineer, Full Stack",
+    expect(homepageWorkHistoryConfiguration.find((r) => r.roleKey === "getbujo")!.title).toBe(
+      "Founding Engineer, Frontend",
     );
+    expect(homepageWorkHistoryConfiguration.find((r) => r.roleKey === "aiclicks")!.title).toBe("Product Engineer");
   });
 
   it("guards catch every excluded claim", () => {

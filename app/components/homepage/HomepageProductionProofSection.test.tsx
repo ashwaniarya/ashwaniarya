@@ -69,12 +69,14 @@ describe("HomepageProductionProofSection", () => {
     }
   });
 
-  it("renders a Built at pill and an In production pill on every outcome card, as text with no images", () => {
+  it("renders a Built at pill and an In production pill on every shipped card, as text with no images", () => {
     // Two layouts are server-rendered, so each card appears twice.
     const cardCount = homepageProductionProofMetricsConfiguration.length * 2;
     expect(renderedMarkup.split('data-test="outcome-built-at-pill"').length - 1).toBe(cardCount);
-    expect(renderedMarkup.split('data-test="outcome-in-production-pill"').length - 1).toBe(cardCount);
-    for (const company of ["getbujo", "AIClicks", "Tap Invest"]) {
+    expect(renderedMarkup.split('data-test="outcome-in-production-pill"').length - 1).toBe(
+      homepageProductionProofMetricsConfiguration.filter((metric) => metric.inProduction).length * 2,
+    );
+    for (const company of ["Cignara", "UiPath", "AIClicks", "Tap Invest"]) {
       expect(renderedMarkup).toContain(`Built at ${company}</span>`);
     }
     expect(renderedMarkup).toContain(asMarkup(homepageProductionProofSectionPolicy.metricInProductionPillClassName));
