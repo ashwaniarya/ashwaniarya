@@ -21,7 +21,7 @@ describe("frontend engineer positioning and confirmed outcomes", () => {
       expect(text).toMatch(/global UI with clear join states/);
       expect(text).toContain("100K to 150K sessions, with 4K to 5K opens");
     }
-    expect(caseStudyText("getbujo")).toMatch(/built the platform end to end/i);
+    expect(caseStudyText("getbujo")).toMatch(/built the widget and the merchant dashboard end to end/i);
     expect(caseStudyText("getbujo")).toMatch(/per-call sentiment score/);
     expect(caseStudyText("getbujo")).toMatch(/AWS EC2 to Railway/);
   });

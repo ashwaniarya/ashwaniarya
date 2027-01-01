@@ -25,20 +25,6 @@ export type ResolvedHeroSceneCard = HeroSceneCardRecord &
 
 const heroSceneCards: readonly HeroSceneCardRecord[] = [
   {
-    slug: "automixpilot",
-    source: "selectedWork",
-    cardVariant: "waveform",
-    accentColor: "#6B3FD0",
-    featureTags: ["BullMQ ffmpeg worker", "Next.js 15 dashboard", "Express + Prisma API", "Tiered file retention"],
-  },
-  {
-    slug: "shop-management",
-    source: "selectedWork",
-    cardVariant: "invoiceTable",
-    accentColor: "#B3125F",
-    featureTags: ["Deadlock-free invoices", "Ordered locks", "OIDC with PKCE", "Single-origin proxy"],
-  },
-  {
     slug: "pulseboard",
     source: "selectedWork",
     cardVariant: "virtualTable",
@@ -46,26 +32,11 @@ const heroSceneCards: readonly HeroSceneCardRecord[] = [
     featureTags: ["Token design system", "Storybook + axe checks", "visx charts", "Virtualized table"],
   },
   {
-    slug: "scroll-engine",
-    source: "selectedWork",
-    cardVariant: "wireCube",
+    slug: "aiclicks",
+    source: "caseStudy",
+    cardVariant: "pipelineStages",
     accentColor: "#00776A",
-    featureTags: ["Composited layer renderers", "GLSL shader layers", "Visibility culling", "TypeScript engine"],
-  },
-  {
-    slug: "mindflow",
-    source: "selectedWork",
-    cardVariant: "nodeGraph",
-    accentColor: "#B3125F",
-    featureTags: ["LangGraph ReAct agent", "Streamed reasoning", "Smart Align layout", "Markdown canvas editing"],
-  },
-  {
-    slug: "trinetra",
-    source: "selectedWork",
-    cardVariant: "poster",
-    accentColor: "#6B3FD0",
-    featureTags: ["Seven-screen scroll story", "Instanced yantra mandala", "PMREM-lit trishul", "ACES tone mapping"],
-    posterWord: "TRINETRA",
+    featureTags: ["Recharts dashboards", "Bulk tagging", "Filters saved in the URL", "Data Explorer"],
   },
   {
     slug: "getbujo",
@@ -75,11 +46,40 @@ const heroSceneCards: readonly HeroSceneCardRecord[] = [
     featureTags: ["Live video on SSR storefronts", "Zoom join 24s → 6s", "Chrome extension", "AI copilot"],
   },
   {
-    slug: "aiclicks",
-    source: "caseStudy",
-    cardVariant: "pipelineStages",
+    slug: "automixpilot",
+    source: "selectedWork",
+    cardVariant: "waveform",
+    accentColor: "#6B3FD0",
+    featureTags: ["Next.js 15 dashboard", "Express + Prisma API", "BullMQ ffmpeg worker", "Tiered file retention"],
+  },
+  {
+    slug: "mindflow",
+    source: "selectedWork",
+    cardVariant: "nodeGraph",
+    accentColor: "#B3125F",
+    featureTags: ["LangGraph ReAct agent", "Streamed reasoning", "Smart Align layout", "Markdown canvas editing"],
+  },
+  {
+    slug: "scroll-engine",
+    source: "selectedWork",
+    cardVariant: "wireCube",
     accentColor: "#00776A",
-    featureTags: ["Five repositories", "Multi-stage LLM pipeline", "Brotli cited-sources payload", "Citations GIN index"],
+    featureTags: ["Composited layer renderers", "GLSL shader layers", "Visibility culling", "TypeScript engine"],
+  },
+  {
+    slug: "shop-management",
+    source: "selectedWork",
+    cardVariant: "invoiceTable",
+    accentColor: "#B3125F",
+    featureTags: ["Deadlock-free invoices", "Ordered locks", "OIDC with PKCE", "Single-origin proxy"],
+  },
+  {
+    slug: "trinetra",
+    source: "selectedWork",
+    cardVariant: "poster",
+    accentColor: "#6B3FD0",
+    featureTags: ["Seven-screen scroll story", "Instanced yantra mandala", "PMREM-lit trishul", "ACES tone mapping"],
+    posterWord: "TRINETRA",
   },
 ];
 
